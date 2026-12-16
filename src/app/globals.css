@@ -1,0 +1,337 @@
+@import "tailwindcss";
+
+/*
+ * Metro Hospitality design tokens.
+ * Neutral grey canvas; navy and green taken from the official logo.
+ * Navy is the single interactive accent. Green is a brand surface, used
+ * for one band and small markers only.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Neutral ramp */
+  --color-canvas: #f4f4f5;
+  --color-surface: #ffffff;
+  --color-surface-2: #ededef;
+  --color-line: #e4e4e7;
+  --color-line-strong: #d4d4d8;
+  --color-ink: #0b0d12;
+  --color-ink-2: #4a4f57;
+  --color-ink-3: #6b7079;
+
+  /* Brand (from the logo) */
+  --color-navy-950: #061535;
+  --color-navy-900: #0a2257;
+  --color-navy-800: #133070;
+  --color-navy-300: #9fb0d4;
+  --color-green-950: #0d2e23;
+  --color-green-900: #123b2d;
+  --color-green-600: #2f7a5c;
+  --color-green-300: #8fc7ae;
+
+  /* Semantic */
+  --color-success: #1e7f4f;
+  --color-warning: #b45309;
+  --color-error: #b42318;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+
+  --text-hero: clamp(2.5rem, 1.75rem + 3vw, 4rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.035em;
+  --text-display: clamp(2rem, 1.55rem + 1.8vw, 3rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: -0.015em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lead--line-height: 1.7;
+
+  --breakpoint-xs: 25rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+
+  /* Keep focused / scrolled-to elements clear of the fixed mobile contact bar (WCAG 2.4.11). */
+  @media (width < 64rem) {
+    html {
+      scroll-padding-bottom: 5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-navy-900);
+    color: var(--color-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-navy-900);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-white);
+  }
+
+  dialog::backdrop {
+    background: rgb(6 21 53 / 0.55);
+  }
+
+  /* Lock page scroll while a modal dialog (menu, call sheet, lightbox) is open. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  /* Page container: 20px gutters on phones, up to 1280px content on desktop. */
+  .container-page {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    max-width: 75rem;
+  }
+  @media (width >= 48rem) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+  @media (width >= 80rem) {
+    .container-page {
+      padding-inline: 2.5rem;
+      max-width: 82.5rem;
+    }
+  }
+
+  /* The Arch: Metro's signature photo frame, from the venue's floral arch and vaulted ceilings. */
+  .arch {
+    border-radius: 999px 999px 0 0;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Text link whose underline grows on hover. */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 180ms var(--ease-out-soft);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/*
+ * "From the gate to the stage" scene (VenueWalk).
+ * Tone variables switch from day to night for the last chapter; the
+ * background and text colours transition, so evening "falls" as you scroll.
+ */
+@layer components {
+.scene {
+  --scene-bg: var(--color-canvas);
+  --scene-fg: var(--color-ink);
+  --scene-fg-2: var(--color-ink-2);
+  --scene-fg-3: var(--color-ink-3);
+  --scene-line: var(--color-line-strong);
+  --scene-accent: var(--color-green-600);
+  background-color: var(--scene-bg);
+  color: var(--scene-fg);
+  transition: background-color 900ms var(--ease-out-soft);
+}
+.scene[data-tone="night"] {
+  --scene-bg: var(--color-navy-950);
+  --scene-fg: var(--color-white);
+  --scene-fg-2: rgb(255 255 255 / 0.76);
+  --scene-fg-3: rgb(255 255 255 / 0.66);
+  --scene-line: rgb(255 255 255 / 0.2);
+  --scene-accent: var(--color-green-300);
+}
+/* Zero-specificity, layered: any element's own transition utility still wins. */
+.scene :where(h2, h3, p, li, span, button) {
+  transition:
+    color 900ms var(--ease-out-soft),
+    background-color 900ms var(--ease-out-soft),
+    border-color 900ms var(--ease-out-soft);
+}
+
+/* Pinned frame: on phones it keeps a solid background so chapters slide under it. */
+.scene-pin {
+  top: 0;
+  background-color: var(--scene-bg);
+  transition:
+    background-color 900ms var(--ease-out-soft),
+    top 300ms var(--ease-out-soft);
+}
+@media (width < 64rem) {
+  /* Follow the header: when it slides away, the frame moves up into its space. */
+  html[data-header="hidden"] .scene-pin {
+    top: -4rem;
+  }
+  .scene-pin::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: 1.5rem;
+    background: linear-gradient(var(--scene-bg), transparent);
+    pointer-events: none;
+  }
+}
+@media (width >= 64rem) {
+  .scene-pin {
+    background-color: transparent;
+  }
+}
+
+/* Each new photo rises into the frame like a stage curtain, and settles from a slight zoom. */
+.scene-img {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1000ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+.scene-img[data-shown] {
+  clip-path: inset(0 0 0 0);
+}
+.scene-img img {
+  scale: 1.12;
+  transition: scale 1600ms var(--ease-out-soft);
+}
+.scene-img[data-shown] img {
+  scale: 1;
+}
+
+/* Chapter progress */
+.scene-step-fill {
+  scale: 0 1;
+  transition: scale 600ms var(--ease-out-soft);
+}
+.scene-step-fill[data-done] {
+  scale: 1 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .scene-pin,
+  .scene :where(h2, h3, p, li, span, button),
+  .scene-img,
+  .scene-img img,
+  .scene-step-fill {
+    transition: none !important;
+  }
+  .scene-img img {
+    scale: 1;
+  }
+}
+}
+
+/*
+ * Hero: as the hero scrolls away, the arch photo slowly pushes in.
+ * CSS scroll-driven animation (no JS); browsers without support simply skip it.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-zoom {
+      view-timeline: --hero block;
+    }
+    .hero-zoom img {
+      animation: hero-push linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes hero-push {
+  to {
+    scale: 1.14;
+  }
+}
+
+/*
+ * Smooth scrolling (Lenis, desktop only). Native CSS smooth scrolling must be
+ * off while Lenis drives the scroll, or the two fight each other.
+ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-behavior: auto !important;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+
+/*
+ * Scroll reveal: a gentle fade-up, like the reference's fadeInUp but shorter.
+ * Content is only hidden after the observer has started (it adds
+ * .reveal-ready to <html>), so without JS everything stays visible.
+ * Photos inside a revealed block also settle from a slight zoom: transform
+ * and opacity only, so it stays on the compositor and costs no layout.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-ready [data-reveal] {
+    transition:
+      opacity 700ms var(--ease-out-soft),
+      translate 700ms var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  html.reveal-ready [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  html.reveal-ready [data-reveal] img {
+    transition: scale 1400ms var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  html.reveal-ready [data-reveal]:not(.is-visible) img {
+    scale: 1.08;
+  }
+}
