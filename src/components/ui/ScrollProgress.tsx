@@ -23,7 +23,10 @@ export function ScrollProgress() {
     const update = () => {
       frame = 0;
       const { y, progress } = readScroll();
-      setVisible(y > 320);
+      // Stay out of the 3D hero's way: show once the visitor has scrolled past it.
+      const hero = document.querySelector<HTMLElement>("section.hero");
+      const threshold = hero ? hero.offsetTop + hero.offsetHeight - window.innerHeight * 0.5 : 320;
+      setVisible(y > threshold);
       ringRef.current?.style.setProperty("stroke-dashoffset", String(CIRCUMFERENCE * (1 - progress)));
       if (labelRef.current) labelRef.current.textContent = `${Math.round(progress * 100)}%`;
     };

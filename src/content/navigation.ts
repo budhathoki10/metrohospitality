@@ -5,9 +5,11 @@ export interface NavItem {
   sectionId?: string;
 }
 
+// In page order.
 export const mainNav: NavItem[] = [
-  { label: "The venue", href: "/#venue", sectionId: "venue" },
   { label: "Occasions", href: "/#occasions", sectionId: "occasions" },
+  { label: "Stay & dine", href: "/#under-one-roof", sectionId: "under-one-roof" },
+  { label: "The venue", href: "/#venue", sectionId: "venue" },
   { label: "Visit", href: "/#visit", sectionId: "visit" },
   { label: "Contact", href: "/contact" },
 ];

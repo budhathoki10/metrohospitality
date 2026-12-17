@@ -5,7 +5,9 @@ import {
   enquiryMessage,
   mapEmbedSrc,
   telHref,
+  topicMessage,
   venueWhatsappHref,
+  venueWhatsappTopicHref,
   whatsappHref,
 } from "./contact";
 import { site } from "@/content/site";
@@ -73,5 +75,14 @@ describe("maps links", () => {
   it("builds a keyless embed", () => {
     expect(mapEmbedSrc()).toContain("output=embed");
     expect(mapEmbedSrc()).toContain("28.1333106,82.2871171");
+  });
+});
+
+describe("venueWhatsappTopicHref", () => {
+  it("asks about one part of the venue, never books it", () => {
+    expect(topicMessage("the residency rooms")).toBe("Namaste! I'd like to ask about the residency rooms at Metro Hospitality.");
+    const url = new URL(venueWhatsappTopicHref("the coffee shop"));
+    expect(url.pathname).toBe(`/977${site.whatsapp.digits}`);
+    expect(url.searchParams.get("text")).toContain("ask about the coffee shop");
   });
 });

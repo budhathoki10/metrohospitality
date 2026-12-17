@@ -1,64 +1,99 @@
 import Link from "next/link";
+import { MetroDurbarArt } from "@/components/illustrations/MetroDurbarArt";
 import { Badge } from "@/components/ui/Badge";
 import { ContactActions } from "@/components/ui/ContactActions";
 import { Icon } from "@/components/ui/Icon";
-import { Photo } from "@/components/ui/Photo";
-import { PhotoButton } from "@/components/ui/PhotoButton";
-import { galleryIndex, photos } from "@/content/photos";
 import { site } from "@/content/site";
 import { ACTION_BAR_SENTINEL_ID } from "@/lib/constants";
+import { HeroStage, type HeroLabel } from "./HeroStage";
+
+const LABELS: HeroLabel[] = [
+  { key: "durbar", text: "Metro Durbar" },
+  { key: "banquet", text: "Metro Banquet" },
+  { key: "lawn", text: "Lawn & mandap" },
+  { key: "coffee", text: "Coffee shop" },
+  { key: "park", text: "Children's park" },
+];
+
+const kicker = "text-sm font-semibold uppercase tracking-[0.08em] text-green-600";
 
 /**
- * "The Arch": the courtyard's floral arch photographed at dusk, framed in
- * Metro's signature arch. No load animation: the photo is the LCP element.
+ * "Over the grounds": a 3D illustrated model of Metro that the camera flies
+ * across as the visitor scrolls, from a midday overview, over the grounds
+ * with each place labelled, down to the gate at golden hour.
+ *
+ * Three copy beats sit over the scene and cross-fade with scroll progress.
+ * The H1 and the contact actions are server-rendered and visible at once,
+ * so the 3D model (loaded when the page is idle) never delays them.
  */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title">
-      <div className="container-page grid items-center gap-9 pb-16 pt-6 sm:pt-10 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-14">
-        <div className="order-1 lg:order-2 lg:col-span-5 lg:col-start-8">
-          <div className="hero-zoom mx-auto w-[min(100%,calc(58svh*0.8))] sm:w-[min(100%,calc(60svh*0.8))] lg:w-full">
-            <PhotoButton index={galleryIndex.heroArch} className="arch aspect-[4/5] bg-surface-2 lg:aspect-[956/1130]">
-              <Photo
-                photo={photos.heroArch}
-                preload
-                loading="eager"
-                fetchPriority="high"
-                sizes="(min-width: 1440px) 520px, (min-width: 1024px) 38vw, (min-width: 640px) 60svh, 90vw"
-                focus="52% 50%"
+    <section
+      aria-labelledby="hero-title"
+      className="hero -mt-16 lg:-mt-[4.5rem]"
+      data-beat="0"
+      data-mode="poster"
+    >
+      <HeroStage poster={<MetroDurbarArt className="hero-poster-art" />} labels={LABELS}>
+        <div className="container-page flex h-full flex-col justify-end pb-6 pt-24 sm:pb-10 lg:justify-center lg:pb-0 lg:pt-[4.5rem]">
+          <div className="hero-copy max-w-[34rem]">
+            <div className="grid">
+              <div className="hero-beat" data-i="0">
+                <Badge>
+                  {site.address.locality}, {site.address.city}-9 · {site.address.district}
+                </Badge>
+                <h1 id="hero-title" className="mt-5 text-hero text-ink">
+                  Weddings, pasni and bratabandha in Tulsipur.
+                </h1>
+                <p className="mt-4 text-lead text-ink-2 sm:mt-5">
+                  {site.name} has a banquet hall and lawn, a restaurant, residency rooms, a coffee shop and a
+                  children&apos;s park, all on one site in Doghare.
+                </p>
+              </div>
+
+              <div className="hero-beat" data-i="1">
+                <p className={kicker}>The grounds</p>
+                <h2 className="mt-3 text-display text-ink">Park once. Everything else is a short walk.</h2>
+                <p className="mt-4 text-lead text-ink-2">
+                  The ceremony on the lawn, the meal from the kitchen, a coffee afterwards, and rooms for relatives
+                  coming from far away.
+                </p>
+                <p className="mt-3 text-sm text-ink-3">Illustrated map, not to scale.</p>
+              </div>
+
+              <div className="hero-beat" data-i="2">
+                <p className={kicker}>At the gate</p>
+                <h2 className="mt-3 text-display text-ink">The red carpet is ready for your guests.</h2>
+                <p className="mt-4 text-lead text-ink-2">
+                  Visit first: see the hall, taste the food and meet the team at reception before you choose a date.
+                </p>
+              </div>
+            </div>
+
+            <div id={ACTION_BAR_SENTINEL_ID} className="mt-6 sm:mt-8">
+              <ContactActions
+                className="grid grid-cols-2 sm:flex"
+                items={[
+                  { action: "call", variant: "primary", label: "Call us" },
+                  { action: "whatsapp", variant: "outline", label: "WhatsApp" },
+                ]}
               />
-            </PhotoButton>
-          </div>
-          <p className="mt-4 hidden text-center text-sm text-ink-3 lg:block">The courtyard walkway at dusk</p>
-        </div>
-
-        <div className="order-2 lg:order-1 lg:col-span-7 lg:pr-4">
-          <Badge>
-            {site.address.locality}, {site.address.city}
-          </Badge>
-          <h1 id="hero-title" className="mt-6 max-w-[14ch] text-hero text-ink">
-            Your celebration, from the gate <span className="text-ink-3">to the stage.</span>
-          </h1>
-          <p className="mt-6 max-w-[34rem] text-lead text-ink-2">
-            {site.name} brings a banquet hall, restaurant, residency, coffee shop and children&apos;s park together
-            at one address in Tulsipur, Dang.
-          </p>
-
-          <div id={ACTION_BAR_SENTINEL_ID} className="mt-8 sm:mt-10">
-            <ContactActions
-              className="grid grid-cols-2 sm:flex"
-              items={[
-                { action: "call", variant: "primary", label: "Call us" },
-                { action: "whatsapp", variant: "outline", label: "WhatsApp" },
-              ]}
-            />
-            <Link href="#venue" className="link-underline mt-5 inline-flex items-center gap-2 py-1 font-medium text-navy-900">
-              See the venue
-              <Icon name="arrowRight" size={16} className="rotate-90" />
-            </Link>
+              <div className="mt-4 flex items-center gap-5">
+                <Link href="#occasions" className="link-underline inline-flex items-center gap-2 py-1 text-[0.9375rem] font-medium text-navy-900">
+                  Skip to occasions
+                  <Icon name="arrowRight" size={16} className="rotate-90" />
+                </Link>
+                <span aria-hidden="true" className="hero-ticks hidden sm:flex">
+                  <span data-t="0" />
+                  <span data-t="1" />
+                  <span data-t="2" />
+                </span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+
+      </HeroStage>
     </section>
   );
 }

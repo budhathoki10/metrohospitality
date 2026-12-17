@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Noto_Serif_Devanagari } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
@@ -18,6 +18,15 @@ const geist = Geist({
   weight: ["400", "500", "600"],
   variable: "--font-geist",
   display: "swap",
+});
+
+// Devanagari for the Nepali greeting; only the glyphs used are worth preloading, so preload is off.
+const devanagari = Noto_Serif_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["600"],
+  variable: "--font-noto-deva",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -54,7 +63,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={geist.variable}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} ${devanagari.variable}`}>
       <body className="min-h-dvh">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(venueJsonLd()) }} />
         <CallSheetProvider>

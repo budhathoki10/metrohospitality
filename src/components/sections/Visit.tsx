@@ -1,6 +1,9 @@
 import { Badge } from "@/components/ui/Badge";
 import { ContactActions } from "@/components/ui/ContactActions";
 import { Icon } from "@/components/ui/Icon";
+import { Photo } from "@/components/ui/Photo";
+import { PhotoButton } from "@/components/ui/PhotoButton";
+import { galleryIndex, photos } from "@/content/photos";
 import { site } from "@/content/site";
 import { directionsHref, telHref, venueWhatsappHref } from "@/lib/contact";
 
@@ -44,6 +47,14 @@ export function Visit() {
                 { action: "whatsapp", variant: "outline-light", label: "WhatsApp" },
               ]}
             />
+            <figure className="mt-12 max-w-sm">
+              <PhotoButton index={galleryIndex.durbarFacade} className="aspect-[16/10] rounded-[10px] bg-navy-800">
+                <Photo photo={photos.durbarFacade} focus="50% 60%" sizes="(min-width: 640px) 384px, 90vw" />
+              </PhotoButton>
+              <figcaption className="mt-3 text-sm text-white/70">
+                Look for the cream two-storey building with the <span className="text-white">Metro Durbar</span> sign.
+              </figcaption>
+            </figure>
           </div>
 
           <dl className="divide-y divide-white/15 border-y border-white/15 lg:col-span-6 lg:col-start-7" data-reveal>

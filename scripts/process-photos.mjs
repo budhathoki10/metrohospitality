@@ -14,7 +14,11 @@ import path from "node:path";
 const SRC = "assets/source";
 const OUT = "src/assets/venue";
 
-/** Crop boxes are in source pixels (all masters are 2048 x 1365). */
+/**
+ * Crop boxes are in source pixels. p1-p6 are 2048 x 1365 (Bihebazaar, 2022).
+ * p7-p15 came from the client over WhatsApp (Dec 2026); the four marked
+ * "screenshot" are phone screenshots of Facebook posts, cropped to the photo.
+ */
 const outputs = [
   // P6: courtyard floral arch at dusk, the hero. Tall crop excludes the car (left) and most wires.
   { src: "p6-courtyard-arch.jpg", out: "hero-courtyard-arch.jpg", crop: { left: 600, top: 130, width: 956, height: 1130 } },
@@ -32,6 +36,30 @@ const outputs = [
   { src: "p2-stage-sofa.jpg", out: "stage-sofa-wide.jpg", crop: { left: 0, top: 0, width: 2048, height: 1365 } },
   // P4: restaurant, Metro Lounge and coffee shop at dusk, cinematic band.
   { src: "p4-after-dark.jpg", out: "after-dark.jpg", crop: { left: 0, top: 150, width: 2048, height: 1100 } },
+  // ---- Client photos, Dec 2026 ----
+  // P8: the two-storey Metro Durbar building (Metro Hall). Trims empty sky.
+  { src: "p8-durbar-facade.jpg", out: "durbar-facade.jpg", crop: { left: 0, top: 230, width: 1600, height: 970 } },
+  // P12 (screenshot): Metro Durbar dressed with a red carpet and floral arch.
+  { src: "p12-durbar-red-carpet-screenshot.jpg", out: "durbar-carpet.jpg", crop: { left: 0, top: 312, width: 738, height: 850 } },
+  // P9: the banquet building, lawn and red-carpet mandap in daylight. Trims sky.
+  { src: "p9-banquet-lawn.jpg", out: "banquet-lawn.jpg", crop: { left: 0, top: 300, width: 1600, height: 900 } },
+  // P15: the hall aisle lined with flowers, portrait.
+  { src: "p15-hall-aisle.jpg", out: "hall-aisle.jpg", crop: null },
+  // P10: plated meals coming off the kitchen pass, portrait 4:5.
+  { src: "p10-kitchen-plates.jpg", out: "kitchen-plates.jpg", crop: { left: 0, top: 100, width: 1200, height: 1500 } },
+  // P7: a residency twin room, portrait 4:5; the floor below the bed is trimmed.
+  { src: "p7-room-twin.jpg", out: "room-twin.jpg", crop: { left: 0, top: 40, width: 900, height: 1125 } },
+  // P13 (screenshot): the larger residency room photo from the post collage.
+  { src: "p13-rooms-collage-screenshot.jpg", out: "room-wide.jpg", crop: { left: 0, top: 402, width: 738, height: 482 } },
+  // P14 (screenshot): two baristas at the coffee shop's espresso machine.
+  { src: "p14-baristas-screenshot.jpg", out: "baristas.jpg", crop: { left: 0, top: 556, width: 738, height: 496 } },
+  // P11 (screenshot): front-of-house team greeting with a namaste at reception.
+  { src: "p11-team-namaste-screenshot.jpg", out: "team-namaste.jpg", crop: { left: 0, top: 396, width: 738, height: 740 } },
+  ...["p8-durbar-facade", "p9-banquet-lawn", "p10-kitchen-plates", "p7-room-twin"].map((n) => ({
+    src: `${n}.jpg`,
+    out: `full-${n.replace(/^p\d+-/, "")}.jpg`,
+    crop: null,
+  })),
   // Full, uncropped frames for the lightbox (honest, as photographed).
   ...["p1-entrance", "p2-stage-sofa", "p3-hall", "p4-after-dark", "p5-stage-thrones", "p6-courtyard-arch"].map((n) => ({
     src: `${n}.jpg`,

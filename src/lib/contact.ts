@@ -51,6 +51,16 @@ export function enquiryMessage(occasion?: string): string {
     : `Namaste! I have a question about ${site.name}.`;
 }
 
+/** WhatsApp opener asking about one part of the venue, e.g. "the residency rooms". */
+export function topicMessage(topic: string): string {
+  return `Namaste! I'd like to ask about ${topic.trim()} at ${site.name}.`;
+}
+
+/** The venue's WhatsApp link asking about one part of the venue. */
+export function venueWhatsappTopicHref(topic: string): string {
+  return whatsappHref(site.whatsapp.digits, topicMessage(topic));
+}
+
 /** The venue's WhatsApp link with a pre-filled message. */
 export function venueWhatsappHref(occasion?: string): string {
   return whatsappHref(site.whatsapp.digits, enquiryMessage(occasion));

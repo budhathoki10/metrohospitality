@@ -10,12 +10,21 @@ The site introduces the venue and helps visitors contact it. **There is no onlin
 - Tailwind CSS 4, with design tokens in `src/app/globals.css`: a neutral grey canvas, plus the navy (accent) and green (brand surface) taken from the official logo
 - Font: Geist (400 / 500 / 600), loaded through `next/font`
 - Official logo extracted from the Facebook profile picture by `node scripts/make-logo.mjs` (also builds the favicon and Apple icon)
-- No heavy animation libraries. Reveals use plain CSS and one IntersectionObserver, and they respect `prefers-reduced-motion`.
+- 3D hero: three.js through @react-three/fiber, in `src/components/three/`. The model is built from primitives and canvas-drawn textures, with no model files to download. It loads only after the page is idle, as a separate chunk (about 243 KB gzipped).
+- Hand-drawn SVG illustrations in `src/components/illustrations/`: the Metro Durbar poster, five service spot illustrations and a marigold toran divider. They share the 3D model's palette (`src/components/three/palette.ts`).
+- Apart from the 3D hero, there are no animation libraries. Reveals use plain CSS and one IntersectionObserver, and they respect `prefers-reduced-motion`.
 - Every route is static.
 
 ## Home page structure
 
-1. **Hero: "The Arch".** The courtyard photo sits in an arch-shaped frame. As the hero scrolls away, the photo slowly zooms in (a CSS scroll-driven animation; browsers that don't support it simply skip it).
+1. **Hero: "Over the grounds"** (`src/components/sections/Hero.tsx`, `HeroStage.tsx`, `src/components/three/`). An illustrated 3D diorama of the grounds: the Metro Durbar building, Metro Banquet, the lawn and mandap, the coffee kiosk, the children's park, the gate, string lights and falling marigold petals.
+   - The hero is a tall section with a sticky stage. Scrolling through it flies the camera from a midday overview, to a map view with each place labelled, then over the gate and down the red carpet to the door at golden hour. The windows and string lights come on as it does.
+   - Three copy beats cross-fade with scroll. The timeline lives in `src/lib/heroTimeline.ts`, which is unit-tested and free of three.js.
+   - The H1 and the Call/WhatsApp buttons are server-rendered, so the 3D never delays them. Until the scene has drawn, the SVG poster (`MetroDurbarArt`) stands in for it.
+   - With reduced motion, data saver or no WebGL, the poster stays and the 3D code is never downloaded. If WebGL fails at runtime, an error boundary falls back to the poster.
+   - Rendering pauses while the hero is off screen. Phones get fewer petals, a smaller shadow map and a lower pixel ratio.
+   - The layout of the grounds is illustrative ("not to scale"): the buildings follow the photographs, but their positions are approximate.
+   - Check it with `node qa/hero-frames.mjs`, which takes desktop and phone screenshots at three points in the scroll.
 2. **The venue walk: "From the gate to the stage"** (`src/components/sections/VenueWalk.tsx`, content in `src/content/venue.ts`).
    - A photo frame stays pinned while four chapters scroll past: Arrive, Gather, Celebrate, After dark.
    - Each chapter's photo rises into the frame like a stage curtain going up.
@@ -23,8 +32,10 @@ The site introduces the venue and helps visitors contact it. **There is no onlin
    - The facts appear in the chapter they belong to.
    - On desktop, chapters scroll on the left with the frame pinned on the right, plus a named chapter index. On phones and tablets, the frame pins at the top and moves up into the header's space when the header hides; chapters scroll beneath it, with progress bars underneath.
    - About 2 KB of client JavaScript (`SceneDriver.tsx`). It only sets attributes; the transitions are CSS.
-3. **Occasions:** one sentence in large type, where each occasion is a link that opens WhatsApp with a question about it.
-4. **Visit & contact:** the single place on the page with the address and every phone number.
+3. **Under one roof** (`src/components/sections/UnderOneRoof.tsx`, content in `src/content/services.ts`): the five parts of Metro named in its Instagram bio, each with a photo, a spot illustration and an "Ask about…" WhatsApp link. The children's park has no photo yet, so its card is an illustration.
+4. **Occasions:** each occasion is a link that opens WhatsApp with a question about it.
+5. **Namaste** (`Team.tsx`): the reception team photo, explaining why every call to action is a conversation rather than a booking form.
+6. **Visit & contact:** the single place on the page with the address and every phone number, plus a photo of the Metro Durbar building to look out for.
 
 ## Scrolling
 
@@ -42,7 +53,7 @@ The scroll feel is modelled on siddharthahospitality.com, which uses GSAP Scroll
 
 ## Performance
 
-Lighthouse mobile results (Moto G class phone, 4× CPU slowdown), measured on this build:
+Lighthouse mobile results (Moto G class phone, 4× CPU slowdown), measured **before the 3D hero was added**. Re-measure them: the hero's LCP is now its server-rendered headline text, and the three.js chunk loads after the page is idle.
 
 | | Home | Contact | Reference site, home |
 |---|---|---|---|
@@ -96,7 +107,8 @@ node scripts/make-brand-assets.mjs   # rebuild the Open Graph image and Apple ic
 ## Still needed from the client
 
 1. **The WhatsApp number.** The site uses 984-3084204, which is the only number marked "WhatsApp" in the public listings. Also: which number belongs to which person or desk.
-2. **Permission to use the photos.** All six are the venue's own photos from its Bihebazaar listing (2022). Newer, higher-resolution photos would be welcome, especially of the restaurant, rooms, coffee shop, children's park and food.
+2. **Permission to use the photos.** Six are the venue's own photos from its Bihebazaar listing (2022). The other nine were sent over WhatsApp in December 2026. Four of those are phone screenshots of Facebook posts, cropped to the photo and only 738 px wide: the team, the baristas, the room collage and the red-carpet entrance. The originals would be sharper. **A photo of the children's park** is still missing; its card uses an illustration until then.
+   - Also: is "Metro Durbar / Metro Hall" the residency and restaurant building? The 3D map labels it only by its sign for now.
 3. **Details to publish.** Hall capacity, rooms, menus and rates, opening hours and an email address. None of these are public yet, so the site leaves them out.
 4. **What the site may claim.** Should it mention air conditioning, booking the courtyard or lawn for events, or the Metro Lounge or bar by name? All are visible in the photos, but none is stated anywhere, so the site doesn't claim them yet.
 5. **Copy approval.** The hero line ("Your celebration, from the gate to the stage.") and the three-step "Visit & contact" process.
