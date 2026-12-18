@@ -32,6 +32,11 @@
   --color-green-900: #123b2d;
   --color-green-600: #2f7a5c;
   --color-green-300: #8fc7ae;
+  /* Celebration accents, from the venue's flowers and red carpet. Decorative only. */
+  --color-marigold-400: #f2a33a;
+  --color-marigold-600: #e27f1b;
+  --color-vermilion-600: #c8282f;
+  --color-cream-100: #f8efcf;
 
   /* Semantic */
   --color-success: #1e7f4f;
@@ -39,6 +44,7 @@
   --color-error: #b42318;
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-deva: var(--font-noto-deva), "Noto Sans Devanagari", "Kohinoor Devanagari", serif;
 
   --text-hero: clamp(2.5rem, 1.75rem + 3vw, 4rem);
   --text-hero--line-height: 1.05;
@@ -262,25 +268,179 @@
 }
 
 /*
- * Hero: as the hero scrolls away, the arch photo slowly pushes in.
- * CSS scroll-driven animation (no JS); browsers without support simply skip it.
+ * Hero: "Over the grounds". A tall section with a sticky stage; HeroStage
+ * writes --dusk (0..1) and data-beat as the visitor scrolls through it.
+ * The 3D canvas fades in over the illustrated poster once it has drawn.
  */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-zoom {
-      view-timeline: --hero block;
-    }
-    .hero-zoom img {
-      animation: hero-push linear both;
-      animation-timeline: --hero;
-      animation-range: exit 0% exit 100%;
-    }
+@layer components {
+.hero {
+  --dusk: 0;
+  position: relative;
+  /* Phones: a short pass. Desktop: room for the camera to travel. */
+  height: 250svh;
+}
+@media (width >= 64rem) {
+  .hero {
+    height: 300svh;
   }
 }
-@keyframes hero-push {
-  to {
-    scale: 1.14;
+/*
+ * Reduced motion skips the 3D: the beats still change, over a shorter run.
+ * Height never depends on JS state, or content below would jump when 3D loads.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: 170svh;
   }
+}
+.hero-sky {
+  background: linear-gradient(180deg, #c9def3 0%, #e6eef3 46%, var(--color-canvas) 100%);
+}
+.hero-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #f0a77e 0%, #f9cfa2 42%, #f6ebdd 100%);
+  opacity: var(--dusk);
+}
+/* A soft sun that sinks and warms toward golden hour. */
+.hero-sun {
+  width: 44vmin;
+  height: 44vmin;
+  right: 14%;
+  top: calc(6% + var(--dusk) * 30%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 248 220 / 0.95), rgb(255 236 190 / 0.4) 55%, transparent);
+  filter: saturate(calc(1 + var(--dusk)));
+}
+
+.hero-poster {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 13svh;
+  transition: opacity 900ms var(--ease-out-soft);
+}
+.hero-poster[data-hidden] {
+  opacity: 0;
+}
+.hero-poster-art {
+  width: 170%;
+  max-width: none;
+  flex: none;
+}
+@media (width >= 40rem) {
+  .hero-poster-art {
+    width: 130%;
+  }
+}
+@media (width >= 64rem) {
+  .hero-poster {
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 4rem;
+  }
+  .hero-poster-art {
+    width: min(64vw, 72rem);
+    margin-right: -1vw;
+  }
+}
+
+.hero-canvas {
+  opacity: 0;
+  transition: opacity 1100ms var(--ease-out-soft);
+}
+.hero-canvas[data-ready] {
+  opacity: 1;
+}
+
+/* Keep the copy legible over the scene: a light wash behind it. */
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgb(250 249 247 / 0.97) 0%, rgb(250 249 247 / 0.93) 50%, rgb(250 249 247 / 0) 66%);
+}
+@media (width >= 64rem) {
+  .hero-stage::after {
+    background: linear-gradient(90deg, rgb(250 249 247 / 0.94) 0%, rgb(250 249 247 / 0.9) 38%, rgb(250 249 247 / 0) 54%);
+  }
+}
+
+.hero-beat {
+  grid-area: 1 / 1;
+  /* Shorter beats sit right above the buttons instead of leaving a gap. */
+  align-self: end;
+  opacity: 0;
+  translate: 0 14px;
+  pointer-events: none;
+  transition:
+    opacity 450ms var(--ease-out-soft),
+    translate 650ms var(--ease-out-soft);
+}
+.hero[data-beat="0"] .hero-beat[data-i="0"],
+.hero[data-beat="1"] .hero-beat[data-i="1"],
+.hero[data-beat="2"] .hero-beat[data-i="2"] {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+.hero-ticks {
+  gap: 6px;
+}
+.hero-ticks span {
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-line-strong);
+  transition: background-color 300ms;
+}
+.hero-ticks [data-t="0"],
+.hero:is([data-beat="1"], [data-beat="2"]) .hero-ticks [data-t="1"],
+.hero[data-beat="2"] .hero-ticks [data-t="2"] {
+  background: var(--color-navy-900);
+}
+
+/* Labels pinned to the 3D buildings; position and opacity are written per frame. */
+.hero-label {
+  will-change: transform, opacity;
+}
+.hero-label-chip {
+  position: absolute;
+  translate: -50% calc(-100% - 10px);
+  white-space: nowrap;
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-navy-900);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgb(6 21 53 / 0.16);
+}
+.hero-label-chip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 10px;
+  translate: -50% 0;
+  background: var(--color-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-beat {
+    translate: none !important;
+    transition: opacity 200ms linear;
+  }
+  .hero-poster,
+  .hero-canvas {
+    transition: none;
+  }
+}
 }
 
 /*

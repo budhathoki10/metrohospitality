@@ -90,6 +90,23 @@ test.describe("honest, contact-only experience", () => {
     await expect(page.locator('a[href*="google.com/maps/dir/?api=1&destination=28.1333106,82.2871171"]').first()).toBeAttached();
   });
 
+  test("each part of the venue asks a pre-filled WhatsApp question", async ({ page }) => {
+    await page.goto("/");
+    // services.ts imports photos, which Playwright cannot load: the five are listed here.
+    const expected = {
+      banquet: "the banquet hall and lawn",
+      restaurant: "the restaurant and catering menus",
+      residency: "the residency rooms",
+      coffee: "the coffee shop",
+      park: "the children's park",
+    };
+    await expect(page.locator("#under-one-roof a[data-service]")).toHaveCount(Object.keys(expected).length);
+    for (const [id, topic] of Object.entries(expected)) {
+      const href = (await page.locator(`a[data-service="${id}"]`).getAttribute("href"))!;
+      expect(new URL(href).searchParams.get("text")).toContain(`ask about ${topic}`);
+    }
+  });
+
   test("each occasion asks a pre-filled WhatsApp question", async ({ page }) => {
     await page.goto("/");
     const list = page.locator("#occasions a[data-occasion]");
@@ -108,7 +125,7 @@ test.describe("honest, contact-only experience", () => {
       const res = await request.get(href.split("#")[0] || "/");
       expect(res.status(), href).toBe(200);
     }
-    for (const id of ["venue", "occasions", "visit"]) await expect(page.locator(`#${id}`)).toBeAttached();
+    for (const id of ["venue", "under-one-roof", "occasions", "visit"]) await expect(page.locator(`#${id}`)).toBeAttached();
   });
 });
 
@@ -127,23 +144,23 @@ test.describe("interactions", () => {
 
   test("lightbox opens, navigates with arrow keys and closes", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: /View all 6 photos/ }).click();
+    await page.getByRole("button", { name: /View all 14 photos/ }).click();
     const box = page.getByRole("dialog", { name: "The courtyard at dusk" });
     await expect(box).toBeVisible();
-    await expect(box.getByText("1 / 6")).toBeVisible();
+    await expect(box.getByText("1 / 14")).toBeVisible();
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("dialog", { name: "The banquet entrance" })).toBeVisible();
     await page.keyboard.press("ArrowLeft");
     await page.keyboard.press("ArrowLeft");
-    await expect(page.getByRole("dialog", { name: "Metro after dark" })).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "The team at reception" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.locator("dialog[open]")).toHaveCount(0);
   });
 
-  test("tapping the hero photo opens it in the lightbox", async ({ page }) => {
+  test("tapping a section photo opens it in the lightbox", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "View larger: The courtyard at dusk" }).click();
-    await expect(page.getByRole("dialog", { name: "The courtyard at dusk" })).toBeVisible();
+    await page.getByRole("button", { name: "View larger: The team at reception" }).click();
+    await expect(page.getByRole("dialog", { name: "The team at reception" })).toBeVisible();
   });
 
   test("map loads only on request", async ({ page }) => {
@@ -195,11 +212,58 @@ test.describe("interactions", () => {
     await page.goto("/");
     const bar = page.getByRole("navigation", { name: "Quick contact", includeHidden: true });
     await expect(bar).toBeHidden();
-    await page.evaluate(() => window.scrollTo(0, 2500));
+    // The hero's actions stay on its sticky stage until the hero has scrolled past.
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await page.waitForTimeout(200);
+    await expect(bar).toBeHidden();
+    await page.evaluate(() => {
+      const hero = document.querySelector<HTMLElement>("section.hero")!;
+      window.scrollTo(0, hero.offsetTop + hero.offsetHeight + 200);
+    });
     await expect(bar).toBeVisible();
     await expect(bar.getByRole("link", { name: /Directions/ })).toHaveAttribute("href", /destination=28\.1333106/);
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(bar).toBeHidden();
+  });
+});
+
+test.describe("3D hero", () => {
+  async function scrollHeroTo(page: Page, p: number) {
+    await page.evaluate((p) => {
+      const hero = document.querySelector<HTMLElement>("section.hero")!;
+      window.scrollTo(0, hero.offsetTop + (hero.offsetHeight - window.innerHeight) * p);
+    }, p);
+  }
+
+  test("the headline and contact actions render before any 3D code", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+    await expect(page.locator("#primary-actions").getByRole("button", { name: "Call us" })).toBeInViewport();
+    await expect(page.locator(".hero-poster svg")).toBeAttached();
+  });
+
+  test("the copy moves through three beats as the visitor scrolls", async ({ page }) => {
+    await page.goto("/");
+    const hero = page.locator("section.hero");
+    for (const [p, beat] of [
+      [0, "0"],
+      [0.45, "1"],
+      [0.95, "2"],
+      [0.1, "0"],
+    ] as const) {
+      await scrollHeroTo(page, p);
+      await expect(hero).toHaveAttribute("data-beat", beat);
+    }
+  });
+
+  test("with reduced motion the 3D scene is never downloaded", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    await page.goto("http://localhost:3100/");
+    await page.waitForTimeout(2500);
+    await expect(page.locator(".hero-canvas")).toHaveCount(0);
+    await expect(page.locator("section.hero")).toHaveAttribute("data-mode", "poster");
+    await context.close();
   });
 });
 
@@ -269,6 +333,20 @@ test.describe("venue walk", () => {
 });
 
 test.describe("scrolling", () => {
+  // These tests time scroll animations. Headless Chromium renders WebGL in
+  // software, which starves the CPU when workers run in parallel; the 3D hero
+  // is not under test here (see "3D hero" and qa/hero-frames.mjs), so it
+  // falls back to its poster.
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+        if (type.startsWith("webgl")) return null;
+        return (original as (...a: unknown[]) => unknown).call(this, type, ...rest);
+      } as typeof original;
+    });
+  });
+
   test("smooth scrolling runs on mouse devices only, and never ships to phones", async ({ page }, info) => {
     const lenisRequests: string[] = [];
     page.on("request", (r) => {
@@ -301,8 +379,9 @@ test.describe("scrolling", () => {
     await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Occasions" }).click();
     await expect(page).toHaveURL(/#occasions$/);
     await expect
+      // Generous timeout: headless runs render the 3D hero in software, which slows the glide under parallel load.
       .poll(async () => Math.round(await page.locator("#occasions").evaluate((el) => el.getBoundingClientRect().top)), {
-        timeout: 4000,
+        timeout: 10000,
       })
       .toBe(88);
   });
@@ -312,7 +391,14 @@ test.describe("scrolling", () => {
     await page.goto("/");
     const ring = page.getByRole("button", { name: "Back to top" });
     await expect(ring).toBeHidden();
-    await page.evaluate(() => window.scrollTo(0, 2000));
+    // Hidden while the 3D hero is on screen; it appears once the hero is behind you.
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    await page.waitForTimeout(300);
+    await expect(ring).toBeHidden();
+    await page.evaluate(() => {
+      const hero = document.querySelector<HTMLElement>("section.hero")!;
+      window.scrollTo(0, hero.offsetTop + hero.offsetHeight);
+    });
     await expect(ring).toBeVisible();
     await expect(ring).toContainText(/\d+%/);
     await ring.click();

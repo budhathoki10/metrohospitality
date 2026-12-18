@@ -11,6 +11,7 @@
  *  - BB   Bihebazaar listing bihebazaar.com/metro-banquet
  *  - SJ   Sojhai listing     sojhai.com/banquets/metro-hospitality
  *  - GM   Google Maps pin    maps.app.goo.gl/A8cwPTSXuBBgMxwf9 (supplied by the client)
+ *  - LC   Logo card sent by the client (Dec 2026): "Ph. 9857860011/9857860012"
  */
 
 export type PhoneKind = "landline" | "mobile";
@@ -30,7 +31,7 @@ export const site = {
   name: "Metro Hospitality",
   shortName: "Metro",
   /** Signage on the building reads "METRO BANQUET" (photo) and BB lists "Metro Banquet". */
-  alsoKnownAs: ["Metro Banquet", "Metro Hospitality Dang"],
+  alsoKnownAs: ["Metro Banquet", "Metro Durbar", "Metro Hospitality Dang"],
   /** IG bio: "Metro Restaurant, Residency, Banquet, Coffeeshop & Children Park". */
   services: ["Banquet hall", "Restaurant", "Residency", "Coffee shop", "Children's park"],
 
@@ -54,8 +55,8 @@ export const site = {
 
   phones: [
     { label: "Reception (landline)", display: "082-416155", digits: "82416155", kind: "landline", source: "FB, BB" },
-    { label: "Mobile", display: "985-7860011", digits: "9857860011", kind: "mobile", source: "FB" },
-    { label: "Mobile", display: "985-7860012", digits: "9857860012", kind: "mobile", source: "FB" },
+    { label: "Mobile", display: "985-7860011", digits: "9857860011", kind: "mobile", source: "FB, LC" },
+    { label: "Mobile", display: "985-7860012", digits: "9857860012", kind: "mobile", source: "FB, LC" },
     { label: "Mobile", display: "985-7860013", digits: "9857860013", kind: "mobile", source: "FB" },
     { label: "Mobile", display: "986-8282249", digits: "9868282249", kind: "mobile", source: "FB, BB" },
     { label: "Mobile & WhatsApp", display: "984-3084204", digits: "9843084204", kind: "mobile", source: "BB" },

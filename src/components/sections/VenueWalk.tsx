@@ -31,7 +31,8 @@ export function VenueWalk() {
           className="mx-auto w-full max-w-[calc(42svh*4/3)] pb-8 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:mx-0 lg:max-w-none lg:pb-0"
           data-reveal
         >
-          <Badge>The venue</Badge>
+          {/* Follows the scene's day/night tone, so it stays visible after dark. */}
+          <Badge className="!border-[var(--scene-line)] !text-[var(--scene-fg)]">The venue</Badge>
           <h2 id="venue-title" className="mt-6 text-display text-[var(--scene-fg)]">
             A walk from the gate to the stage
           </h2>

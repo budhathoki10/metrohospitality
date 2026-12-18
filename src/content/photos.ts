@@ -1,6 +1,7 @@
 /**
- * Registry of venue photographs. All six are real photographs of Metro
- * Hospitality published on the venue's Bihebazaar listing (May 2022).
+ * Registry of venue photographs. The first six are the venue's own photos from
+ * its Bihebazaar listing (May 2022); the rest were sent by the client over
+ * WhatsApp in December 2026.
  * Replace a photo by swapping its import; every component reads from here.
  *
  * Crops are produced by scripts/process-photos.mjs from assets/source/.
@@ -21,6 +22,19 @@ import fullHall from "@/assets/venue/full-hall.jpg";
 import fullAfterDark from "@/assets/venue/full-after-dark.jpg";
 import fullStageThrones from "@/assets/venue/full-stage-thrones.jpg";
 import fullCourtyardArch from "@/assets/venue/full-courtyard-arch.jpg";
+import durbarFacade from "@/assets/venue/durbar-facade.jpg";
+import durbarCarpet from "@/assets/venue/durbar-carpet.jpg";
+import banquetLawn from "@/assets/venue/banquet-lawn.jpg";
+import hallAisle from "@/assets/venue/hall-aisle.jpg";
+import kitchenPlates from "@/assets/venue/kitchen-plates.jpg";
+import roomTwin from "@/assets/venue/room-twin.jpg";
+import roomWide from "@/assets/venue/room-wide.jpg";
+import baristas from "@/assets/venue/baristas.jpg";
+import teamNamaste from "@/assets/venue/team-namaste.jpg";
+import fullDurbarFacade from "@/assets/venue/full-durbar-facade.jpg";
+import fullBanquetLawn from "@/assets/venue/full-banquet-lawn.jpg";
+import fullKitchenPlates from "@/assets/venue/full-kitchen-plates.jpg";
+import fullRoomTwin from "@/assets/venue/full-room-twin.jpg";
 
 export interface Photo {
   src: StaticImageData;
@@ -64,6 +78,42 @@ export const photos = {
     src: afterDark,
     alt: "Metro Hospitality's restaurant and lounge buildings lit with string lights at dusk as a car arrives",
   },
+  durbarFacade: {
+    src: durbarFacade,
+    alt: "The cream two-storey Metro Durbar building with a blue roofline, arched windows and the Metro Hall sign over a paved forecourt",
+  },
+  durbarCarpet: {
+    src: durbarCarpet,
+    alt: "A red carpet and a pink and white floral arch leading to the Metro Durbar entrance on a sunny day",
+  },
+  banquetLawn: {
+    src: banquetLawn,
+    alt: "The Metro Banquet building beside a green lawn, with a red-carpeted walkway under red and white drapes",
+  },
+  hallAisle: {
+    src: hallAisle,
+    alt: "A white aisle through the banquet hall, lined with pink, peach and yellow flowers, leading to a draped stage",
+  },
+  kitchenPlates: {
+    src: kitchenPlates,
+    alt: "Rows of plated meals of rice, curried meat, onion and cucumber lined up on the pass in Metro's kitchen",
+  },
+  roomTwin: {
+    src: roomTwin,
+    alt: "A residency room with two beds made in white and red, a towel folded into swans and a marble floor",
+  },
+  roomWide: {
+    src: roomWide,
+    alt: "A bright residency room with two double beds, red cushions and a towel folded into a swan",
+  },
+  baristas: {
+    src: baristas,
+    alt: "Two smiling baristas holding up portafilters in front of the espresso machine at the Metro coffee shop",
+  },
+  teamNamaste: {
+    src: teamNamaste,
+    alt: "Two members of the Metro front-of-house team greeting with a namaste at the reception desk",
+  },
 } satisfies Record<string, Photo>;
 
 /** Uncropped frames for the lightbox, in walk-through order. */
@@ -74,6 +124,14 @@ export const gallery: (Photo & { caption: string })[] = [
   { src: fullStageThrones, caption: "The stage", alt: photos.stageThrones.alt },
   { src: fullStageSofa, caption: "A stage set for a function", alt: photos.stageSofaWide.alt },
   { src: fullAfterDark, caption: "Metro after dark", alt: photos.afterDark.alt },
+  { src: fullDurbarFacade, caption: "The Metro Durbar building", alt: photos.durbarFacade.alt },
+  { src: durbarCarpet, caption: "The red carpet out at Metro Durbar", alt: photos.durbarCarpet.alt },
+  { src: fullBanquetLawn, caption: "The banquet lawn by day", alt: photos.banquetLawn.alt },
+  { src: hallAisle, caption: "The hall dressed in flowers", alt: photos.hallAisle.alt },
+  { src: fullKitchenPlates, caption: "From the Metro kitchen", alt: photos.kitchenPlates.alt },
+  { src: fullRoomTwin, caption: "A residency room", alt: photos.roomTwin.alt },
+  { src: baristas, caption: "The coffee shop", alt: photos.baristas.alt },
+  { src: teamNamaste, caption: "The team at reception", alt: photos.teamNamaste.alt },
 ];
 
 /** Index into `gallery` for each section photo, so a tap opens the matching frame. */
@@ -84,4 +142,12 @@ export const galleryIndex = {
   stageThrones: 3,
   stageSofa: 4,
   afterDark: 5,
+  durbarFacade: 6,
+  durbarCarpet: 7,
+  banquetLawn: 8,
+  hallAisle: 9,
+  kitchenPlates: 10,
+  roomTwin: 11,
+  baristas: 12,
+  teamNamaste: 13,
 } as const;

@@ -1,0 +1,38 @@
+/**
+ * Colours of the 3D diorama, sampled from the venue photographs and the logo.
+ * Shared with the SVG illustrations so the poster and the 3D model match.
+ */
+export const palette = {
+  cream: "#f1e2b2",
+  creamLight: "#f8efcf",
+  trim: "#fbf8f0",
+  roofBlue: "#2d5ca6",
+  roofBlueDark: "#1f4482",
+  navy: "#0a2257",
+  glass: "#33425c",
+  gold: "#d3a23d",
+  maroon: "#7a1f2b",
+  carpet: "#c8282f",
+  banquetWall: "#f6f4ee",
+  banquetFascia: "#b8322c",
+  bracket: "#6d3a26",
+  paver: "#d8d2c6",
+  paverLine: "#c4bdb0",
+  paverRed: "#b4463a",
+  paverDark: "#3c3d44",
+  lawn: "#79ad5e",
+  lawnDark: "#5f9448",
+  soil: "#c9a97c",
+  soilDark: "#a9875b",
+  trunk: "#6b4a32",
+  leaf: "#3f8a4a",
+  leafLight: "#5ea35a",
+  cypress: "#8cb94a",
+  marigold: "#f2a33a",
+  marigoldDeep: "#e27f1b",
+  pink: "#ec9fb6",
+  white: "#ffffff",
+  bulbOff: "#8c7b5a",
+  bulbOn: "#ffd58a",
+  green900: "#123b2d",
+} as const;
