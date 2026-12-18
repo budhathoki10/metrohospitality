@@ -6,21 +6,25 @@ import { Icon, type IconName } from "./Icon";
 export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "light" | "outline-light";
 export type ButtonSize = "md" | "lg";
 
+/*
+ * Square-shouldered buttons with a thin border: closer to a printed
+ * invitation than an app. Charcoal on ivory, ivory on charcoal.
+ */
 const base =
-  "relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-[4px] font-medium transition-[background-color,border-color,color] duration-150 ease-out aria-disabled:pointer-events-none aria-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50";
+  "relative inline-flex select-none items-center justify-center gap-2.5 whitespace-nowrap rounded-[2px] font-sans font-semibold tracking-[0.01em] transition-[background-color,border-color,color,transform] duration-200 ease-[var(--ease-out-soft)] active:translate-y-px aria-disabled:pointer-events-none aria-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-navy-900 text-white hover:bg-navy-800 active:bg-navy-950",
-  secondary: "bg-green-900 text-white hover:bg-green-950 active:bg-green-950",
-  outline: "border border-line-strong bg-surface text-ink hover:border-ink-3 active:bg-surface-2",
-  ghost: "text-navy-900 hover:bg-navy-900/[0.06] active:bg-navy-900/10",
-  light: "bg-white text-navy-900 hover:bg-canvas active:bg-surface-2",
-  "outline-light": "border border-white/30 text-white hover:border-white/70 hover:bg-white/[0.06] active:bg-white/10",
+  primary: "bg-charcoal text-ivory hover:bg-charcoal-3 active:bg-charcoal-deep",
+  secondary: "bg-gold text-charcoal hover:bg-gold-light active:bg-gold",
+  outline: "border border-charcoal/30 text-ink hover:border-charcoal hover:bg-charcoal/[0.04] active:bg-charcoal/[0.08]",
+  ghost: "text-ink hover:bg-charcoal/[0.05] active:bg-charcoal/[0.09]",
+  light: "bg-ivory text-charcoal hover:bg-white active:bg-ivory-2",
+  "outline-light": "border border-ivory/40 text-ivory hover:border-ivory hover:bg-ivory/[0.08] active:bg-ivory/[0.14]",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  md: "h-10 px-4 text-[0.9375rem]",
-  lg: "h-12 px-5 text-base",
+  md: "h-11 px-5 text-[0.9375rem]",
+  lg: "h-[3.25rem] px-7 text-base",
 };
 
 interface StyleProps {

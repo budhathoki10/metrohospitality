@@ -1,7 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { site } from "../src/content/site";
-import { occasions } from "../src/content/occasions";
 
 const isMobile = (name: string) => name === "mobile";
 
@@ -13,10 +12,22 @@ async function scrollThrough(page: Page) {
   }
 }
 
+/** Headless Chromium renders WebGL in software; tests that are not about the 3D chapter skip it. */
+async function disableWebGL(page: Page) {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      if (type.startsWith("webgl")) return null;
+      return (original as (...a: unknown[]) => unknown).call(this, type, ...rest);
+    } as typeof original;
+  });
+}
+
 test.describe("structure and SEO", () => {
   test("home has one h1, metadata and valid JSON-LD", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("h1")).toContainText("Where every moment");
     await expect(page).toHaveTitle(/Metro Hospitality, Tulsipur/);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Doghare, Tulsipur-9, Dang/);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
@@ -32,9 +43,15 @@ test.describe("structure and SEO", () => {
     expect(ld.maximumAttendeeCapacity).toBeUndefined();
   });
 
+  test("home presents its eight chapters in order", async ({ page }) => {
+    await page.goto("/");
+    const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((e) => e.id));
+    expect(ids).toEqual(["welcome", "story", "discover", "celebrate", "stay-dine", "people", "gallery", "visit"]);
+  });
+
   test("contact page has its own title and canonical", async ({ page }) => {
     await page.goto("/contact");
-    await expect(page.locator("h1")).toHaveText("Get in touch");
+    await expect(page.locator("h1")).toContainText("Plan your");
     await expect(page).toHaveTitle(/^Contact \| Metro Hospitality/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/contact$/);
   });
@@ -65,6 +82,14 @@ test.describe("honest, contact-only experience", () => {
     }
   });
 
+  test("no invented figures: capacities, prices or ratings", async ({ page }) => {
+    await page.goto("/");
+    const text = await page.locator("main").innerText();
+    expect(text).not.toMatch(/\b\d{2,4}\s*(guests|people|pax|seats)\b/i);
+    expect(text).not.toMatch(/(rs\.?|npr|रु)\s*\d/i);
+    expect(text).not.toMatch(/★|\b\d(\.\d)?\s*\/\s*5\b/);
+  });
+
   test("every phone number is a valid tel: link", async ({ page }) => {
     await page.goto("/contact");
     const hrefs = await page.locator('main a[href^="tel:"]').evaluateAll((els) => els.map((e) => e.getAttribute("href")));
@@ -77,9 +102,10 @@ test.describe("honest, contact-only experience", () => {
   test("WhatsApp, directions and social links are correct and open safely", async ({ page }) => {
     await page.goto("/");
     const wa = page.locator('a[href^="https://wa.me/"]');
-    expect(await wa.count()).toBeGreaterThan(occasions.length);
+    expect(await wa.count()).toBeGreaterThanOrEqual(3);
     for (const href of await wa.evaluateAll((els) => els.map((e) => e.getAttribute("href")!))) {
       expect(href.startsWith(`https://wa.me/977${site.whatsapp.digits}`)).toBe(true);
+      expect(new URL(href).searchParams.get("text")).toMatch(/^Namaste!/);
     }
     const external = page.locator('a[target="_blank"]');
     for (const rel of await external.evaluateAll((els) => els.map((e) => e.getAttribute("rel")))) {
@@ -90,49 +116,32 @@ test.describe("honest, contact-only experience", () => {
     await expect(page.locator('a[href*="google.com/maps/dir/?api=1&destination=28.1333106,82.2871171"]').first()).toBeAttached();
   });
 
-  test("each part of the venue asks a pre-filled WhatsApp question", async ({ page }) => {
+  test("rooms and menus ask a pre-filled WhatsApp question", async ({ page }) => {
     await page.goto("/");
-    // services.ts imports photos, which Playwright cannot load: the five are listed here.
-    const expected = {
-      banquet: "the banquet hall and lawn",
-      restaurant: "the restaurant and catering menus",
-      residency: "the residency rooms",
-      coffee: "the coffee shop",
-      park: "the children's park",
-    };
-    await expect(page.locator("#under-one-roof a[data-service]")).toHaveCount(Object.keys(expected).length);
-    for (const [id, topic] of Object.entries(expected)) {
-      const href = (await page.locator(`a[data-service="${id}"]`).getAttribute("href"))!;
-      expect(new URL(href).searchParams.get("text")).toContain(`ask about ${topic}`);
-    }
-  });
-
-  test("each occasion asks a pre-filled WhatsApp question", async ({ page }) => {
-    await page.goto("/");
-    const list = page.locator("#occasions a[data-occasion]");
-    await expect(list).toHaveCount(occasions.length);
-    for (const o of occasions) {
-      const link = page.locator(`#occasions a[data-occasion="${o.name}"]`);
-      const text = new URL((await link.getAttribute("href"))!).searchParams.get("text")!;
-      expect(text).toContain(`ask about holding a ${o.name.toLowerCase()}`);
+    for (const topic of ["the residency rooms", "the lounge and catering menus"]) {
+      await expect(page.locator(`#stay-dine a[href^="https://wa.me/"][href*="${encodeURIComponent(topic)}"]`)).toHaveCount(1);
     }
   });
 
   test("internal links all resolve", async ({ page, request }) => {
     await page.goto("/");
-    const hrefs = await page.locator('a[href^="/"]').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute("href")!))]);
+    const hrefs = await page.locator('a[href^="/"], a[href^="#"]').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute("href")!))]);
     for (const href of hrefs) {
-      const res = await request.get(href.split("#")[0] || "/");
-      expect(res.status(), href).toBe(200);
+      const [path, hash] = href.split("#");
+      if (path) {
+        const res = await request.get(path);
+        expect(res.status(), href).toBe(200);
+      }
+      if (hash && (!path || path === "/")) await expect(page.locator(`#${hash}`), href).toBeAttached();
     }
-    for (const id of ["venue", "under-one-roof", "occasions", "visit"]) await expect(page.locator(`#${id}`)).toBeAttached();
   });
 });
 
 test.describe("interactions", () => {
   test("call sheet lists every number and closes with Escape", async ({ page }, info) => {
     await page.goto("/");
-    const trigger = page.locator("#primary-actions").getByRole("button", { name: "Call us" });
+    await page.locator("#celebrate").scrollIntoViewIfNeeded();
+    const trigger = page.locator("#celebrate").getByRole("button", { name: "Call the venue" });
     await trigger.click();
     const sheet = page.getByRole("dialog", { name: "Call Metro Hospitality" });
     await expect(sheet).toBeVisible();
@@ -142,25 +151,40 @@ test.describe("interactions", () => {
     if (!isMobile(info.project.name)) await expect(trigger).toBeFocused();
   });
 
-  test("lightbox opens, navigates with arrow keys and closes", async ({ page }) => {
+  test("lightbox opens from a photo, navigates with arrow keys and closes", async ({ page }) => {
+    await disableWebGL(page);
     await page.goto("/");
-    await page.getByRole("button", { name: /View all 14 photos/ }).click();
-    const box = page.getByRole("dialog", { name: "The courtyard at dusk" });
-    await expect(box).toBeVisible();
-    await expect(box.getByText("1 / 14")).toBeVisible();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.getByRole("dialog", { name: "The banquet entrance" })).toBeVisible();
-    await page.keyboard.press("ArrowLeft");
-    await page.keyboard.press("ArrowLeft");
+    await page.locator("#people").getByRole("button", { name: "View larger: The team at reception" }).click();
     await expect(page.getByRole("dialog", { name: "The team at reception" })).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByRole("dialog", { name: "At the coffee counter" })).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByRole("dialog", { name: "The banquet lawn" })).toBeVisible();
+    await page.keyboard.press("ArrowLeft");
+    await expect(page.getByRole("dialog", { name: "At the coffee counter" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.locator("dialog[open]")).toHaveCount(0);
   });
 
-  test("tapping a section photo opens it in the lightbox", async ({ page }) => {
+  test("gallery filters, and the lightbox browses within the filter", async ({ page }) => {
+    await disableWebGL(page);
     await page.goto("/");
-    await page.getByRole("button", { name: "View larger: The team at reception" }).click();
-    await expect(page.getByRole("dialog", { name: "The team at reception" })).toBeVisible();
+    const gallery = page.locator("#gallery");
+    await gallery.scrollIntoViewIfNeeded();
+    const tiles = gallery.locator("ul > li");
+    const all = await tiles.count();
+    expect(all).toBeGreaterThanOrEqual(15);
+    await gallery.getByRole("button", { name: /^People/ }).click();
+    await expect(gallery.getByRole("button", { name: /^People/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(tiles).toHaveCount(2);
+    await tiles.first().getByRole("button").click();
+    const box = page.locator("dialog[open]");
+    await expect(box.getByText("1 / 2")).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    await expect(box.getByText("2 / 2")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await gallery.getByRole("button", { name: /^All/ }).click();
+    await expect(tiles).toHaveCount(all);
   });
 
   test("map loads only on request", async ({ page }) => {
@@ -180,28 +204,44 @@ test.describe("interactions", () => {
     await expect(page).toHaveURL(/#main$/);
   });
 
-  test("desktop nav marks the current page and section", async ({ page }, info) => {
+  test("desktop nav marks the current page and chapter", async ({ page }, info) => {
     test.skip(isMobile(info.project.name), "desktop navigation only");
+    await disableWebGL(page);
     await page.goto("/contact");
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Contact" })).toHaveAttribute("aria-current", "page");
     await page.goto("/");
-    await page.locator("#occasions").scrollIntoViewIfNeeded();
-    await page.evaluate(() => document.getElementById("occasions")!.scrollIntoView());
-    await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Occasions" })).toHaveAttribute(
+    await page.evaluate(() => document.getElementById("stay-dine")!.scrollIntoView());
+    await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Stay & dine" })).toHaveAttribute(
       "aria-current",
       "location",
     );
   });
 
+  test("header is a solid ivory bar from the first paint, so the logo and nav keep their contrast", async ({ page }) => {
+    await disableWebGL(page);
+    await page.goto("/");
+    const header = page.locator("header").first();
+    const alpha = () =>
+      header.evaluate((el) => {
+        const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g)!.map(Number);
+        return m[3] ?? 1;
+      });
+    expect(await alpha()).toBeGreaterThanOrEqual(0.9);
+    await page.evaluate(() => window.scrollTo(0, document.getElementById("story")!.offsetTop + 200));
+    await page.evaluate(() => window.scrollTo(0, document.getElementById("story")!.offsetTop + 100));
+    expect(await alpha()).toBeGreaterThanOrEqual(0.9);
+  });
+
   test("mobile menu opens, navigates and closes", async ({ page }, info) => {
     test.skip(!isMobile(info.project.name), "mobile menu only");
+    await disableWebGL(page);
     await page.goto("/");
     await page.getByRole("button", { name: "Menu" }).click();
     const menu = page.getByRole("dialog", { name: "Menu" });
     await expect(menu).toBeVisible();
-    await menu.getByRole("link", { name: /Occasions/ }).click();
+    await menu.getByRole("link", { name: /Celebrate/ }).click();
     await expect(menu).toBeHidden();
-    await expect(page).toHaveURL(/#occasions$/);
+    await expect(page).toHaveURL(/#celebrate$/);
     await page.getByRole("button", { name: "Menu" }).click();
     await page.keyboard.press("Escape");
     await expect(menu).toBeHidden();
@@ -209,17 +249,11 @@ test.describe("interactions", () => {
 
   test("mobile action bar appears only after the hero actions scroll away", async ({ page }, info) => {
     test.skip(!isMobile(info.project.name), "mobile bar only");
+    await disableWebGL(page);
     await page.goto("/");
     const bar = page.getByRole("navigation", { name: "Quick contact", includeHidden: true });
     await expect(bar).toBeHidden();
-    // The hero's actions stay on its sticky stage until the hero has scrolled past.
-    await page.evaluate(() => window.scrollTo(0, 400));
-    await page.waitForTimeout(200);
-    await expect(bar).toBeHidden();
-    await page.evaluate(() => {
-      const hero = document.querySelector<HTMLElement>("section.hero")!;
-      window.scrollTo(0, hero.offsetTop + hero.offsetHeight + 200);
-    });
+    await page.evaluate(() => window.scrollTo(0, document.getElementById("story")!.offsetTop + 200));
     await expect(bar).toBeVisible();
     await expect(bar.getByRole("link", { name: /Directions/ })).toHaveAttribute("href", /destination=28\.1333106/);
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -227,137 +261,139 @@ test.describe("interactions", () => {
   });
 });
 
-test.describe("3D hero", () => {
-  async function scrollHeroTo(page: Page, p: number) {
+test.describe("Discover (3D chapter)", () => {
+  async function scrollDiscoverTo(page: Page, p: number) {
     await page.evaluate((p) => {
-      const hero = document.querySelector<HTMLElement>("section.hero")!;
-      window.scrollTo(0, hero.offsetTop + (hero.offsetHeight - window.innerHeight) * p);
+      const s = document.getElementById("discover")!;
+      window.scrollTo(0, s.offsetTop + (s.offsetHeight - window.innerHeight) * p);
     }, p);
   }
+  const activeCaption = (page: Page) => page.locator("#discover .discover-step[data-active] p.font-serif");
 
-  test("the headline and contact actions render before any 3D code", async ({ page }) => {
+  test("the hero renders without any 3D code", async ({ page }) => {
+    const glb: string[] = [];
+    page.on("request", (r) => {
+      if (/\.glb$|draco/.test(r.url())) glb.push(r.url());
+    });
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
-    await expect(page.locator("#primary-actions").getByRole("button", { name: "Call us" })).toBeInViewport();
-    await expect(page.locator(".hero-poster svg")).toBeAttached();
+    await page.waitForTimeout(1500);
+    expect(glb).toEqual([]);
   });
 
-  test("the copy moves through three beats as the visitor scrolls", async ({ page }) => {
+  test("captions follow the scroll, forwards and back", async ({ page }) => {
+    await disableWebGL(page);
     await page.goto("/");
-    const hero = page.locator("section.hero");
-    for (const [p, beat] of [
-      [0, "0"],
-      [0.45, "1"],
-      [0.95, "2"],
-      [0.1, "0"],
+    for (const [p, text] of [
+      [0.05, "Arrive at Metro Durbar."],
+      [0.38, "Lawns on either side"],
+      [0.62, "Metro Hall, under the balcony."],
+      [0.97, "Then the red carpet goes down."],
+      [0.38, "Lawns on either side"],
     ] as const) {
-      await scrollHeroTo(page, p);
-      await expect(hero).toHaveAttribute("data-beat", beat);
+      await scrollDiscoverTo(page, p);
+      await expect(activeCaption(page)).toContainText(text);
     }
+  });
+
+  test("without WebGL a labelled still frame stands in, and the photo still opens at the end", async ({ page }) => {
+    await disableWebGL(page);
+    await page.goto("/");
+    await scrollDiscoverTo(page, 0.1);
+    await expect(page.locator("#discover canvas")).toHaveCount(0);
+    await expect(page.locator("#discover")).toContainText("Interactive 3D isn't available on this device");
+    await scrollDiscoverTo(page, 1);
+    await expect(page.locator("#discover img[alt^='A red carpet']")).toBeInViewport();
   });
 
   test("with reduced motion the 3D scene is never downloaded", async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
+    const glb: string[] = [];
+    page.on("request", (r) => {
+      if (/\.glb$/.test(r.url())) glb.push(r.url());
+    });
     await page.goto("http://localhost:3100/");
-    await page.waitForTimeout(2500);
-    await expect(page.locator(".hero-canvas")).toHaveCount(0);
-    await expect(page.locator("section.hero")).toHaveAttribute("data-mode", "poster");
+    await page.evaluate(() => document.getElementById("discover")!.scrollIntoView());
+    await page.waitForTimeout(2000);
+    await expect(page.locator("#discover canvas")).toHaveCount(0);
+    expect(glb).toEqual([]);
     await context.close();
+  });
+
+  test("with WebGL, the model loads as the chapter approaches", async ({ page }, info) => {
+    test.skip(isMobile(info.project.name), "one software-WebGL run is enough");
+    test.setTimeout(90_000);
+    await page.goto("/");
+    await scrollDiscoverTo(page, 0);
+    await expect(page.locator("#discover canvas")).toBeAttached({ timeout: 20_000 });
+    await expect(page.locator("#discover .discover-canvas[data-ready]")).toBeAttached({ timeout: 60_000 });
   });
 });
 
-test.describe("venue walk", () => {
-  /** Scroll so a chapter sits on the scene's reading line, in small steps like a person would. */
-  async function goToChapter(page: Page, n: number) {
-    const target = await page.locator("[data-chapter]").nth(n).evaluate((el) => {
-      const vh = window.innerHeight;
-      const desktop = window.matchMedia("(min-width: 1024px)").matches;
-      const pin = document.querySelector("[data-scene-pin]")!.getBoundingClientRect();
-      const line = desktop ? vh / 2 : pin.height + (vh - pin.height) * 0.45;
-      return window.scrollY + el.getBoundingClientRect().top - line + 60;
+test.describe("celebrate", () => {
+  test("the stage frame follows the caption in view (desktop)", async ({ page }, info) => {
+    test.skip(isMobile(info.project.name), "pinned frame is desktop only");
+    await disableWebGL(page);
+    await page.goto("/");
+    const steps = page.locator("#celebrate ol > li");
+    await expect(steps).toHaveCount(4);
+    for (const i of [0, 2, 3, 1]) {
+      await steps.nth(i).evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        window.scrollTo(0, window.scrollY + r.top + r.height / 2 - window.innerHeight / 2);
+      });
+      await expect(page.locator("#celebrate .seq-img[data-shown]")).toHaveCount(1);
+      const shown = await page.locator("#celebrate .seq-img").evaluateAll((els) => els.findIndex((e) => e.hasAttribute("data-shown")));
+      expect(shown).toBe(i);
+    }
+  });
+});
+
+test.describe("celebrate sequence stays in step under stress", () => {
+  const shownIndex = (page: Page) =>
+    page.locator("#celebrate .seq-img").evaluateAll((els) => els.findIndex((e) => e.hasAttribute("data-shown")));
+  const centreStep = (page: Page, i: number) =>
+    page.locator("#celebrate ol > li").nth(i).evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      window.scrollTo(0, window.scrollY + r.top + r.height / 2 - window.innerHeight / 2);
     });
-    const from = await page.evaluate(() => window.scrollY);
-    for (let s = 1; s <= 6; s++) {
-      await page.evaluate((y) => window.scrollTo(0, y), from + ((target - from) * s) / 6);
-      await page.waitForTimeout(50);
-    }
-  }
 
-  test("the photo changes chapter by chapter, and night falls for the last one", async ({ page }) => {
+  test("rapid jumps, reverse scrolling and a resize never leave the photograph behind the caption", async ({ page }, info) => {
+    test.skip(isMobile(info.project.name), "pinned frame is desktop only");
+    await disableWebGL(page);
     await page.goto("/");
-    const scene = page.locator("#venue");
-    const frame = page.locator("[data-scene-open]");
-    const expected = ["The banquet entrance", "The main hall", "The stage", "Metro after dark"];
-    for (let i = 0; i < expected.length; i++) {
-      await goToChapter(page, i);
-      await expect(scene).toHaveAttribute("data-active", String(i));
-      await expect(frame).toHaveAccessibleName(`View larger: 0${i + 1} / 04 ${expected[i]}`);
-      await expect(page.locator("[data-scene-caption]")).toHaveText(expected[i]!);
-      await expect(scene).toHaveAttribute("data-tone", i === expected.length - 1 ? "night" : "day");
-      await expect(page.locator("[data-scene-img][data-shown]")).toHaveCount(i + 1);
+    for (const i of [3, 0, 2, 1, 3, 2, 0, 1]) {
+      await centreStep(page, i);
+      await expect.poll(() => shownIndex(page)).toBe(i);
     }
-    // Scrolling back up brings the earlier photo and daylight back.
-    await goToChapter(page, 1);
-    await expect(scene).toHaveAttribute("data-active", "1");
-    await expect(scene).toHaveAttribute("data-tone", "day");
+    await page.setViewportSize({ width: 1100, height: 700 });
+    await centreStep(page, 2);
+    await expect.poll(() => shownIndex(page)).toBe(2);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await centreStep(page, 1);
+    await expect.poll(() => shownIndex(page)).toBe(1);
   });
 
-  test("the pinned frame stays on screen while the chapters scroll", async ({ page }) => {
+  test("on phones every caption carries its own photograph", async ({ page }, info) => {
+    test.skip(!isMobile(info.project.name), "phone layout only");
+    await disableWebGL(page);
     await page.goto("/");
-    const frame = page.locator("[data-scene-open]");
-    for (const n of [1, 2, 3]) {
-      await goToChapter(page, n);
-      await expect(frame).toBeInViewport({ ratio: 0.9 });
-    }
-  });
-
-  test("the frame opens the current chapter's photo in the lightbox", async ({ page }) => {
-    await page.goto("/");
-    await goToChapter(page, 2);
-    await expect(page.locator("#venue")).toHaveAttribute("data-active", "2");
-    // Tap where the pinned frame is on screen. (Locator.click() would first scroll
-    // the sticky frame to its natural position, changing the chapter.)
-    const box = (await page.locator("[data-scene-open]").boundingBox())!;
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 3);
-    await expect(page.getByRole("dialog", { name: "The stage" })).toBeVisible();
-  });
-
-  test("the chapter index jumps to a chapter", async ({ page }, info) => {
-    test.skip(isMobile(info.project.name), "named index is shown on desktop");
-    await page.goto("/");
-    await goToChapter(page, 0);
-    await page.getByRole("navigation", { name: "Venue chapters" }).getByRole("button", { name: "04 After dark" }).click();
-    await expect(page.locator("#venue")).toHaveAttribute("data-active", "3", { timeout: 5000 });
+    const steps = page.locator("#celebrate ol > li");
+    await expect(steps).toHaveCount(4);
+    for (let i = 0; i < 4; i++) await expect(steps.nth(i).locator("img")).toHaveCount(1);
   });
 });
 
 test.describe("scrolling", () => {
-  // These tests time scroll animations. Headless Chromium renders WebGL in
-  // software, which starves the CPU when workers run in parallel; the 3D hero
-  // is not under test here (see "3D hero" and qa/hero-frames.mjs), so it
-  // falls back to its poster.
-  test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => {
-      const original = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
-        if (type.startsWith("webgl")) return null;
-        return (original as (...a: unknown[]) => unknown).call(this, type, ...rest);
-      } as typeof original;
-    });
-  });
+  test.beforeEach(async ({ page }) => disableWebGL(page));
 
   test("smooth scrolling runs on mouse devices only, and never ships to phones", async ({ page }, info) => {
-    const lenisRequests: string[] = [];
-    page.on("request", (r) => {
-      if (/lenis/i.test(r.url())) lenisRequests.push(r.url());
-    });
     await page.goto("/");
     if (isMobile(info.project.name)) {
       await page.waitForTimeout(1500);
       await expect(page.locator("html")).not.toHaveClass(/lenis/);
-      const lenisLoaded = await page.evaluate(() => "lenisVersion" in window);
-      expect(lenisLoaded).toBe(false);
+      expect(await page.evaluate(() => "lenisVersion" in window)).toBe(false);
     } else {
       await expect(page.locator("html")).toHaveClass(/lenis/, { timeout: 5000 });
     }
@@ -372,37 +408,15 @@ test.describe("scrolling", () => {
     await context.close();
   });
 
-  test("section links glide to the section and land below the header", async ({ page }, info) => {
+  test("chapter links glide to the chapter and land below the header", async ({ page }, info) => {
     test.skip(isMobile(info.project.name), "desktop navigation");
     await page.goto("/");
     await expect(page.locator("html")).toHaveClass(/lenis/, { timeout: 5000 });
-    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Occasions" }).click();
-    await expect(page).toHaveURL(/#occasions$/);
+    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Celebrate" }).click();
+    await expect(page).toHaveURL(/#celebrate$/);
     await expect
-      // Generous timeout: headless runs render the 3D hero in software, which slows the glide under parallel load.
-      .poll(async () => Math.round(await page.locator("#occasions").evaluate((el) => el.getBoundingClientRect().top)), {
-        timeout: 10000,
-      })
+      .poll(async () => Math.round(await page.locator("#celebrate").evaluate((el) => el.getBoundingClientRect().top)), { timeout: 10000 })
       .toBe(88);
-  });
-
-  test("progress ring appears after scrolling and returns to the top", async ({ page }, info) => {
-    test.skip(isMobile(info.project.name), "desktop only: phones have the contact bar");
-    await page.goto("/");
-    const ring = page.getByRole("button", { name: "Back to top" });
-    await expect(ring).toBeHidden();
-    // Hidden while the 3D hero is on screen; it appears once the hero is behind you.
-    await page.evaluate(() => window.scrollTo(0, 1200));
-    await page.waitForTimeout(300);
-    await expect(ring).toBeHidden();
-    await page.evaluate(() => {
-      const hero = document.querySelector<HTMLElement>("section.hero")!;
-      window.scrollTo(0, hero.offsetTop + hero.offsetHeight);
-    });
-    await expect(ring).toBeVisible();
-    await expect(ring).toContainText(/\d+%/);
-    await ring.click();
-    await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 4000 }).toBeLessThan(5);
   });
 
   test("header hides while scrolling down and returns when scrolling up", async ({ page }) => {
@@ -417,17 +431,24 @@ test.describe("scrolling", () => {
     await page.evaluate(() => window.scrollTo(0, 1100));
     await expect.poll(top).toBe(0);
   });
+
+  test("no horizontal overflow on any page", async ({ page }) => {
+    for (const path of ["/", "/contact", "/no-such-page"]) {
+      await page.goto(path);
+      await scrollThrough(page);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(over, path).toBeLessThanOrEqual(0);
+    }
+  });
 });
 
 test.describe("accessibility", () => {
   for (const path of ["/", "/contact", "/no-such-page"]) {
     test(`no serious axe violations on ${path}`, async ({ page }) => {
+      await disableWebGL(page);
       await page.goto(path);
       await scrollThrough(page);
-      // Scan from the top: the fixed mobile contact bar is hidden there. Left
-      // mid-scroll, axe's target-size rule reports whatever the bar happens to
-      // overlap at that moment (content scrolls clear of it; focus is kept
-      // clear by scroll-padding-bottom in globals.css).
+      // Scan from the top: the fixed mobile contact bar is hidden there.
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(600);
       const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
@@ -436,24 +457,34 @@ test.describe("accessibility", () => {
     });
   }
 
-  test("all images have alt text", async ({ page }) => {
+  test("every image has alt text, and empty alt only where something else names it", async ({ page }) => {
+    await disableWebGL(page);
     await page.goto("/");
-    // Every image has an alt attribute; empty alt is correct only where a control names the photo.
     const missing = await page.locator("img").evaluateAll((imgs) => imgs.filter((i) => !i.hasAttribute("alt")).length);
     expect(missing).toBe(0);
     const unnamed = await page
       .locator("img[alt='']")
-      .evaluateAll((imgs) => imgs.filter((i) => !i.closest("[data-scene-open]")).length);
+      .evaluateAll(
+        (imgs) =>
+          imgs.filter((i) => !i.closest("button[aria-label]") && !i.closest("[aria-hidden='true']") && !i.closest(".discover-still"))
+            .length,
+      );
     expect(unnamed).toBe(0);
   });
 
-  test("with reduced motion, content is visible without scrolling", async ({ browser }) => {
+  test("with reduced motion, all content is visible without scrolling animations", async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: "reduce" });
     const page = await context.newPage();
     await page.goto("http://localhost:3100/");
-    const hidden = await page.locator("[data-reveal]").evaluateAll(
-      (els) => els.filter((e) => getComputedStyle(e).opacity !== "1").length,
-    );
+    await expect(page.locator("html")).not.toHaveClass(/motion-ok/);
+    const hidden = await page
+      .locator("[data-rise],[data-unveil],[data-arch],[data-lines] .line > span")
+      .evaluateAll((els) =>
+        els.filter((e) => {
+          const s = getComputedStyle(e);
+          return s.opacity !== "1" || (s.clipPath !== "none" && s.clipPath !== "") || (s.transform !== "none" && s.transform !== "");
+        }).length,
+      );
     expect(hidden).toBe(0);
     await context.close();
   });

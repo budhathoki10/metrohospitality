@@ -32,7 +32,7 @@ export function CallSheetProvider({ children }: { children: ReactNode }) {
       <dialog
         ref={dialogRef}
         aria-labelledby="call-sheet-title"
-        className="mx-0 mb-0 mt-auto max-h-[88dvh] w-full max-w-none overflow-y-auto rounded-t-[12px] bg-white p-0 text-ink shadow-[0_8px_40px_rgb(6_21_53/0.18)] sm:m-auto sm:max-w-md sm:rounded-[12px]"
+        className="mx-0 mb-0 mt-auto max-h-[88dvh] w-full max-w-none overflow-y-auto rounded-t-[6px] bg-paper p-0 text-ink shadow-[0_8px_40px_rgb(15_21_19/0.22)] sm:m-auto sm:max-w-md sm:rounded-[4px]"
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
         }}
@@ -41,7 +41,7 @@ export function CallSheetProvider({ children }: { children: ReactNode }) {
           <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line-strong sm:hidden" aria-hidden="true" />
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 id="call-sheet-title" className="text-xl tracking-[-0.015em]">
+              <h2 id="call-sheet-title" className="text-h3">
                 Call Metro Hospitality
               </h2>
               <p className="mt-1 text-[0.9375rem] text-ink-2">Choose a number to call the team.</p>
@@ -49,7 +49,7 @@ export function CallSheetProvider({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={close}
-              className="-mr-2 -mt-1 inline-flex size-10 shrink-0 items-center justify-center rounded-[4px] text-ink-2 transition-colors hover:bg-canvas hover:text-ink"
+              className="-mr-2 -mt-1 inline-flex size-10 shrink-0 items-center justify-center rounded-[2px] text-ink-2 transition-colors hover:bg-ivory-2 hover:text-ink"
               aria-label="Close"
             >
               <Icon name="close" size={20} />
@@ -61,13 +61,13 @@ export function CallSheetProvider({ children }: { children: ReactNode }) {
               <li key={p.digits}>
                 <a
                   href={telHref(p.digits)}
-                  className="group -mx-2 flex min-h-14 items-center justify-between gap-4 rounded-[4px] px-2 py-2.5 transition-colors duration-150 hover:bg-canvas"
+                  className="group -mx-2 flex min-h-14 items-center justify-between gap-4 rounded-[2px] px-2 py-2.5 transition-colors duration-150 hover:bg-ivory-2"
                 >
                   <span>
                     <span className="block text-[0.8125rem] text-ink-3">{p.label}</span>
                     <span className="block text-[1.0625rem] font-medium tabular-nums text-ink">{p.display}</span>
                   </span>
-                  <span className="inline-flex size-9 items-center justify-center rounded-[4px] bg-navy-900 text-white transition-colors group-hover:bg-navy-800">
+                  <span className="inline-flex size-9 items-center justify-center rounded-[2px] bg-charcoal text-ivory transition-colors group-hover:bg-charcoal-3">
                     <Icon name="phone" size={16} />
                   </span>
                 </a>
@@ -79,7 +79,7 @@ export function CallSheetProvider({ children }: { children: ReactNode }) {
             href={venueWhatsappHref()}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 flex h-11 items-center justify-center gap-2 rounded-[4px] border border-line-strong font-medium text-ink transition-colors duration-150 hover:border-ink-3"
+            className="mt-5 flex h-11 items-center justify-center gap-2 rounded-[2px] border border-charcoal/30 font-semibold text-ink transition-colors duration-150 hover:border-charcoal"
           >
             <Icon name="chat" size={18} />
             Message on WhatsApp

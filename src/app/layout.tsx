@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Noto_Serif_Devanagari } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
@@ -7,26 +7,26 @@ import { CallSheetProvider } from "@/components/providers/CallSheetProvider";
 import { GalleryProvider } from "@/components/providers/GalleryProvider";
 import { RevealObserver } from "@/components/providers/RevealObserver";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { site } from "@/content/site";
 import { jsonLdScript, seo, siteUrl, venueJsonLd } from "@/lib/seo";
 import "./globals.css";
 
-// One family for everything: Geist at 400 / 500 / 600.
-const geist = Geist({
+// Display: Cormorant Garamond, a high-contrast Garamond with the ceremony of
+// engraved invitation cards. Reading: Manrope, a calm, open sans for body copy,
+// labels and buttons.
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-geist",
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
   display: "swap",
 });
 
-// Devanagari for the Nepali greeting; only the glyphs used are worth preloading, so preload is off.
-const devanagari = Noto_Serif_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["600"],
-  variable: "--font-noto-deva",
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-manrope",
   display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -57,13 +57,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#171f1c",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} ${devanagari.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${cormorant.variable} ${manrope.variable}`}>
       <body className="min-h-dvh">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(venueJsonLd()) }} />
         <CallSheetProvider>
@@ -74,7 +74,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </main>
             <Footer />
             <MobileActionBar />
-            <ScrollProgress />
           </GalleryProvider>
         </CallSheetProvider>
         <RevealObserver />

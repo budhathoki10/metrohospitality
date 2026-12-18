@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ContactActions } from "@/components/ui/ContactActions";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { Icon } from "@/components/ui/Icon";
+import { Eyebrow, Lines } from "@/components/ui/Lines";
 import { MapEmbed } from "@/components/ui/MapEmbed";
 import { Photo } from "@/components/ui/Photo";
 import { PhotoButton } from "@/components/ui/PhotoButton";
-import { galleryIndex, photos } from "@/content/photos";
+import { photos } from "@/content/photos";
 import { site } from "@/content/site";
 import { ACTION_BAR_SENTINEL_ID } from "@/lib/constants";
 import { directionsHref, telHref, venueWhatsappHref } from "@/lib/contact";
@@ -26,117 +26,99 @@ const checklist = [
   "Whether any guests will need rooms",
 ];
 
-function CardTitle({ icon, children }: { icon: IconName; children: React.ReactNode }) {
-  return (
-    <h2 className="flex items-center gap-3 text-title text-ink">
-      <span className="inline-flex size-9 items-center justify-center rounded-[4px] bg-canvas text-navy-900">
-        <Icon name={icon} size={18} />
-      </span>
-      {children}
-    </h2>
-  );
-}
-
 export default function ContactPage() {
   return (
     <>
-      <section aria-labelledby="contact-title" className="container-page pb-14 pt-12 text-center sm:pt-16 lg:pb-16 lg:pt-20">
-        <Badge>Contact</Badge>
-        <h1 id="contact-title" className="mt-6 text-hero text-ink">
-          Get in touch
-        </h1>
-        <p className="mx-auto mt-6 max-w-xl text-lead text-ink-2">
-          {site.name} doesn&apos;t take bookings online. Call or message the team directly about availability, menus and
-          rates.
-        </p>
-        <div id={ACTION_BAR_SENTINEL_ID}>
-          <ContactActions
-            className="mx-auto mt-9 grid max-w-sm grid-cols-2 sm:flex sm:max-w-none sm:justify-center"
-            items={[
-              { action: "call", variant: "primary", label: "Call us" },
-              { action: "whatsapp", variant: "outline", label: "WhatsApp" },
-              { action: "directions", variant: "ghost", className: "col-span-2 sm:col-span-1" },
-            ]}
-          />
+      <section aria-labelledby="contact-title" className="bg-ivory pb-16 pt-16 sm:pt-24 lg:pb-24 lg:pt-28">
+        <div className="container-page grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div className="lg:col-span-7">
+            <Eyebrow>Contact</Eyebrow>
+            <Lines as="h1" id="contact-title" className="mt-7 text-hero text-ink" lines={["Plan your", <em key="e" className="italic text-gold-ink">event.</em>]} />
+            <p className="mt-8 max-w-[34rem] text-lead text-ink-2" data-rise>
+              {site.name} doesn&apos;t take bookings online. Call or message the team directly about dates, menus and rates.
+            </p>
+            <div id={ACTION_BAR_SENTINEL_ID}>
+              <ContactActions
+                className="mt-9 grid grid-cols-1 sm:flex"
+                items={[
+                  { action: "call", variant: "primary", label: "Call the venue" },
+                  { action: "whatsapp", variant: "outline", label: "Message on WhatsApp" },
+                ]}
+              />
+            </div>
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9">
+            <PhotoButton id="stageThrones" className="frame aspect-[4/5]">
+              <div data-arch className="absolute inset-0">
+                <Photo photo={photos.stageThrones} sizes="(min-width: 1024px) 30vw, 92vw" focus="50% 55%" decorative preload />
+              </div>
+            </PhotoButton>
+          </div>
         </div>
       </section>
 
-      <section aria-label="Contact details" className="container-page pb-20 lg:pb-28">
-        <div className="grid gap-4 lg:grid-cols-12 lg:gap-6">
-          {/* Phone numbers and WhatsApp */}
-          <div className="rounded-[8px] border border-line bg-white p-6 sm:p-8 lg:col-span-5" data-reveal>
-            <CardTitle icon="phone">Call</CardTitle>
-            <ul className="mt-5 divide-y divide-line border-y border-line">
+      <section aria-label="Contact details" className="border-t border-line bg-paper py-20 sm:py-24">
+        <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <h2 className="font-serif text-h2 text-ink">Call</h2>
+            <ul className="mt-6 divide-y divide-line border-y border-line">
               {site.phones.map((p) => (
                 <li key={p.digits}>
                   <a
                     href={telHref(p.digits)}
-                    className="group -mx-2 flex min-h-14 items-center justify-between gap-4 rounded-[4px] px-2 py-2.5 transition-colors duration-150 hover:bg-canvas"
+                    className="group -mx-2 flex min-h-16 items-center justify-between gap-4 rounded-[2px] px-2 py-2.5 transition-colors duration-200 hover:bg-ivory-2"
                   >
                     <span>
-                      <span className="block text-[0.8125rem] text-ink-3">{p.label}</span>
-                      <span className="block text-[1.0625rem] font-medium tabular-nums text-ink">{p.display}</span>
+                      <span className="block text-small text-ink-3">{p.label}</span>
+                      <span className="block text-[1.125rem] font-semibold tabular-nums text-ink">{p.display}</span>
                     </span>
-                    <span className="inline-flex h-8 items-center rounded-[4px] border border-line-strong px-3 text-sm font-medium text-ink transition-colors duration-150 group-hover:border-navy-900 group-hover:bg-navy-900 group-hover:text-white">
-                      Call
+                    <span className="inline-flex size-10 items-center justify-center rounded-[2px] bg-charcoal text-ivory transition-colors group-hover:bg-charcoal-3">
+                      <Icon name="phone" size={16} />
                     </span>
                   </a>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-8">
-              <CardTitle icon="chat">WhatsApp</CardTitle>
-              <p className="mt-3 text-ink-2">
-                Message {site.whatsapp.display}. A short note is pre-filled for you to edit before sending.
-              </p>
-              <Button href={venueWhatsappHref()} external variant="outline" icon="chat" className="mt-5 w-full sm:w-auto">
-                Open WhatsApp
-              </Button>
-            </div>
+            <h2 className="mt-14 font-serif text-h2 text-ink">WhatsApp</h2>
+            <p className="mt-4 text-body text-ink-2">
+              Message {site.whatsapp.display}. A short note is pre-filled for you to edit before sending.
+            </p>
+            <Button href={venueWhatsappHref()} external variant="outline" icon="chat" className="mt-6">
+              Open WhatsApp
+            </Button>
           </div>
 
-          {/* Address and map */}
-          <div className="rounded-[8px] border border-line bg-white p-6 sm:p-8 lg:col-span-7" data-reveal>
-            <CardTitle icon="pin">Visit</CardTitle>
-            <address className="mt-4 not-italic leading-relaxed text-ink-2">
+          <div className="lg:col-span-6 lg:col-start-7">
+            <h2 className="font-serif text-h2 text-ink">Visit</h2>
+            <address className="mt-5 not-italic text-lead leading-relaxed text-ink-2">
               {site.name}
               <br />
               {site.address.street}
               <br />
               {site.address.district}, {site.address.province}, {site.address.country}
             </address>
-            <div className="mt-6">
+            <div className="mt-7">
               <MapEmbed />
             </div>
-            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-              <a
-                href={directionsHref()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-underline inline-flex items-center gap-1.5 py-1 font-medium text-navy-900"
-              >
-                Get directions <Icon name="arrowUpRight" size={15} />
+            <div className="mt-5 flex flex-wrap gap-x-7 gap-y-1">
+              <a href={directionsHref()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink">
+                <span className="link-quiet">Get directions</span> <Icon name="arrowUpRight" size={15} />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
-              <a
-                href={site.links.googleMaps}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-underline inline-flex items-center gap-1.5 py-1 font-medium text-navy-900"
-              >
-                Open in Google Maps <Icon name="arrowUpRight" size={15} />
+              <a href={site.links.googleMaps} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink">
+                <span className="link-quiet">Open in Google Maps</span> <Icon name="arrowUpRight" size={15} />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </div>
 
-            <div className="mt-7 border-t border-line pt-6">
-              <h3 className="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-ink-3">Follow</h3>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Button href={site.links.facebook} external variant="outline" size="md" icon="facebook">
+            <div className="mt-10 border-t border-line pt-8">
+              <h3 className="eyebrow">Follow</h3>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Button href={site.links.facebook} external variant="outline" icon="facebook">
                   Facebook
                 </Button>
-                <Button href={site.links.instagram} external variant="outline" size="md" icon="instagram">
+                <Button href={site.links.instagram} external variant="outline" icon="instagram">
                   Instagram
                 </Button>
               </div>
@@ -145,28 +127,20 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Before you call */}
-      <section aria-labelledby="ready-title">
-        <div className="container-page grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-12 lg:gap-10 lg:py-28">
-          <div className="lg:col-span-6" data-reveal>
-            <Badge>Before you call</Badge>
-            <h2 id="ready-title" className="mt-6 text-display text-ink">
-              Helpful to have ready
-            </h2>
-            <ul className="mt-8 divide-y divide-line border-y border-line">
-              {checklist.map((item, i) => (
-                <li key={item} className="flex items-baseline gap-4 py-3.5 text-[1.0625rem] text-ink">
-                  <span className="w-5 shrink-0 text-sm font-medium tabular-nums text-green-600">{i + 1}</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
+      <section aria-labelledby="ready-title" className="on-dark bg-charcoal py-20 text-ivory sm:py-28">
+        <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <Eyebrow>Before you call</Eyebrow>
+            <Lines id="ready-title" className="mt-6 text-h2 text-ivory" lines={["Helpful to", "have ready"]} />
           </div>
-          <div className="lg:col-span-5 lg:col-start-8" data-reveal>
-            <PhotoButton index={galleryIndex.stageThrones} className="arch mx-auto aspect-[1448/1365] max-w-md bg-surface-2">
-              <Photo photo={photos.stageThrones} sizes="(min-width: 1024px) 460px, 90vw" focus="50% 55%" />
-            </PhotoButton>
-          </div>
+          <ol className="divide-y divide-ivory/10 border-y border-ivory/10 lg:col-span-7 lg:col-start-6">
+            {checklist.map((item, i) => (
+              <li key={item} className="flex items-baseline gap-5 py-5 text-lead text-ivory" data-rise style={{ ["--delay" as string]: `${i * 60}ms` }}>
+                <span className="w-6 shrink-0 text-small tabular-nums text-gold-light">{String(i + 1).padStart(2, "0")}</span>
+                {item}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
     </>

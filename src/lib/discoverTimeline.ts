@@ -1,0 +1,73 @@
+/**
+ * Scroll timeline for the "Discover Metro" chapter.
+ *
+ * `p` is the visitor's progress through the pinned chapter, 0 → 1.
+ * Everything here is a pure function of `p`, so the 3D camera, the caption
+ * beats and the photo reveal always agree, and it is easy to unit-test.
+ *
+ *   0.00 – 0.78  camera flies from an aerial view, round to the front,
+ *                and down to eye level on the red carpet
+ *   0.70 – 0.94  an arched window opens on the real photograph taken
+ *                from that same spot
+ */
+
+export const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
+/** Hermite smoothstep between edges a and b. */
+export function smoothstep(a: number, b: number, v: number): number {
+  const t = clamp01((v - a) / (b - a));
+  return t * t * (3 - 2 * t);
+}
+
+/**
+ * Easing used for the camera: soft start and settle. Sine rather than cubic,
+ * so the first scroll already moves the camera visibly (≈15% of the path by
+ * p = 0.2, where cubic managed ≈7% and the opening felt unresponsive).
+ */
+export function easeInOutSine(t: number): number {
+  return 0.5 - 0.5 * Math.cos(Math.PI * clamp01(t));
+}
+
+export const CAMERA_END = 0.78;
+export const REVEAL_START = 0.7;
+export const REVEAL_END = 0.94;
+
+/** Position along the camera path, 0 → 1. Holds at 1 once the camera has landed. */
+export function cameraParam(p: number): number {
+  return easeInOutSine(clamp01(p) / CAMERA_END);
+}
+
+/** How far the arched photo reveal has opened, 0 (closed) → 1 (full bleed). */
+export function revealAmount(p: number): number {
+  return smoothstep(REVEAL_START, REVEAL_END, p);
+}
+
+/**
+ * Caption beats. Each caption is shown while `p` is inside its range.
+ * Ranges leave small gaps so one caption fades out before the next arrives.
+ */
+export const DISCOVER_BEATS = [
+  { from: 0, to: 0.24 },
+  { from: 0.27, to: 0.5 },
+  { from: 0.53, to: 0.74 },
+  { from: 0.8, to: 1.01 },
+] as const;
+
+export function beatAt(p: number): number {
+  const v = clamp01(p);
+  return DISCOVER_BEATS.findIndex((b) => v >= b.from && v < b.to);
+}
+
+/**
+ * The caption to show: the latest beat already reached. Unlike `beatAt`, this
+ * never returns "none", so a fast scroll or a jump (a link, the keyboard)
+ * that skips over a beat's range still lands on the right caption.
+ */
+export function currentBeat(p: number): number {
+  const v = clamp01(p);
+  let idx = 0;
+  DISCOVER_BEATS.forEach((b, i) => {
+    if (v >= b.from) idx = i;
+  });
+  return idx;
+}

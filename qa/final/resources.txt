@@ -1,0 +1,4 @@
+desktop 1440 | at load KB: total 1292 js 563 images 245 fonts 99 | 3D at load: 0 KB
+   on approaching Discover: total 7728 KB; model+lightmaps+sprites+decoder 4718 KB; extra JS (scene chunk) 1216 KB
+phone 390 | at load KB: total 1159 js 545 images 130 fonts 99 | 3D at load: 0 KB
+   on approaching Discover: total 7377 KB; model+lightmaps+sprites+decoder 4324 KB; extra JS (scene chunk) 1216 KB
