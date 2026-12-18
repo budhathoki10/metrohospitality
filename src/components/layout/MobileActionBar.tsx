@@ -44,27 +44,27 @@ export function MobileActionBar() {
     };
   }, [pathname]);
 
-  const item = "flex h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[0.8125rem] font-medium transition-colors";
+  const item = "flex h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[0.8125rem] font-semibold transition-colors";
 
   return (
     <div
       inert={!visible}
       className={cn(
-        "on-dark fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-navy-900 pb-[env(safe-area-inset-bottom)] text-white transition-[translate,visibility] duration-200 ease-out lg:hidden",
+        "on-dark fixed inset-x-0 bottom-0 z-30 border-t border-gold/40 bg-charcoal pb-[env(safe-area-inset-bottom)] text-ivory transition-[translate,visibility] duration-300 ease-[var(--ease-out-soft)] lg:hidden",
         visible ? "visible translate-y-0" : "invisible translate-y-full",
       )}
     >
-      <nav aria-label="Quick contact" className="mx-auto flex max-w-xl divide-x divide-white/10">
-        <button type="button" onClick={openCallSheet} aria-haspopup="dialog" className={cn(item, "hover:bg-white/[0.06]")}>
+      <nav aria-label="Quick contact" className="mx-auto flex max-w-xl divide-x divide-ivory/10">
+        <button type="button" onClick={openCallSheet} aria-haspopup="dialog" className={cn(item, "hover:bg-ivory/[0.06]")}>
           <Icon name="phone" size={20} />
           Call
         </button>
-        <a href={venueWhatsappHref()} target="_blank" rel="noopener noreferrer" className={cn(item, "hover:bg-white/[0.06]")}>
+        <a href={venueWhatsappHref()} target="_blank" rel="noopener noreferrer" className={cn(item, "hover:bg-ivory/[0.06]")}>
           <Icon name="chat" size={20} />
           WhatsApp
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
-        <a href={directionsHref()} target="_blank" rel="noopener noreferrer" className={cn(item, "hover:bg-white/[0.06]")}>
+        <a href={directionsHref()} target="_blank" rel="noopener noreferrer" className={cn(item, "hover:bg-ivory/[0.06]")}>
           <Icon name="directions" size={20} />
           Directions
           <span className="sr-only"> (opens in a new tab)</span>

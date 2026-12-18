@@ -1,24 +1,28 @@
-import { Hero } from "@/components/sections/Hero";
-import { Occasions } from "@/components/sections/Occasions";
-import { Team } from "@/components/sections/Team";
-import { UnderOneRoof } from "@/components/sections/UnderOneRoof";
-import { VenueWalk } from "@/components/sections/VenueWalk";
-import { Visit } from "@/components/sections/Visit";
+import { Celebrate } from "@/components/home/Celebrate";
+import { Closing } from "@/components/home/Closing";
+import { Discover } from "@/components/home/Discover";
+import { Hero } from "@/components/home/Hero";
+import { Lookbook } from "@/components/home/Lookbook";
+import { People } from "@/components/home/People";
+import { StayDine } from "@/components/home/StayDine";
+import { Story } from "@/components/home/Story";
 
 /**
- * Home: fly over the grounds (3D hero), then straight to the occasions,
- * where one tap asks about yours on WhatsApp. After that: everything under
- * one roof, a photo walk from day into night, the team, and how to visit.
+ * Home: eight chapters, from arrival to a phone call.
+ *   Welcome (hero) · A place to come together · Discover Metro (3D) ·
+ *   Celebrate · Stay & dine · People · Gallery · Visit
  */
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <Occasions />
-      <UnderOneRoof />
-      <VenueWalk />
-      <Team />
-      <Visit />
+      <Story />
+      <Discover />
+      <Celebrate />
+      <StayDine />
+      <People />
+      <Lookbook />
+      <Closing />
     </>
   );
 }

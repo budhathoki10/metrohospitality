@@ -1,0 +1,290 @@
+
+Running 76 tests using 8 workers
+
+  ok  3 [desktop] › e2e\site.spec.ts:59:3 › structure and SEO › sitemap, robots, manifest, icons and OG image respond (405ms)
+  ok  7 [desktop] › e2e\site.spec.ts:93:3 › honest, contact-only experience › every phone number is a valid tel: link (10.5s)
+  ok  8 [desktop] › e2e\site.spec.ts:67:3 › structure and SEO › unknown routes render the branded 404 (10.6s)
+  ok  4 [desktop] › e2e\site.spec.ts:46:3 › structure and SEO › home presents its eight chapters in order (10.6s)
+  ok  1 [desktop] › e2e\site.spec.ts:85:3 › honest, contact-only experience › no invented figures: capacities, prices or ratings (10.6s)
+  ok  6 [desktop] › e2e\site.spec.ts:52:3 › structure and SEO › contact page has its own title and canonical (10.6s)
+  ok  2 [desktop] › e2e\site.spec.ts:27:3 › structure and SEO › home has one h1, metadata and valid JSON-LD (10.9s)
+  ok  9 [desktop] › e2e\site.spec.ts:102:3 › honest, contact-only experience › WhatsApp, directions and social links are correct and open safely (11.0s)
+  ok  5 [desktop] › e2e\site.spec.ts:76:3 › honest, contact-only experience › no page offers or implies online booking (11.7s)
+  ok 10 [desktop] › e2e\site.spec.ts:119:3 › honest, contact-only experience › rooms and menus ask a pre-filled WhatsApp question (2.6s)
+  ok 16 [desktop] › e2e\site.spec.ts:197:3 › interactions › skip link moves focus to main content (3.1s)
+  ok 15 [desktop] › e2e\site.spec.ts:190:3 › interactions › map loads only on request (3.4s)
+  -  19 [desktop] › e2e\site.spec.ts:235:3 › interactions › mobile menu opens, navigates and closes
+  -  20 [desktop] › e2e\site.spec.ts:250:3 › interactions › mobile action bar appears only after the hero actions scroll away
+  ok 13 [desktop] › e2e\site.spec.ts:154:3 › interactions › lightbox opens from a photo, navigates with arrow keys and closes (4.7s)
+
+
+#
+# Fatal process out of memory: Zone
+#
+----- Native stack trace -----
+
+[WebServer] Error: insufficient memory
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -4,
+[WebServer]   code: 'Z_MEM_ERROR'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: insufficient memory
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -4,
+[WebServer]   code: 'Z_MEM_ERROR'
+[WebServer] }
+[WebServer] Error: insufficient memory
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -4,
+[WebServer]   code: 'Z_MEM_ERROR'
+[WebServer] }
+[WebServer] ⨯ uncaughtException:  Error: insufficient memory
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -4,
+[WebServer]   code: 'Z_MEM_ERROR'
+[WebServer] }
+  ok 12 [desktop] › e2e\site.spec.ts:141:3 › interactions › call sheet lists every number and closes with Escape (5.2s)
+ 1: 00007FF7317CBE57 node::SetCppgcReference+21127
+ 2: 00007FF73169A39F node::TriggerNodeReport+71455
+ 3: 00007FF7329F7906 v8::base::FatalOOM+54
+ 4: 00007FF73232AD41 v8::Function::Experimental_IsNopFunction+2817
+ 5: 00007FF731E0C44B v8::SnapshotCreator::GetIsolate+50139
+ 6: 00007FF732E067E7 v8::internal::compiler::CompilationDependencies::TransitionDependencyOffTheRecord+2954663
+ 7: 00007FF732B51519 v8::internal::compiler::CompilationDependencies::TransitionDependencyOffTheRecord+115417
+ 8: 00007FF732B562A4 v8::internal::compiler::CompilationDependencies::TransitionDependencyOffTheRecord+135268
+ 9: 00007FF732E33E88 v8::internal::compiler::CompilationDependencies::TransitionDependencyOffTheRecord+3140680
+10: 00007FF732B1E1C1 v8::internal::compiler::CompilationDependencies::~CompilationDependencies+823041
+11: 00007FF732B18CB9 v8::internal::compiler::CompilationDependencies::~CompilationDependencies+801273
+12: 00007FF732B125FA v8::internal::compiler::CompilationDependencies::~CompilationDependencies+774970
+13: 00007FF7322A7F94 v8::SharedValueConveyor::SharedValueConveyor+30324
+14: 00007FF73226EA92 v8::Private::Name+42818
+15: 00007FF7325312C6 v8::PropertyDescriptor::writable+2002518
+16: 00007FF73169D140 v8::CpuProfileNode::GetParent+784
+17: 00007FF73182C1E3 uv_poll_stop+371
+18: 00007FF733110C9B inflateValidate+186427
+19: 00007FFABEE2DDA7 BaseThreadInitThunk+23
+20: 00007FFAC1199C6C RtlUserThreadStart+44
+  x  22 [desktop] › e2e\site.spec.ts:284:3 › Discover (3D chapter) › captions follow the scroll, forwards and back (0ms)
+  ok 18 [desktop] › e2e\site.spec.ts:220:3 › interactions › header is a solid ivory bar from the first paint, so the logo and nav keep their contrast (3.2s)
+  x  26 [desktop] › e2e\site.spec.ts:324:3 › Discover (3D chapter) › with WebGL, the model loads as the chapter approaches (0ms)
+  x  27 [desktop] › e2e\site.spec.ts:362:3 › celebrate sequence stays in step under stress › rapid jumps, reverse scrolling and a resize never leave the photograph behind the caption (0ms)
+  ok 21 [desktop] › e2e\site.spec.ts:273:3 › Discover (3D chapter) › the hero renders without any 3D code (3.0s)
+  x  17 [desktop] › e2e\site.spec.ts:207:3 › interactions › desktop nav marks the current page and chapter (4.4s)
+  ok 28 [desktop] › e2e\site.spec.ts:391:3 › scrolling › smooth scrolling runs on mouse devices only, and never ships to phones (843ms)
+  ok 24 [desktop] › e2e\site.spec.ts:309:3 › Discover (3D chapter) › with reduced motion the 3D scene is never downloaded (3.5s)
+  x  11 [desktop] › e2e\site.spec.ts:126:3 › honest, contact-only experience › internal links all resolve (7.3s)
+  -  30 [desktop] › e2e\site.spec.ts:378:3 › celebrate sequence stays in step under stress › on phones every caption carries its own photograph
+  ok 31 [desktop] › e2e\site.spec.ts:422:3 › scrolling › header hides while scrolling down and returns when scrolling up (1.3s)
+  ok 29 [desktop] › e2e\site.spec.ts:411:3 › scrolling › chapter links glide to the chapter and land below the header (3.0s)
+  x  25 [desktop] › e2e\site.spec.ts:335:3 › celebrate › the stage frame follows the caption in view (desktop) (2.2s)
+  ok 33 [desktop] › e2e\site.spec.ts:402:3 › scrolling › with reduced motion, smooth scrolling stays off (4.5s)
+  ok 35 [desktop] › e2e\site.spec.ts:447:5 › accessibility › no serious axe violations on /no-such-page (4.2s)
+  ok 34 [desktop] › e2e\site.spec.ts:447:5 › accessibility › no serious axe violations on /contact (5.8s)
+  ok 38 [desktop] › e2e\site.spec.ts:475:3 › accessibility › with reduced motion, all content is visible without scrolling animations (2.1s)
+  x  23 [desktop] › e2e\site.spec.ts:299:3 › Discover (3D chapter) › without WebGL a labelled still frame stands in, and the photo still opens at the end (8.2s)
+  ok 37 [desktop] › e2e\site.spec.ts:460:3 › accessibility › every image has alt text, and empty alt only where something else names it (2.3s)
+  ok 36 [desktop] › e2e\site.spec.ts:435:3 › scrolling › no horizontal overflow on any page (5.5s)
+  ok 32 [desktop] › e2e\site.spec.ts:447:5 › accessibility › no serious axe violations on / (9.5s)
+  ok 42 [mobile] › e2e\site.spec.ts:59:3 › structure and SEO › sitemap, robots, manifest, icons and OG image respond (529ms)
+  ok 41 [mobile] › e2e\site.spec.ts:52:3 › structure and SEO › contact page has its own title and canonical (1.6s)
+  ok 40 [mobile] › e2e\site.spec.ts:46:3 › structure and SEO › home presents its eight chapters in order (1.9s)
+  ok 44 [mobile] › e2e\site.spec.ts:93:3 › honest, contact-only experience › every phone number is a valid tel: link (1.2s)
+  ok 43 [mobile] › e2e\site.spec.ts:67:3 › structure and SEO › unknown routes render the branded 404 (1.6s)
+  ok 39 [mobile] › e2e\site.spec.ts:27:3 › structure and SEO › home has one h1, metadata and valid JSON-LD (3.1s)
+  ok 48 [mobile] › e2e\site.spec.ts:119:3 › honest, contact-only experience › rooms and menus ask a pre-filled WhatsApp question (1.6s)
+  ok 47 [mobile] › e2e\site.spec.ts:85:3 › honest, contact-only experience › no invented figures: capacities, prices or ratings (1.6s)
+  ok 46 [mobile] › e2e\site.spec.ts:102:3 › honest, contact-only experience › WhatsApp, directions and social links are correct and open safely (2.0s)
+  ok 45 [mobile] › e2e\site.spec.ts:76:3 › honest, contact-only experience › no page offers or implies online booking (2.5s)
+  -  54 [mobile] › e2e\site.spec.ts:207:3 › interactions › desktop nav marks the current page and chapter
+  ok 53 [mobile] › e2e\site.spec.ts:190:3 › interactions › map loads only on request (2.3s)
+  ok 55 [mobile] › e2e\site.spec.ts:197:3 › interactions › skip link moves focus to main content (2.6s)
+  ok 56 [mobile] › e2e\site.spec.ts:220:3 › interactions › header is a solid ivory bar from the first paint, so the logo and nav keep their contrast (2.2s)
+  ok 51 [mobile] › e2e\site.spec.ts:154:3 › interactions › lightbox opens from a photo, navigates with arrow keys and closes (4.1s)
+  ok 52 [mobile] › e2e\site.spec.ts:169:3 › interactions › gallery filters, and the lightbox browses within the filter (5.4s)
+  ok 59 [mobile] › e2e\site.spec.ts:273:3 › Discover (3D chapter) › the hero renders without any 3D code (2.7s)
+  ok 58 [mobile] › e2e\site.spec.ts:250:3 › interactions › mobile action bar appears only after the hero actions scroll away (3.5s)
+  -  63 [mobile] › e2e\site.spec.ts:324:3 › Discover (3D chapter) › with WebGL, the model loads as the chapter approaches
+  ok 50 [mobile] › e2e\site.spec.ts:141:3 › interactions › call sheet lists every number and closes with Escape (8.2s)
+  ok 57 [mobile] › e2e\site.spec.ts:235:3 › interactions › mobile menu opens, navigates and closes (4.3s)
+  -  64 [mobile] › e2e\site.spec.ts:335:3 › celebrate › the stage frame follows the caption in view (desktop)
+  ok 60 [mobile] › e2e\site.spec.ts:284:3 › Discover (3D chapter) › captions follow the scroll, forwards and back (3.3s)
+  ok 49 [mobile] › e2e\site.spec.ts:126:3 › honest, contact-only experience › internal links all resolve (8.7s)
+  ok 61 [mobile] › e2e\site.spec.ts:299:3 › Discover (3D chapter) › without WebGL a labelled still frame stands in, and the photo still opens at the end (1.6s)
+  -  65 [mobile] › e2e\site.spec.ts:362:3 › celebrate sequence stays in step under stress › rapid jumps, reverse scrolling and a resize never leave the photograph behind the caption
+  -  69 [mobile] › e2e\site.spec.ts:411:3 › scrolling › chapter links glide to the chapter and land below the header
+  ok 68 [mobile] › e2e\site.spec.ts:391:3 › scrolling › smooth scrolling runs on mouse devices only, and never ships to phones (3.1s)
+  ok 66 [mobile] › e2e\site.spec.ts:378:3 › celebrate sequence stays in step under stress › on phones every caption carries its own photograph (3.7s)
+  ok 62 [mobile] › e2e\site.spec.ts:309:3 › Discover (3D chapter) › with reduced motion the 3D scene is never downloaded (5.3s)
+  ok 67 [mobile] › e2e\site.spec.ts:402:3 › scrolling › with reduced motion, smooth scrolling stays off (5.2s)
+  ok 70 [mobile] › e2e\site.spec.ts:422:3 › scrolling › header hides while scrolling down and returns when scrolling up (6.7s)
+  ok 76 [mobile] › e2e\site.spec.ts:475:3 › accessibility › with reduced motion, all content is visible without scrolling animations (1.9s)
+  ok 75 [mobile] › e2e\site.spec.ts:460:3 › accessibility › every image has alt text, and empty alt only where something else names it (3.3s)
+  ok 71 [mobile] › e2e\site.spec.ts:435:3 › scrolling › no horizontal overflow on any page (9.1s)
+  ok 74 [mobile] › e2e\site.spec.ts:447:5 › accessibility › no serious axe violations on /no-such-page (6.4s)
+  ok 73 [mobile] › e2e\site.spec.ts:447:5 › accessibility › no serious axe violations on /contact (6.8s)
+  x  14 [desktop] › e2e\site.spec.ts:169:3 › interactions › gallery filters, and the lightbox browses within the filter (39.0s)
+  ok 72 [mobile] › e2e\site.spec.ts:447:5 › accessibility › no serious axe violations on / (10.8s)
+
+
+  1) [desktop] › e2e\site.spec.ts:126:3 › honest, contact-only experience › internal links all resolve 
+
+    Error: apiRequestContext.get: failed to decompress 'gzip' encoding: Error: Zlib error
+    Call log:
+      - → GET http://localhost:3100/
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+      - ← 200 OK
+        - x-content-type-options: nosniff
+        - referrer-policy: strict-origin-when-cross-origin
+        - x-frame-options: SAMEORIGIN
+        - permissions-policy: camera=(), microphone=(), geolocation=()
+        - vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+        - x-nextjs-cache: HIT
+        - x-nextjs-prerender: 1, 1
+        - x-nextjs-stale-time: 300
+        - cache-control: s-maxage=31536000
+        - etag: "y01cviy91s5304"
+        - content-type: text/html; charset=utf-8
+        - content-encoding: gzip
+        - date: Fri, 18 Dec 2026 17:33:33 GMT
+        - connection: keep-alive
+        - keep-alive: timeout=5
+        - transfer-encoding: chunked
+
+
+      130 |       const [path, hash] = href.split("#");
+      131 |       if (path) {
+    > 132 |         const res = await request.get(path);
+          |                                   ^
+      133 |         expect(res.status(), href).toBe(200);
+      134 |       }
+      135 |       if (hash && (!path || path === "/")) await expect(page.locator(`#${hash}`), href).toBeAttached();
+        at C:\Users\kushal budhathoki\OneDrive\Documents\stuffs\Metro Hospitality\e2e\site.spec.ts:132:35
+
+    Error Context: test-results\site-honest-contact-only-e-f69c3--internal-links-all-resolve-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-honest-contact-only-e-f69c3--internal-links-all-resolve-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\site-honest-contact-only-e-f69c3--internal-links-all-resolve-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop] › e2e\site.spec.ts:169:3 › interactions › gallery filters, and the lightbox browses within the filter 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: keyboard.press: Test timeout of 30000ms exceeded.
+
+      181 |     const box = page.locator("dialog[open]");
+      182 |     await expect(box.getByText("1 / 2")).toBeVisible();
+    > 183 |     await page.keyboard.press("ArrowRight");
+          |                         ^
+      184 |     await expect(box.getByText("2 / 2")).toBeVisible();
+      185 |     await page.keyboard.press("Escape");
+      186 |     await gallery.getByRole("button", { name: /^All/ }).click();
+        at C:\Users\kushal budhathoki\OneDrive\Documents\stuffs\Metro Hospitality\e2e\site.spec.ts:183:25
+
+    Error Context: test-results\site-interactions-gallery--9d19c-x-browses-within-the-filter-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-interactions-gallery--9d19c-x-browses-within-the-filter-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\site-interactions-gallery--9d19c-x-browses-within-the-filter-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop] › e2e\site.spec.ts:207:3 › interactions › desktop nav marks the current page and chapter 
+
+    Error: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:3100/
+    Call log:
+      - navigating to "http://localhost:3100/", waiting until "load"
+
+
+      210 |     await page.goto("/contact");
+      211 |     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Contact" })).toHaveAttribute("aria-current", "page");
+    > 212 |     await page.goto("/");
+          |                ^
+      213 |     await page.evaluate(() => document.getElementById("stay-dine")!.scrollIntoView());
+      214 |     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Stay & dine" })).toHaveAttribute(
+      215 |       "aria-current",
+        at C:\Users\kushal budhathoki\OneDrive\Documents\stuffs\Metro Hospitality\e2e\site.spec.ts:212:16
+
+    Error Context: test-results\site-interactions-desktop--5a9d6-he-current-page-and-chapter-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-interactions-desktop--5a9d6-he-current-page-and-chapter-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\site-interactions-desktop--5a9d6-he-current-page-and-chapter-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [desktop] › e2e\site.spec.ts:284:3 › Discover (3D chapter) › captions follow the scroll, forwards and back 
+
+    Error: worker process exited unexpectedly (code=2147483651, signal=null)
+
+    Error Context: test-results\site-Discover-3D-chapter-c-e6902-he-scroll-forwards-and-back-desktop\error-context.md
+
+  5) [desktop] › e2e\site.spec.ts:299:3 › Discover (3D chapter) › without WebGL a labelled still frame stands in, and the photo still opens at the end 
+
+    Error: browserContext.newPage: Target crashed 
+
+    Error Context: test-results\site-Discover-3D-chapter-w-16a53-hoto-still-opens-at-the-end-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-Discover-3D-chapter-w-16a53-hoto-still-opens-at-the-end-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\site-Discover-3D-chapter-w-16a53-hoto-still-opens-at-the-end-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [desktop] › e2e\site.spec.ts:324:3 › Discover (3D chapter) › with WebGL, the model loads as the chapter approaches 
+
+    Error: worker process exited unexpectedly (code=3221226505, signal=null)
+
+  7) [desktop] › e2e\site.spec.ts:335:3 › celebrate › the stage frame follows the caption in view (desktop) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 2
+
+      346 |       await expect(page.locator("#celebrate .seq-img[data-shown]")).toHaveCount(1);
+      347 |       const shown = await page.locator("#celebrate .seq-img").evaluateAll((els) => els.findIndex((e) => e.hasAttribute("data-shown")));
+    > 348 |       expect(shown).toBe(i);
+          |                     ^
+      349 |     }
+      350 |   });
+      351 | });
+        at C:\Users\kushal budhathoki\OneDrive\Documents\stuffs\Metro Hospitality\e2e\site.spec.ts:348:21
+
+    Error Context: test-results\site-celebrate-the-stage-f-5a438-he-caption-in-view-desktop--desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-celebrate-the-stage-f-5a438-he-caption-in-view-desktop--desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\site-celebrate-the-stage-f-5a438-he-caption-in-view-desktop--desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [desktop] › e2e\site.spec.ts:362:3 › celebrate sequence stays in step under stress › rapid jumps, reverse scrolling and a resize never leave the photograph behind the caption 
+
+    Error: worker process exited unexpectedly (code=3221226505, signal=null)
+
+  8 failed
+    [desktop] › e2e\site.spec.ts:126:3 › honest, contact-only experience › internal links all resolve 
+    [desktop] › e2e\site.spec.ts:169:3 › interactions › gallery filters, and the lightbox browses within the filter 
+    [desktop] › e2e\site.spec.ts:207:3 › interactions › desktop nav marks the current page and chapter 
+    [desktop] › e2e\site.spec.ts:284:3 › Discover (3D chapter) › captions follow the scroll, forwards and back 
+    [desktop] › e2e\site.spec.ts:299:3 › Discover (3D chapter) › without WebGL a labelled still frame stands in, and the photo still opens at the end 
+    [desktop] › e2e\site.spec.ts:324:3 › Discover (3D chapter) › with WebGL, the model loads as the chapter approaches 
+    [desktop] › e2e\site.spec.ts:335:3 › celebrate › the stage frame follows the caption in view (desktop) 
+    [desktop] › e2e\site.spec.ts:362:3 › celebrate sequence stays in step under stress › rapid jumps, reverse scrolling and a resize never leave the photograph behind the caption 
+  8 skipped
+  60 passed (1.0m)

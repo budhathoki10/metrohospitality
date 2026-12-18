@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "photos": "node scripts/process-photos.mjs"
+    "photos": "node scripts/process-photos.mjs",
+    "photos:prepare": "node scripts/prepare-photos.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
