@@ -1,0 +1,182 @@
+[
+  {
+    "id": "durbar-clouds",
+    "source": "assets/source/client-2026-12/durbar-facade-clouds.jpg",
+    "sourceSize": "2000x1500",
+    "output": "src/assets/photos/durbar-clouds.jpg",
+    "outputSize": "2000x1500",
+    "aspect": 1.333,
+    "kb": 632,
+    "edits": "Metro Durbar under a cloud-filled sky. Straight original, mild contrast."
+  },
+  {
+    "id": "durbar-red-carpet",
+    "source": "assets/source/client-2026-12/durbar-red-carpet-screenshot.png",
+    "sourceSize": "923x2000",
+    "output": "src/assets/photos/durbar-red-carpet.jpg",
+    "outputSize": "923x1228",
+    "aspect": 0.752,
+    "kb": 400,
+    "edits": "Phone screenshot. Black letterbox bands removed (rows 385–1615)."
+  },
+  {
+    "id": "hall-aisle",
+    "source": "assets/source/client-2026-12/hall-aisle-portrait.jpg",
+    "sourceSize": "1200x1600",
+    "output": "src/assets/photos/hall-aisle.jpg",
+    "outputSize": "1200x1600",
+    "aspect": 0.75,
+    "kb": 567,
+    "edits": "Floral aisle to the stage. Slight warmth correction for the cool LED cast."
+  },
+  {
+    "id": "banquet-lawn",
+    "source": "assets/source/client-2026-12/banquet-lawn-day.jpg",
+    "sourceSize": "2000x1500",
+    "output": "src/assets/photos/banquet-lawn.jpg",
+    "outputSize": "2000x1500",
+    "aspect": 1.333,
+    "kb": 708,
+    "edits": "Metro Banquet with red and white drapes over the walkway. Untouched framing."
+  },
+  {
+    "id": "banquet-through-gate",
+    "source": "assets/source/client-2026-12/banquet-through-gate.jpg",
+    "sourceSize": "1053x1280",
+    "output": "src/assets/photos/banquet-through-gate.jpg",
+    "outputSize": "1053x1280",
+    "aspect": 0.823,
+    "kb": 345,
+    "edits": "Metro Banquet framed by the red gate canopy. Mild contrast only."
+  },
+  {
+    "id": "team-namaste",
+    "source": "assets/source/client-2026-12/team-namaste-screenshot.png",
+    "sourceSize": "923x2000",
+    "output": "src/assets/photos/team-namaste.jpg",
+    "outputSize": "923x928",
+    "aspect": 0.995,
+    "kb": 213,
+    "edits": "Phone screenshot. Maroon app background and status bar cropped away (rows 493–1424)."
+  },
+  {
+    "id": "baristas",
+    "source": "assets/source/client-2026-12/baristas-screenshot.png",
+    "sourceSize": "923x2000",
+    "output": "src/assets/photos/baristas.jpg",
+    "outputSize": "923x614",
+    "aspect": 1.503,
+    "kb": 139,
+    "edits": "Phone screenshot. Black letterbox bands removed (rows 692–1308). Low resolution: supporting use only."
+  },
+  {
+    "id": "room-twin",
+    "source": "assets/source/client-2026-12/room-twin.jpg",
+    "sourceSize": "900x1600",
+    "output": "src/assets/photos/room-twin.jpg",
+    "outputSize": "900x1600",
+    "aspect": 0.563,
+    "kb": 156,
+    "edits": "Residency room. Tall phone photo; slight cool-cast correction."
+  },
+  {
+    "id": "lounge-gate",
+    "source": "assets/source/client-2026-12/lounge-and-gate.jpg",
+    "sourceSize": "1280x691",
+    "output": "src/assets/photos/lounge-gate.jpg",
+    "outputSize": "1280x691",
+    "aspect": 1.852,
+    "kb": 241,
+    "edits": "Metro Lounge, the gatehouse and the walkway to the banquet."
+  },
+  {
+    "id": "lounge-facade",
+    "source": "assets/source/client-2026-12/lounge-facade-landscape.jpg",
+    "sourceSize": "1280x960",
+    "output": "src/assets/photos/lounge-facade.jpg",
+    "outputSize": "1280x960",
+    "aspect": 1.333,
+    "kb": 313,
+    "edits": "Metro Lounge, low angle. Strongest of three near-identical lounge frames."
+  },
+  {
+    "id": "lounge-storefront",
+    "source": "assets/source/client-2026-12/lounge-storefront.jpg",
+    "sourceSize": "1027x1280",
+    "output": "src/assets/photos/lounge-storefront.jpg",
+    "outputSize": "1027x1280",
+    "aspect": 0.802,
+    "kb": 356,
+    "edits": "Lounge storefront with the Welcome in Metro window and bakery displays."
+  },
+  {
+    "id": "signage",
+    "source": "assets/source/client-2026-12/signage-pylon.jpg",
+    "sourceSize": "1500x2000",
+    "output": "src/assets/photos/signage.jpg",
+    "outputSize": "1500x2000",
+    "aspect": 0.75,
+    "kb": 743,
+    "edits": "Roadside pylon listing Hotel, Banquet, Lounge, Children Park, Coffee/Juice. Higher-resolution of two frames."
+  },
+  {
+    "id": "stage-sofa",
+    "source": "assets/source/p2-stage-sofa.jpg",
+    "sourceSize": "2048x1365",
+    "output": "src/assets/photos/stage-sofa.jpg",
+    "outputSize": "2048x1365",
+    "aspect": 1.5,
+    "kb": 440,
+    "edits": "Stage with floral swags. Saturation eased slightly."
+  },
+  {
+    "id": "stage-thrones",
+    "source": "assets/source/p5-stage-thrones.jpg",
+    "sourceSize": "2048x1365",
+    "output": "src/assets/photos/stage-thrones.jpg",
+    "outputSize": "2048x1365",
+    "aspect": 1.5,
+    "kb": 331,
+    "edits": "Throne stage under magenta LEDs. Saturation eased so skin and flowers read naturally."
+  },
+  {
+    "id": "hall-chairs",
+    "source": "assets/source/p3-hall.jpg",
+    "sourceSize": "2048x1365",
+    "output": "src/assets/photos/hall-chairs.jpg",
+    "outputSize": "2048x1365",
+    "aspect": 1.5,
+    "kb": 492,
+    "edits": "Main hall with covered chairs and timber ribs."
+  },
+  {
+    "id": "banquet-entrance",
+    "source": "assets/source/p1-entrance.jpg",
+    "sourceSize": "2048x1365",
+    "output": "src/assets/photos/banquet-entrance.jpg",
+    "outputSize": "2048x1365",
+    "aspect": 1.5,
+    "kb": 444,
+    "edits": "Decorated banquet entrance."
+  },
+  {
+    "id": "kitchen-plates",
+    "source": "assets/source/p10-kitchen-plates.jpg",
+    "sourceSize": "1200x1600",
+    "output": "src/assets/photos/kitchen-plates.jpg",
+    "outputSize": "1200x1600",
+    "aspect": 0.75,
+    "kb": 369,
+    "edits": "Plated meals on the kitchen pass."
+  },
+  {
+    "id": "after-dark",
+    "source": "assets/source/p4-after-dark.jpg",
+    "sourceSize": "2048x1365",
+    "output": "src/assets/photos/after-dark.jpg",
+    "outputSize": "2048x1365",
+    "aspect": 1.5,
+    "kb": 796,
+    "edits": "Lounge buildings under coloured lights at dusk. Grainy: gallery only."
+  }
+]
