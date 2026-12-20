@@ -1,0 +1,196 @@
+
+Running 72 tests using 4 workers
+
+[1/72] [desktop] › e2e\site.spec.ts:46:3 › structure and SEO › home presents its eight chapters in order
+[2/72] [desktop] › e2e\site.spec.ts:27:3 › structure and SEO › home has one h1, metadata and valid JSON-LD
+[3/72] [desktop] › e2e\site.spec.ts:59:3 › structure and SEO › sitemap, robots, manifest, icons and OG image respond
+[4/72] [desktop] › e2e\site.spec.ts:52:3 › structure and SEO › contact page has its own title and canonical
+[5/72] [desktop] › e2e\site.spec.ts:67:3 › structure and SEO › unknown routes render the branded 404
+[6/72] [desktop] › e2e\site.spec.ts:76:3 › honest, contact-only experience › no page offers or implies online booking
+[7/72] [desktop] › e2e\site.spec.ts:85:3 › honest, contact-only experience › no invented figures: capacities, prices or ratings
+[8/72] [desktop] › e2e\site.spec.ts:93:3 › honest, contact-only experience › every phone number is a valid tel: link
+[9/72] [desktop] › e2e\site.spec.ts:102:3 › honest, contact-only experience › WhatsApp, directions and social links are correct and open safely
+[10/72] [desktop] › e2e\site.spec.ts:119:3 › honest, contact-only experience › rooms and menus ask a pre-filled WhatsApp question
+[11/72] [desktop] › e2e\site.spec.ts:126:3 › honest, contact-only experience › internal links all resolve
+[12/72] [desktop] › e2e\site.spec.ts:141:3 › interactions › call sheet lists every number and closes with Escape
+[13/72] [desktop] › e2e\site.spec.ts:154:3 › interactions › lightbox opens from a photo, navigates with arrow keys and closes
+[14/72] [desktop] › e2e\site.spec.ts:167:3 › interactions › gallery filters, and the lightbox browses within the filter
+[15/72] [desktop] › e2e\site.spec.ts:188:3 › interactions › map loads only on request
+[16/72] [desktop] › e2e\site.spec.ts:195:3 › interactions › skip link moves focus to main content
+[17/72] [desktop] › e2e\site.spec.ts:205:3 › interactions › desktop nav marks the current page and chapter
+[18/72] [desktop] › e2e\site.spec.ts:218:3 › interactions › header is transparent over the hero and solid after it
+[19/72] [desktop] › e2e\site.spec.ts:228:3 › interactions › mobile menu opens, navigates and closes
+  1) [desktop] › e2e\site.spec.ts:154:3 › interactions › lightbox opens from a photo, navigates with arrow keys and closes 
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'View larger: The team at reception' }) resolved to 2 elements:
+        1) <button type="button" aria-haspopup="dialog" aria-label="View larger: The team at reception" class="tile group relative block w-full cursor-zoom-in overflow-hidden text-left frame on-dark col-span-12 aspect-square sm:col-span-7">…</button> aka getByRole('region', { name: 'Welcomed with a namaste.' }).getByLabel('View larger: The team at')
+        2) <button type="button" aria-haspopup="dialog" aria-label="View larger: The team at reception" class="tile group relative block w-full cursor-zoom-in overflow-hidden text-left frame">…</button> aka getByRole('region', { name: 'A closer look.' }).getByLabel('View larger: The team at')
+
+    Call log:
+      - waiting for getByRole('button', { name: 'View larger: The team at reception' })
+
+
+      155 |     await disableWebGL(page);
+      156 |     await page.goto("/");
+    > 157 |     await page.getByRole("button", { name: "View larger: The team at reception" }).click();
+          |                                                                                    ^
+      158 |     await expect(page.getByRole("dialog", { name: "The team at reception" })).toBeVisible();
+      159 |     await page.keyboard.press("ArrowRight");
+      160 |     await expect(page.getByRole("dialog", { name: "At the coffee counter" })).toBeVisible();
+        at C:\Users\kushal budhathoki\OneDrive\Documents\stuffs\Metro Hospitality\e2e\site.spec.ts:157:84
+
+    Error Context: test-results\site-interactions-lightbox-daab4--with-arrow-keys-and-closes-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-interactions-lightbox-daab4--with-arrow-keys-and-closes-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\site-interactions-lightbox-daab4--with-arrow-keys-and-closes-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[20/72] [desktop] › e2e\site.spec.ts:266:3 › Discover (3D chapter) › the hero renders without any 3D code
+[21/72] [desktop] › e2e\site.spec.ts:277:3 › Discover (3D chapter) › captions follow the scroll, forwards and back
+[22/72] [desktop] › e2e\site.spec.ts:243:3 › interactions › mobile action bar appears only after the hero actions scroll away
+[23/72] [desktop] › e2e\site.spec.ts:292:3 › Discover (3D chapter) › without WebGL a labelled still frame stands in, and the photo still opens at the end
+[24/72] [desktop] › e2e\site.spec.ts:302:3 › Discover (3D chapter) › with reduced motion the 3D scene is never downloaded
+[25/72] [desktop] › e2e\site.spec.ts:317:3 › Discover (3D chapter) › with WebGL, the model loads as the chapter approaches
+[26/72] [desktop] › e2e\site.spec.ts:328:3 › celebrate › the stage frame follows the caption in view (desktop)
+[27/72] [desktop] › e2e\site.spec.ts:349:3 › scrolling › smooth scrolling runs on mouse devices only, and never ships to phones
+[28/72] [desktop] › e2e\site.spec.ts:360:3 › scrolling › with reduced motion, smooth scrolling stays off
+[29/72] [desktop] › e2e\site.spec.ts:369:3 › scrolling › chapter links glide to the chapter and land below the header
+[30/72] [desktop] › e2e\site.spec.ts:380:3 › scrolling › header hides while scrolling down and returns when scrolling up
+[31/72] [desktop] › e2e\site.spec.ts:393:3 › scrolling › no horizontal overflow on any page
+[32/72] [desktop] › e2e\site.spec.ts:405:5 › accessibility › no serious axe violations on /
+[33/72] [desktop] › e2e\site.spec.ts:405:5 › accessibility › no serious axe violations on /contact
+[34/72] [desktop] › e2e\site.spec.ts:405:5 › accessibility › no serious axe violations on /no-such-page
+[35/72] [desktop] › e2e\site.spec.ts:418:3 › accessibility › every image has alt text, and empty alt only where something else names it
+[36/72] [desktop] › e2e\site.spec.ts:433:3 › accessibility › with reduced motion, all content is visible without scrolling animations
+  2) [desktop] › e2e\site.spec.ts:418:3 › accessibility › every image has alt text, and empty alt only where something else names it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 2
+
+      428 |             .length,
+      429 |       );
+    > 430 |     expect(unnamed).toBe(0);
+          |                     ^
+      431 |   });
+      432 |
+      433 |   test("with reduced motion, all content is visible without scrolling animations", async ({ browser }) => {
+        at C:\Users\kushal budhathoki\OneDrive\Documents\stuffs\Metro Hospitality\e2e\site.spec.ts:430:21
+
+    Error Context: test-results\site-accessibility-every-i-56e9f-ere-something-else-names-it-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-accessibility-every-i-56e9f-ere-something-else-names-it-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\site-accessibility-every-i-56e9f-ere-something-else-names-it-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[37/72] [mobile] › e2e\site.spec.ts:27:3 › structure and SEO › home has one h1, metadata and valid JSON-LD
+[38/72] [mobile] › e2e\site.spec.ts:46:3 › structure and SEO › home presents its eight chapters in order
+[39/72] [mobile] › e2e\site.spec.ts:52:3 › structure and SEO › contact page has its own title and canonical
+[40/72] [mobile] › e2e\site.spec.ts:67:3 › structure and SEO › unknown routes render the branded 404
+[41/72] [mobile] › e2e\site.spec.ts:76:3 › honest, contact-only experience › no page offers or implies online booking
+[42/72] [mobile] › e2e\site.spec.ts:85:3 › honest, contact-only experience › no invented figures: capacities, prices or ratings
+[43/72] [mobile] › e2e\site.spec.ts:93:3 › honest, contact-only experience › every phone number is a valid tel: link
+[44/72] [mobile] › e2e\site.spec.ts:102:3 › honest, contact-only experience › WhatsApp, directions and social links are correct and open safely
+[45/72] [mobile] › e2e\site.spec.ts:119:3 › honest, contact-only experience › rooms and menus ask a pre-filled WhatsApp question
+[46/72] [mobile] › e2e\site.spec.ts:59:3 › structure and SEO › sitemap, robots, manifest, icons and OG image respond
+[47/72] [mobile] › e2e\site.spec.ts:126:3 › honest, contact-only experience › internal links all resolve
+[48/72] [mobile] › e2e\site.spec.ts:141:3 › interactions › call sheet lists every number and closes with Escape
+[49/72] [mobile] › e2e\site.spec.ts:154:3 › interactions › lightbox opens from a photo, navigates with arrow keys and closes
+[50/72] [mobile] › e2e\site.spec.ts:167:3 › interactions › gallery filters, and the lightbox browses within the filter
+[51/72] [mobile] › e2e\site.spec.ts:188:3 › interactions › map loads only on request
+[52/72] [mobile] › e2e\site.spec.ts:195:3 › interactions › skip link moves focus to main content
+[53/72] [mobile] › e2e\site.spec.ts:205:3 › interactions › desktop nav marks the current page and chapter
+[54/72] [mobile] › e2e\site.spec.ts:218:3 › interactions › header is transparent over the hero and solid after it
+[55/72] [mobile] › e2e\site.spec.ts:228:3 › interactions › mobile menu opens, navigates and closes
+[56/72] [mobile] › e2e\site.spec.ts:243:3 › interactions › mobile action bar appears only after the hero actions scroll away
+  3) [mobile] › e2e\site.spec.ts:154:3 › interactions › lightbox opens from a photo, navigates with arrow keys and closes 
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'View larger: The team at reception' }) resolved to 2 elements:
+        1) <button type="button" aria-haspopup="dialog" aria-label="View larger: The team at reception" class="tile group relative block w-full cursor-zoom-in overflow-hidden text-left frame on-dark col-span-12 aspect-square sm:col-span-7">…</button> aka getByRole('region', { name: 'Welcomed with a namaste.' }).getByLabel('View larger: The team at')
+        2) <button type="button" aria-haspopup="dialog" aria-label="View larger: The team at reception" class="tile group relative block w-full cursor-zoom-in overflow-hidden text-left frame">…</button> aka getByRole('region', { name: 'A closer look.' }).getByLabel('View larger: The team at')
+
+    Call log:
+      - waiting for getByRole('button', { name: 'View larger: The team at reception' })
+
+
+      155 |     await disableWebGL(page);
+      156 |     await page.goto("/");
+    > 157 |     await page.getByRole("button", { name: "View larger: The team at reception" }).click();
+          |                                                                                    ^
+      158 |     await expect(page.getByRole("dialog", { name: "The team at reception" })).toBeVisible();
+      159 |     await page.keyboard.press("ArrowRight");
+      160 |     await expect(page.getByRole("dialog", { name: "At the coffee counter" })).toBeVisible();
+        at C:\Users\kushal budhathoki\OneDrive\Documents\stuffs\Metro Hospitality\e2e\site.spec.ts:157:84
+
+    Error Context: test-results\site-interactions-lightbox-daab4--with-arrow-keys-and-closes-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-interactions-lightbox-daab4--with-arrow-keys-and-closes-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\site-interactions-lightbox-daab4--with-arrow-keys-and-closes-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[57/72] [mobile] › e2e\site.spec.ts:277:3 › Discover (3D chapter) › captions follow the scroll, forwards and back
+[58/72] [mobile] › e2e\site.spec.ts:292:3 › Discover (3D chapter) › without WebGL a labelled still frame stands in, and the photo still opens at the end
+[59/72] [mobile] › e2e\site.spec.ts:302:3 › Discover (3D chapter) › with reduced motion the 3D scene is never downloaded
+[60/72] [mobile] › e2e\site.spec.ts:317:3 › Discover (3D chapter) › with WebGL, the model loads as the chapter approaches
+[61/72] [mobile] › e2e\site.spec.ts:328:3 › celebrate › the stage frame follows the caption in view (desktop)
+[62/72] [mobile] › e2e\site.spec.ts:349:3 › scrolling › smooth scrolling runs on mouse devices only, and never ships to phones
+[63/72] [mobile] › e2e\site.spec.ts:266:3 › Discover (3D chapter) › the hero renders without any 3D code
+[64/72] [mobile] › e2e\site.spec.ts:360:3 › scrolling › with reduced motion, smooth scrolling stays off
+[65/72] [mobile] › e2e\site.spec.ts:369:3 › scrolling › chapter links glide to the chapter and land below the header
+[66/72] [mobile] › e2e\site.spec.ts:380:3 › scrolling › header hides while scrolling down and returns when scrolling up
+[67/72] [mobile] › e2e\site.spec.ts:393:3 › scrolling › no horizontal overflow on any page
+[68/72] [mobile] › e2e\site.spec.ts:405:5 › accessibility › no serious axe violations on /
+[69/72] [mobile] › e2e\site.spec.ts:405:5 › accessibility › no serious axe violations on /contact
+[70/72] [mobile] › e2e\site.spec.ts:405:5 › accessibility › no serious axe violations on /no-such-page
+[71/72] [mobile] › e2e\site.spec.ts:418:3 › accessibility › every image has alt text, and empty alt only where something else names it
+[72/72] [mobile] › e2e\site.spec.ts:433:3 › accessibility › with reduced motion, all content is visible without scrolling animations
+  4) [mobile] › e2e\site.spec.ts:418:3 › accessibility › every image has alt text, and empty alt only where something else names it 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 2
+
+      428 |             .length,
+      429 |       );
+    > 430 |     expect(unnamed).toBe(0);
+          |                     ^
+      431 |   });
+      432 |
+      433 |   test("with reduced motion, all content is visible without scrolling animations", async ({ browser }) => {
+        at C:\Users\kushal budhathoki\OneDrive\Documents\stuffs\Metro Hospitality\e2e\site.spec.ts:430:21
+
+    Error Context: test-results\site-accessibility-every-i-56e9f-ere-something-else-names-it-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-accessibility-every-i-56e9f-ere-something-else-names-it-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\site-accessibility-every-i-56e9f-ere-something-else-names-it-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  4 failed
+    [desktop] › e2e\site.spec.ts:154:3 › interactions › lightbox opens from a photo, navigates with arrow keys and closes 
+    [desktop] › e2e\site.spec.ts:418:3 › accessibility › every image has alt text, and empty alt only where something else names it 
+    [mobile] › e2e\site.spec.ts:154:3 › interactions › lightbox opens from a photo, navigates with arrow keys and closes 
+    [mobile] › e2e\site.spec.ts:418:3 › accessibility › every image has alt text, and empty alt only where something else names it 
+  6 skipped
+  62 passed (45.1s)

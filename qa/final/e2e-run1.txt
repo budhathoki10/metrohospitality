@@ -1,0 +1,216 @@
+
+Running 76 tests using 8 workers
+
+  ok  1 [desktop] › e2e\site.spec.ts:59:3 › structure and SEO › sitemap, robots, manifest, icons and OG image respond (2.9s)
+  ok  6 [desktop] › e2e\site.spec.ts:67:3 › structure and SEO › unknown routes render the branded 404 (5.6s)
+  ok  4 [desktop] › e2e\site.spec.ts:46:3 › structure and SEO › home presents its eight chapters in order (5.9s)
+  ok  7 [desktop] › e2e\site.spec.ts:85:3 › honest, contact-only experience › no invented figures: capacities, prices or ratings (5.8s)
+  ok  8 [desktop] › e2e\site.spec.ts:93:3 › honest, contact-only experience › every phone number is a valid tel: link (6.2s)
+  ok  5 [desktop] › e2e\site.spec.ts:76:3 › honest, contact-only experience › no page offers or implies online booking (6.6s)
+  ok  9 [desktop] › e2e\site.spec.ts:102:3 › honest, contact-only experience › WhatsApp, directions and social links are correct and open safely (3.7s)
+  ok  2 [desktop] › e2e\site.spec.ts:52:3 › structure and SEO › contact page has its own title and canonical (6.8s)
+  ok  3 [desktop] › e2e\site.spec.ts:27:3 › structure and SEO › home has one h1, metadata and valid JSON-LD (7.0s)
+  ok 10 [desktop] › e2e\site.spec.ts:119:3 › honest, contact-only experience › rooms and menus ask a pre-filled WhatsApp question (2.8s)
+  ok 15 [desktop] › e2e\site.spec.ts:188:3 › interactions › map loads only on request (3.4s)
+  -  19 [desktop] › e2e\site.spec.ts:233:3 › interactions › mobile menu opens, navigates and closes
+  ok 12 [desktop] › e2e\site.spec.ts:126:3 › honest, contact-only experience › internal links all resolve (5.2s)
+  ok 11 [desktop] › e2e\site.spec.ts:141:3 › interactions › call sheet lists every number and closes with Escape (5.7s)
+  -  20 [desktop] › e2e\site.spec.ts:248:3 › interactions › mobile action bar appears only after the hero actions scroll away
+  ok 16 [desktop] › e2e\site.spec.ts:195:3 › interactions › skip link moves focus to main content (4.9s)
+  ok 17 [desktop] › e2e\site.spec.ts:205:3 › interactions › desktop nav marks the current page and chapter (5.0s)
+  ok 18 [desktop] › e2e\site.spec.ts:218:3 › interactions › header is a solid ivory bar from the first paint, so the logo and nav keep their contrast (4.3s)
+  ok 23 [desktop] › e2e\site.spec.ts:297:3 › Discover (3D chapter) › without WebGL a labelled still frame stands in, and the photo still opens at the end (2.5s)
+  ok 14 [desktop] › e2e\site.spec.ts:167:3 › interactions › gallery filters, and the lightbox browses within the filter (7.8s)
+  ok 22 [desktop] › e2e\site.spec.ts:282:3 › Discover (3D chapter) › captions follow the scroll, forwards and back (2.7s)
+  -  28 [desktop] › e2e\site.spec.ts:376:3 › celebrate sequence stays in step under stress › on phones every caption carries its own photograph
+  ok 29 [desktop] › e2e\site.spec.ts:389:3 › scrolling › smooth scrolling runs on mouse devices only, and never ships to phones (1.9s)
+  ok 26 [desktop] › e2e\site.spec.ts:333:3 › celebrate › the stage frame follows the caption in view (desktop) (3.8s)
+  ok 24 [desktop] › e2e\site.spec.ts:307:3 › Discover (3D chapter) › with reduced motion the 3D scene is never downloaded (5.1s)
+  ok 32 [desktop] › e2e\site.spec.ts:420:3 › scrolling › header hides while scrolling down and returns when scrolling up (2.6s)
+  ok 30 [desktop] › e2e\site.spec.ts:400:3 › scrolling › with reduced motion, smooth scrolling stays off (4.7s)
+  ok 31 [desktop] › e2e\site.spec.ts:409:3 › scrolling › chapter links glide to the chapter and land below the header (3.0s)
+  ok 27 [desktop] › e2e\site.spec.ts:360:3 › celebrate sequence stays in step under stress › rapid jumps, reverse scrolling and a resize never leave the photograph behind the caption (5.4s)
+  ok 37 [desktop] › e2e\site.spec.ts:458:3 › accessibility › every image has alt text, and empty alt only where something else names it (1.9s)
+  ok 25 [desktop] › e2e\site.spec.ts:322:3 › Discover (3D chapter) › with WebGL, the model loads as the chapter approaches (10.3s)
+  ok 38 [desktop] › e2e\site.spec.ts:473:3 › accessibility › with reduced motion, all content is visible without scrolling animations (1.9s)
+  ok 36 [desktop] › e2e\site.spec.ts:445:5 › accessibility › no serious axe violations on /no-such-page (4.7s)
+  ok 35 [desktop] › e2e\site.spec.ts:445:5 › accessibility › no serious axe violations on /contact (5.2s)
+  ok 33 [desktop] › e2e\site.spec.ts:433:3 › scrolling › no horizontal overflow on any page (7.8s)
+  x  21 [desktop] › e2e\site.spec.ts:271:3 › Discover (3D chapter) › the hero renders without any 3D code (5.8s)
+  x  13 [desktop] › e2e\site.spec.ts:154:3 › interactions › lightbox opens from a photo, navigates with arrow keys and closes (13.2s)
+  ok 41 [mobile] › e2e\site.spec.ts:59:3 › structure and SEO › sitemap, robots, manifest, icons and OG image respond (583ms)
+  ok 34 [desktop] › e2e\site.spec.ts:445:5 › accessibility › no serious axe violations on / (9.5s)
+  ok 43 [mobile] › e2e\site.spec.ts:52:3 › structure and SEO › contact page has its own title and canonical (2.1s)
+  ok 40 [mobile] › e2e\site.spec.ts:46:3 › structure and SEO › home presents its eight chapters in order (2.5s)
+  ok 44 [mobile] › e2e\site.spec.ts:93:3 › honest, contact-only experience › every phone number is a valid tel: link (1.5s)
+  ok 42 [mobile] › e2e\site.spec.ts:67:3 › structure and SEO › unknown routes render the branded 404 (2.7s)
+  ok 45 [mobile] › e2e\site.spec.ts:85:3 › honest, contact-only experience › no invented figures: capacities, prices or ratings (2.4s)
+  ok 47 [mobile] › e2e\site.spec.ts:119:3 › honest, contact-only experience › rooms and menus ask a pre-filled WhatsApp question (3.1s)
+  ok 46 [mobile] › e2e\site.spec.ts:76:3 › honest, contact-only experience › no page offers or implies online booking (4.6s)
+  ok 39 [mobile] › e2e\site.spec.ts:27:3 › structure and SEO › home has one h1, metadata and valid JSON-LD (6.3s)
+  ok 48 [mobile] › e2e\site.spec.ts:126:3 › honest, contact-only experience › internal links all resolve (3.9s)
+  ok 49 [mobile] › e2e\site.spec.ts:141:3 › interactions › call sheet lists every number and closes with Escape (4.0s)
+  -  54 [mobile] › e2e\site.spec.ts:205:3 › interactions › desktop nav marks the current page and chapter
+  ok 53 [mobile] › e2e\site.spec.ts:195:3 › interactions › skip link moves focus to main content (1.8s)
+  ok 51 [mobile] › e2e\site.spec.ts:167:3 › interactions › gallery filters, and the lightbox browses within the filter (4.3s)
+  ok 55 [mobile] › e2e\site.spec.ts:218:3 › interactions › header is a solid ivory bar from the first paint, so the logo and nav keep their contrast (1.8s)
+  ok 52 [mobile] › e2e\site.spec.ts:188:3 › interactions › map loads only on request (2.9s)
+  ok 56 [mobile] › e2e\site.spec.ts:233:3 › interactions › mobile menu opens, navigates and closes (2.2s)
+  ok 57 [mobile] › e2e\site.spec.ts:248:3 › interactions › mobile action bar appears only after the hero actions scroll away (2.3s)
+  -  62 [mobile] › e2e\site.spec.ts:322:3 › Discover (3D chapter) › with WebGL, the model loads as the chapter approaches
+  -  63 [mobile] › e2e\site.spec.ts:333:3 › celebrate › the stage frame follows the caption in view (desktop)
+  -  64 [mobile] › e2e\site.spec.ts:360:3 › celebrate sequence stays in step under stress › rapid jumps, reverse scrolling and a resize never leave the photograph behind the caption
+  ok 59 [mobile] › e2e\site.spec.ts:282:3 › Discover (3D chapter) › captions follow the scroll, forwards and back (2.1s)
+  ok 60 [mobile] › e2e\site.spec.ts:297:3 › Discover (3D chapter) › without WebGL a labelled still frame stands in, and the photo still opens at the end (1.8s)
+  -  68 [mobile] › e2e\site.spec.ts:409:3 › scrolling › chapter links glide to the chapter and land below the header
+  ok 65 [mobile] › e2e\site.spec.ts:376:3 › celebrate sequence stays in step under stress › on phones every caption carries its own photograph (2.0s)
+  ok 61 [mobile] › e2e\site.spec.ts:307:3 › Discover (3D chapter) › with reduced motion the 3D scene is never downloaded (3.7s)
+  ok 66 [mobile] › e2e\site.spec.ts:389:3 › scrolling › smooth scrolling runs on mouse devices only, and never ships to phones (2.7s)
+  ok 69 [mobile] › e2e\site.spec.ts:420:3 › scrolling › header hides while scrolling down and returns when scrolling up (1.8s)
+  ok 67 [mobile] › e2e\site.spec.ts:400:3 › scrolling › with reduced motion, smooth scrolling stays off (3.7s)
+  ok 74 [mobile] › e2e\site.spec.ts:458:3 › accessibility › every image has alt text, and empty alt only where something else names it (1.1s)
+  x  58 [mobile] › e2e\site.spec.ts:271:3 › Discover (3D chapter) › the hero renders without any 3D code (5.1s)
+  ok 73 [mobile] › e2e\site.spec.ts:445:5 › accessibility › no serious axe violations on /no-such-page (3.5s)
+  x  50 [mobile] › e2e\site.spec.ts:154:3 › interactions › lightbox opens from a photo, navigates with arrow keys and closes (10.3s)
+  ok 76 [mobile] › e2e\site.spec.ts:473:3 › accessibility › with reduced motion, all content is visible without scrolling animations (1.3s)
+  ok 72 [mobile] › e2e\site.spec.ts:445:5 › accessibility › no serious axe violations on /contact (4.1s)
+  ok 75 [mobile] › e2e\site.spec.ts:102:3 › honest, contact-only experience › WhatsApp, directions and social links are correct and open safely (1.6s)
+  ok 70 [mobile] › e2e\site.spec.ts:433:3 › scrolling › no horizontal overflow on any page (5.9s)
+  ok 71 [mobile] › e2e\site.spec.ts:445:5 › accessibility › no serious axe violations on / (7.2s)
+
+
+  1) [desktop] › e2e\site.spec.ts:154:3 › interactions › lightbox opens from a photo, navigates with arrow keys and closes 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: 'Metro Durbar' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: 'Metro Durbar' }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Metro Durbar' })
+
+
+      160 |     await expect(page.getByRole("dialog", { name: "At the coffee counter" })).toBeVisible();
+      161 |     await page.keyboard.press("ArrowRight");
+    > 162 |     await expect(page.getByRole("dialog", { name: "Metro Durbar" })).toBeVisible();
+          |                                                                      ^
+      163 |     await page.keyboard.press("Escape");
+      164 |     await expect(page.locator("dialog[open]")).toHaveCount(0);
+      165 |   });
+        at C:\Users\kushal budhathoki\OneDrive\Documents\stuffs\Metro Hospitality\e2e\site.spec.ts:162:70
+
+    Error Context: test-results\site-interactions-lightbox-daab4--with-arrow-keys-and-closes-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-interactions-lightbox-daab4--with-arrow-keys-and-closes-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\site-interactions-lightbox-daab4--with-arrow-keys-and-closes-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop] › e2e\site.spec.ts:271:3 › Discover (3D chapter) › the hero renders without any 3D code 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "http://localhost:3100/models/durbar/metro-durbar.glb",
+    + ]
+
+      277 |     await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+      278 |     await page.waitForTimeout(1500);
+    > 279 |     expect(glb).toEqual([]);
+          |                 ^
+      280 |   });
+      281 |
+      282 |   test("captions follow the scroll, forwards and back", async ({ page }) => {
+        at C:\Users\kushal budhathoki\OneDrive\Documents\stuffs\Metro Hospitality\e2e\site.spec.ts:279:17
+
+    Error Context: test-results\site-Discover-3D-chapter-t-71315-renders-without-any-3D-code-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-Discover-3D-chapter-t-71315-renders-without-any-3D-code-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\site-Discover-3D-chapter-t-71315-renders-without-any-3D-code-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [mobile] › e2e\site.spec.ts:154:3 › interactions › lightbox opens from a photo, navigates with arrow keys and closes 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: 'Metro Durbar' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: 'Metro Durbar' }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Metro Durbar' })
+
+
+      160 |     await expect(page.getByRole("dialog", { name: "At the coffee counter" })).toBeVisible();
+      161 |     await page.keyboard.press("ArrowRight");
+    > 162 |     await expect(page.getByRole("dialog", { name: "Metro Durbar" })).toBeVisible();
+          |                                                                      ^
+      163 |     await page.keyboard.press("Escape");
+      164 |     await expect(page.locator("dialog[open]")).toHaveCount(0);
+      165 |   });
+        at C:\Users\kushal budhathoki\OneDrive\Documents\stuffs\Metro Hospitality\e2e\site.spec.ts:162:70
+
+    Error Context: test-results\site-interactions-lightbox-daab4--with-arrow-keys-and-closes-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-interactions-lightbox-daab4--with-arrow-keys-and-closes-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\site-interactions-lightbox-daab4--with-arrow-keys-and-closes-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [mobile] › e2e\site.spec.ts:271:3 › Discover (3D chapter) › the hero renders without any 3D code 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "http://localhost:3100/models/durbar/metro-durbar.glb",
+    + ]
+
+      277 |     await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+      278 |     await page.waitForTimeout(1500);
+    > 279 |     expect(glb).toEqual([]);
+          |                 ^
+      280 |   });
+      281 |
+      282 |   test("captions follow the scroll, forwards and back", async ({ page }) => {
+        at C:\Users\kushal budhathoki\OneDrive\Documents\stuffs\Metro Hospitality\e2e\site.spec.ts:279:17
+
+    Error Context: test-results\site-Discover-3D-chapter-t-71315-renders-without-any-3D-code-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-Discover-3D-chapter-t-71315-renders-without-any-3D-code-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\site-Discover-3D-chapter-t-71315-renders-without-any-3D-code-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [desktop] › e2e\site.spec.ts:154:3 › interactions › lightbox opens from a photo, navigates with arrow keys and closes 
+    [desktop] › e2e\site.spec.ts:271:3 › Discover (3D chapter) › the hero renders without any 3D code 
+    [mobile] › e2e\site.spec.ts:154:3 › interactions › lightbox opens from a photo, navigates with arrow keys and closes 
+    [mobile] › e2e\site.spec.ts:271:3 › Discover (3D chapter) › the hero renders without any 3D code 
+  8 skipped
+  64 passed (53.4s)
