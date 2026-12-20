@@ -37,7 +37,7 @@ export function StayDine() {
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-7">
             <Eyebrow>Stay, dine &amp; unwind</Eyebrow>
-            <Lines id="stay-title" className="mt-6 text-display text-ink" lines={["Stay the night,", "stay for dinner."]} />
+            <Lines id="stay-title" className="mt-5 max-w-[16ch] text-display text-ink" lines={["Stay the night, stay for dinner."]} />
           </div>
           <p className="max-w-[28rem] text-lead text-ink-2 lg:col-span-4 lg:col-start-9" data-rise>
             Guests who travel for a function can sleep, eat and take their coffee without leaving the grounds.
@@ -46,12 +46,12 @@ export function StayDine() {
 
         {/* Stay */}
         <article className="mt-14 grid gap-8 sm:mt-16 md:grid-cols-12 md:items-center md:gap-8" aria-labelledby="stay-rooms">
-          <PhotoButton id="roomTwin" className="frame aspect-[5/4] md:col-span-7">
+          <PhotoButton id="roomTwin" className="frame aspect-[4/3] md:col-span-7">
             <div data-unveil className="absolute inset-0">
               <Photo photo={photos.roomTwin} sizes="(min-width: 768px) 56vw, 92vw" decorative />
             </div>
           </PhotoButton>
-          <div className="md:col-span-4 md:col-start-9">
+          <div className="md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9">
             <p className="eyebrow">Stay</p>
             <h3 id="stay-rooms" className="mt-4 font-serif text-h2 text-ink">
               Rooms a few steps from the hall

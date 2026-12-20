@@ -7,7 +7,8 @@ import { Lines } from "@/components/ui/Lines";
 import { MapEmbed } from "@/components/ui/MapEmbed";
 import { Photo } from "@/components/ui/Photo";
 import { PhotoButton } from "@/components/ui/PhotoButton";
-import { directionsHref, telHref } from "@/lib/contact";
+import { directionsHref } from "@/lib/contact";
+import { PhoneList } from "@/components/ui/PhoneList";
 
 /**
  * 08 · Visit. The banquet lawn full bleed, then the practical part: numbers,
@@ -27,9 +28,9 @@ export function Closing() {
       <div className="container-page grid gap-10 pb-4 pt-14 sm:pt-20 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-7">
           <p className="eyebrow">Visit</p>
-          <Lines id="visit-title" className="mt-5 text-[clamp(2.7rem,1.3rem+4.6vw,6rem)] leading-[0.98] text-ivory" lines={["Your next", "beautiful memory."]} />
+          <Lines id="visit-title" className="mt-4 max-w-[13ch] text-[clamp(2.5rem,1.5rem+3.2vw,5rem)] leading-[1] text-ivory" lines={["Your next beautiful memory."]} />
           <p className="mt-6 max-w-[32rem] text-lead text-ivory/85" data-rise>
-            Tell the team the occasion, a date or two and roughly how many guests. They will take it from there.
+            Speak with the team about the occasion, a date or two and roughly how many guests. They will take it from there.
           </p>
           <ContactActions
             className="mt-8 grid grid-cols-1 sm:flex"
@@ -41,16 +42,7 @@ export function Closing() {
         </div>
         <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
           <h3 className="eyebrow">Call</h3>
-          <ul className="mt-4 divide-y divide-ivory/10 border-y border-ivory/10">
-            {site.phones.map((p) => (
-              <li key={p.digits}>
-                <a href={telHref(p.digits)} className="group flex min-h-12 items-center justify-between gap-4 py-1.5 transition-colors hover:text-gold-light">
-                  <span className="text-small text-mist">{p.label}</span>
-                  <span className="text-body font-semibold tabular-nums">{p.display}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <PhoneList tone="dark" className="mt-4" />
         </div>
       </div>
 

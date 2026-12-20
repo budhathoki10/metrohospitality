@@ -1,7 +1,8 @@
 "use client";
 
 import { actionLabels, type ActionKey } from "@/content/actions";
-import { directionsHref, venueWhatsappHref } from "@/lib/contact";
+import { directionsHref, telHref, venueWhatsappHref } from "@/lib/contact";
+import { primaryPhone } from "@/content/site";
 import { useCallSheet } from "@/components/providers/CallSheetProvider";
 import { Button, type ButtonSize, type ButtonVariant } from "./Button";
 import { cn } from "@/lib/cn";
@@ -42,11 +43,17 @@ export function ContactAction({ item, size = "lg" }: { item: ActionItem; size?: 
   switch (item.action) {
     case "call":
       return (
+        // A real tel: link (reception) that works before or without JavaScript; once hydrated,
+        // the click opens the chooser with every number instead.
         <Button
+          href={telHref(primaryPhone.digits)}
           variant={variant}
           size={size}
           icon={meta.icon}
-          onClick={openCallSheet}
+          onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
+            e.preventDefault();
+            openCallSheet();
+          }}
           aria-haspopup="dialog"
           className={item.className}
         >

@@ -15,7 +15,7 @@ export function People() {
       <div className="container-page grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <Eyebrow>The people</Eyebrow>
-          <Lines id="people-title" className="mt-6 text-display text-ink" lines={["Welcomed", "with a namaste."]} />
+          <Lines id="people-title" className="mt-5 max-w-[14ch] text-display text-ink" lines={["Welcomed with a namaste."]} />
           <p className="mt-7 max-w-[26rem] text-lead text-ink-2" data-rise>
             From the reception desk to the coffee counter, the Metro team is there to greet you, answer the phone and help plan the
             day.

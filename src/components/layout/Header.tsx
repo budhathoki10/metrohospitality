@@ -4,13 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { mainNav } from "@/content/navigation";
-import { site } from "@/content/site";
+import { primaryPhone, site } from "@/content/site";
 import { useCallSheet } from "@/components/providers/CallSheetProvider";
 import { Button } from "@/components/ui/Button";
 import { ContactActions } from "@/components/ui/ContactActions";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/cn";
+import { telHref } from "@/lib/contact";
 
 /** Tracks which home-page chapter is in view, for the nav's active indicator. */
 function useActiveSection(enabled: boolean): string | null {
@@ -40,6 +41,9 @@ function useActiveSection(enabled: boolean): string | null {
   return enabled ? active : null;
 }
 
+/** Long enough for the smooth glide to an anchor (Lenis uses 1.2s). */
+const ANCHOR_HOLD_MS = 1600;
+
 /**
  * Scroll state for the header: `hidden` while reading downwards; any upward
  * scroll brings it back. Never hides near the top, while the header holds
@@ -51,9 +55,17 @@ function useHeaderHidden(headerRef: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     let lastY = window.scrollY;
     let frame = 0;
+    // After an in-page link, stay shown while the page travels there: the anchor offset
+    // (scroll-padding-top) assumes the header is in place, so hiding it would leave a strip.
+    let holdUntil = 0;
     const update = () => {
       frame = 0;
       const y = window.scrollY;
+      if (performance.now() < holdUntil) {
+        setHidden(false);
+        lastY = y;
+        return;
+      }
       const delta = y - lastY;
       if (Math.abs(delta) < 6) return;
       const focusInside = headerRef.current?.contains(document.activeElement) ?? false;
@@ -65,6 +77,12 @@ function useHeaderHidden(headerRef: React.RefObject<HTMLElement | null>) {
       if (!frame) frame = requestAnimationFrame(update);
     };
     const onFocusIn = () => setHidden(false);
+    const onAnchorClick = (e: MouseEvent) => {
+      if ((e.target as Element | null)?.closest?.("a[href*='#']")) holdUntil = performance.now() + ANCHOR_HOLD_MS;
+    };
+    const onHashChange = () => (holdUntil = performance.now() + ANCHOR_HOLD_MS);
+    document.addEventListener("click", onAnchorClick, { capture: true });
+    window.addEventListener("hashchange", onHashChange);
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -75,6 +93,8 @@ function useHeaderHidden(headerRef: React.RefObject<HTMLElement | null>) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       header?.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("click", onAnchorClick, { capture: true });
+      window.removeEventListener("hashchange", onHashChange);
     };
   }, [headerRef]);
   return hidden;
@@ -122,7 +142,8 @@ export function Header() {
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1 xl:gap-2">
-              {mainNav.map((item) => {
+              {/* Contact is the "Plan your event" action on the right, so it is not repeated here. */}
+              {mainNav.filter((item) => item.sectionId).map((item) => {
                 const current = isCurrent(item);
                 return (
                   <li key={item.href}>
@@ -150,10 +171,19 @@ export function Header() {
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex">
-            <Button variant="ghost" icon="phone" onClick={openCallSheet} aria-haspopup="dialog">
+            <Button
+              href={telHref(primaryPhone.digits)}
+              variant="ghost"
+              icon="phone"
+              onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
+                e.preventDefault();
+                openCallSheet();
+              }}
+              aria-haspopup="dialog"
+            >
               Call
             </Button>
-            <Button href="/contact" variant="primary">
+            <Button href="/contact" variant="primary" aria-current={pathname === "/contact" ? "page" : undefined}>
               Plan your event
             </Button>
           </div>
@@ -200,7 +230,7 @@ export function Header() {
 
             <nav aria-label="Menu" className="container-page flex-1 pt-6">
               <ul>
-                {mainNav.map((item, i) => (
+                {mainNav.map((item) => (
                   <li key={item.href} className="border-b border-ivory/10">
                     <Link
                       href={item.href}
@@ -208,10 +238,7 @@ export function Header() {
                       aria-current={!item.sectionId && pathname === item.href ? "page" : undefined}
                       className="group flex min-h-[4.25rem] items-center justify-between gap-4 py-2"
                     >
-                      <span className="flex items-baseline gap-4">
-                        <span className="w-6 text-sm tabular-nums text-gold-light">{String(i + 1).padStart(2, "0")}</span>
-                        <span className="font-serif text-[2rem] font-medium leading-none">{item.label}</span>
-                      </span>
+                      <span className="font-serif text-[2rem] font-medium leading-none">{item.label}</span>
                       <Icon name="arrowRight" size={20} className="text-mist transition-transform group-hover:translate-x-1" />
                     </Link>
                   </li>

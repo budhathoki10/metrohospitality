@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { Component, useEffect, useRef, useState, type ReactNode } from "react";
+import { Component, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import posterWide from "@/assets/renders/durbar-3d-wide.jpg";
 import posterTall from "@/assets/renders/durbar-3d-tall.jpg";
 import { photos } from "@/content/photos";
@@ -42,12 +42,12 @@ const BEATS = [
   {
     eyebrow: "Discover Metro",
     title: "Arrive at Metro Durbar.",
-    text: "A walk up to the Metro Durbar building, modelled in 3D from the venue's own photographs. Scroll to move closer.",
+    text: "Lawns on either side, a paved forecourt, and the cream façade of the hall waiting at the end of the walk.",
   },
   {
     eyebrow: "The forecourt",
-    title: "Lawns on either side, paving in red and grey.",
-    text: "Two trees shade the forecourt, and the walk to the door is long enough for a proper entrance.",
+    title: "Paving in red and grey, shaded by two trees.",
+    text: "The walk to the door is long enough for a proper entrance.",
   },
   {
     eyebrow: "The porch",
@@ -60,6 +60,20 @@ const BEATS = [
     text: "The same view on a celebration day: flowers over the door, the carpet out, guests on the balcony.",
   },
 ] as const;
+
+/** The single screen shown when the walk-through is not played (still frame, reduced motion, no WebGL). */
+const STILL = {
+  eyebrow: "Discover Metro",
+  title: "Arrive at Metro Durbar.",
+  text: "Lawns on either side, a paved forecourt, and Metro Hall under the balcony: patterned columns, glass doors, and Metro Durbar's name on the roofline.",
+} as const;
+
+/** Phones with little memory or few cores keep the still: the scene costs ~4.5 MB and a long pinned scroll. */
+function lowPowerDevice(): boolean {
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  const small = window.matchMedia("(max-width: 767px)").matches;
+  return small && ((nav.deviceMemory ?? 8) <= 4 || (navigator.hardwareConcurrency ?? 8) <= 4);
+}
 
 /**
  * 03 · Discover Metro. A pinned chapter (CSS sticky, no scroll hijacking):
@@ -75,6 +89,8 @@ export function Discover() {
   const sectionRef = useRef<HTMLElement>(null);
   const revealRef = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
+  /** Next chapter's on-screen top just before the 3D upgrade, when the chapter is above the viewport. */
+  const nextTopBefore = useRef<number | null>(null);
   const [mode, setMode] = useState<Mode>("still");
   const [active, setActive] = useState(false);
   const [lite, setLite] = useState(false);
@@ -94,11 +110,16 @@ export function Discover() {
         ([entry]) => {
           if (!entry?.isIntersecting) return;
           io?.disconnect();
+          if (lowPowerDevice()) return;
           if (!webglAvailable()) {
             setMode("unavailable");
             return;
           }
           setLite(window.matchMedia("(max-width: 1023px), (pointer: coarse)").matches);
+          // Only matters when the chapter is already above the viewport (see the layout effect).
+          if (section.getBoundingClientRect().bottom <= 0) {
+            nextTopBefore.current = section.nextElementSibling?.getBoundingClientRect().top ?? null;
+          }
           setMode("loading");
         },
         { rootMargin: "250% 0px" },
@@ -171,15 +192,29 @@ export function Discover() {
   }, []);
 
   const showCanvas = mode === "loading" || mode === "3d";
+  // Only the live walk-through needs scroll travel; the still is one screen.
+  const walkthrough = showCanvas;
+
+  // The walk-through is taller than the still. When it upgrades while the chapter is above the
+  // viewport (the visitor jumped to #celebrate, say), keep the next chapter where it was on screen.
+  // Measured rather than assumed: browsers with CSS scroll anchoring may already have corrected it.
+  useLayoutEffect(() => {
+    const next = sectionRef.current?.nextElementSibling;
+    const before = nextTopBefore.current;
+    nextTopBefore.current = null;
+    if (!walkthrough || !next || before === null) return;
+    const moved = next.getBoundingClientRect().top - before;
+    if (moved !== 0) window.scrollBy(0, moved);
+  }, [walkthrough]);
 
   return (
     <section
       ref={sectionRef}
       id="discover"
       aria-labelledby="discover-title"
-      className="on-dark relative h-[230vh] bg-charcoal text-ivory lg:h-[290vh]"
+      className={cn("on-dark relative bg-charcoal text-ivory", walkthrough ? "h-[220vh] lg:h-[260vh]" : "h-svh min-h-[34rem]")}
     >
-      <div className="sticky top-0 h-svh overflow-hidden">
+      <div className={cn("top-0 h-svh min-h-[34rem] overflow-hidden", walkthrough && "sticky")}>
         {/* Still frame of the 3D model: shown until the live scene is ready, and instead of it when it is skipped. */}
         <div className={cn("discover-still absolute inset-0 transition-opacity duration-1000", mode === "3d" && "opacity-0")}>
           <Image src={posterWide} alt="" fill sizes="100vw" quality={70} className="object-cover max-md:hidden" />
@@ -194,7 +229,8 @@ export function Discover() {
           </div>
         ) : null}
 
-        {/* The real photograph from the same spot, opening in an arched window. */}
+        {/* The real photograph from the same spot, opening in an arched window (walk-through only). */}
+        {walkthrough ? (
         <div ref={revealRef} className="absolute inset-0 opacity-0" aria-hidden={beat < 3}>
           <Image
             src={photos.durbarRedCarpet.src}
@@ -206,60 +242,65 @@ export function Discover() {
             style={{ objectPosition: "50% 45%" }}
           />
         </div>
+        ) : null}
 
         {/* Legibility shade under the captions. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(15_21_19/0.55)_0%,rgb(15_21_19/0)_26%,rgb(15_21_19/0)_48%,rgb(15_21_19/0.78)_100%)] lg:bg-[linear-gradient(90deg,rgb(15_21_19/0.62)_0%,rgb(15_21_19/0.22)_34%,rgb(15_21_19/0)_52%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(15_21_19/0.55)_0%,rgb(15_21_19/0)_26%,rgb(15_21_19/0)_40%,rgb(15_21_19/0.9)_100%)] lg:bg-[linear-gradient(90deg,rgb(15_21_19/0.62)_0%,rgb(15_21_19/0.22)_34%,rgb(15_21_19/0)_52%)]"
         />
 
-        <div className="container-page relative flex h-full flex-col justify-end pb-24 pt-28 lg:justify-center lg:pb-0">
+        <div className="container-page relative flex h-full flex-col justify-end pb-36 pt-28 lg:justify-center lg:pb-0">
           <h2 id="discover-title" className="sr-only">
             Discover Metro
           </h2>
-          <div className="relative min-h-[15rem] max-w-[30rem] sm:min-h-[14rem]">
-            {BEATS.map((b, i) => (
-              <div
-                key={b.title}
-                className="discover-step absolute inset-x-0 bottom-0 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2"
-                data-active={beat === i ? "" : undefined}
-                aria-hidden={beat !== i}
-              >
-                <p className="eyebrow">{b.eyebrow}</p>
-                <p className="mt-4 font-serif text-h2 text-ivory">{b.title}</p>
-                <p className="mt-4 text-body text-ivory/80">{b.text}</p>
-                {i === 3 ? (
-                  <Link
-                    href="#celebrate"
-                    tabIndex={beat === 3 ? 0 : -1}
-                    className="mt-6 inline-flex h-12 items-center gap-2.5 rounded-[2px] border border-ivory/45 px-6 font-semibold text-ivory transition-colors hover:border-ivory hover:bg-ivory/10"
-                  >
-                    See the celebrations
-                    <Icon name="arrowRight" size={18} className="rotate-90" />
-                  </Link>
-                ) : null}
-              </div>
-            ))}
-          </div>
+          {walkthrough ? (
+            <div className="relative min-h-[15rem] max-w-[30rem] sm:min-h-[14rem]">
+              {BEATS.map((b, i) => (
+                <div
+                  key={b.title}
+                  className="discover-step absolute inset-x-0 bottom-0 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2"
+                  data-active={beat === i ? "" : undefined}
+                  aria-hidden={beat !== i}
+                >
+                  <p className="eyebrow">{b.eyebrow}</p>
+                  <p className="mt-4 font-serif text-h2 text-ivory">{b.title}</p>
+                  <p className="mt-4 text-body text-ivory/85">{b.text}</p>
+                  {i === 3 ? <CelebrationsLink tabIndex={beat === 3 ? 0 : -1} /> : null}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="max-w-[30rem]">
+              <p className="eyebrow">{STILL.eyebrow}</p>
+              <p className="mt-4 font-serif text-h2 text-ivory">{STILL.title}</p>
+              <p className="mt-4 text-body text-ivory/85">{STILL.text}</p>
+              <CelebrationsLink />
+            </div>
+          )}
         </div>
 
-        {/* Chapter progress: four ticks on wide screens. */}
-        <ol aria-hidden="true" className="absolute right-[clamp(1.25rem,4.5vw,4rem)] top-1/2 hidden -translate-y-1/2 flex-col gap-3 lg:flex">
-          {BEATS.map((b, i) => (
-            <li key={b.title} className={cn("h-10 w-px transition-colors duration-500", beat === i ? "bg-gold-light" : "bg-ivory/25")} />
-          ))}
-        </ol>
-
         <p className="absolute bottom-4 right-[clamp(1.25rem,4.5vw,4rem)] max-w-[17rem] text-right text-[0.75rem] leading-snug text-ivory/65">
-          {beat === 3
+          {walkthrough && beat === 3
             ? "Photograph: Metro Durbar on a celebration day."
             : mode === "3d" || mode === "loading"
               ? "3D model built from photographs. Proportions are approximate."
-              : mode === "unavailable"
-                ? "Still frame of the 3D model. Interactive 3D isn't available on this device."
-                : "Still frame of the 3D model built from the venue's photographs."}
+              : "Rendering of Metro Durbar, modelled from the venue's photographs."}
         </p>
       </div>
     </section>
+  );
+}
+
+function CelebrationsLink({ tabIndex }: { tabIndex?: number }) {
+  return (
+    <Link
+      href="#celebrate"
+      tabIndex={tabIndex}
+      className="mt-6 inline-flex h-12 items-center gap-2.5 rounded-[2px] border border-ivory/45 px-6 font-semibold text-ivory transition-colors hover:border-ivory hover:bg-ivory/10"
+    >
+      See the celebrations
+      <Icon name="arrowRight" size={18} className="rotate-90" />
+    </Link>
   );
 }

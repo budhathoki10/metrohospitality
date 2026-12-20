@@ -96,3 +96,12 @@ export const site = {
 } as const;
 
 export const primaryPhone = site.phones[site.primaryPhoneIndex]!;
+
+/** The number that also takes WhatsApp messages (may equal the primary). */
+export const whatsappPhone = site.phones.find((p) => p.digits === site.whatsapp.digits);
+
+/** Reception first, then the WhatsApp line: the two numbers to lead with. */
+export const leadPhones = [primaryPhone, ...(whatsappPhone && whatsappPhone !== primaryPhone ? [whatsappPhone] : [])];
+
+/** Every other genuine number, shown as a secondary group. */
+export const otherPhones = site.phones.filter((p) => !leadPhones.includes(p));
