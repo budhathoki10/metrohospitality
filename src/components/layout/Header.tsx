@@ -61,6 +61,11 @@ function useHeaderHidden(headerRef: React.RefObject<HTMLElement | null>) {
     const update = () => {
       frame = 0;
       const y = window.scrollY;
+      const header = headerRef.current;
+      if (header) {
+        const scrolled = y > 8 ? "true" : "false";
+        if (header.dataset.scrolled !== scrolled) header.dataset.scrolled = scrolled;
+      }
       if (performance.now() < holdUntil) {
         setHidden(false);
         lastY = y;
@@ -125,8 +130,10 @@ export function Header() {
       <header
         ref={headerRef}
         className={cn(
-          "fixed inset-x-0 top-0 z-40 transition-[transform,background-color,border-color,color] duration-500 ease-[var(--ease-out-soft)] motion-reduce:transition-none",
-          "border-b border-line bg-ivory/[0.96] text-ink backdrop-blur-md",
+          // Solid ivory: no backdrop blur (it re-rasterises behind the bar on every scroll frame).
+          "fixed inset-x-0 top-0 z-40 border-b border-line/70 bg-ivory text-ink",
+          "transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-out-soft)] motion-reduce:transition-none",
+          "data-[scrolled=true]:border-line data-[scrolled=true]:shadow-[0_8px_24px_-16px_rgb(23_31_28/0.35)]",
           hidden && "-translate-y-full",
         )}
       >
@@ -137,21 +144,21 @@ export function Header() {
           Skip to content
         </a>
 
-        <div className="container-page flex h-[4.25rem] items-center justify-between gap-6 lg:h-[4.75rem]">
+        <div className="container-page flex h-[4.25rem] items-center justify-between gap-6 lg:grid lg:h-[4.75rem] lg:grid-cols-[1fr_auto_1fr]">
           <Logo preload />
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-1 xl:gap-2">
+            <ul className="flex items-center gap-1 xl:gap-3">
               {/* Contact is the "Plan your event" action on the right, so it is not repeated here. */}
               {mainNav.filter((item) => item.sectionId).map((item) => {
                 const current = isCurrent(item);
                 return (
-                  <li key={item.href}>
+                  <li key={item.href} className="group/nav">
                     <Link
                       href={item.href}
                       aria-current={current ? (item.sectionId ? "location" : "page") : undefined}
                       className={cn(
-                        "relative inline-flex h-11 items-center px-3 text-[0.9375rem] font-medium transition-colors duration-200",
+                        "relative inline-flex h-11 items-center px-3 text-[0.9375rem] font-medium tracking-[0.01em] transition-colors duration-200",
                         current ? "text-ink" : "text-ink-2 hover:text-ink",
                       )}
                     >
@@ -159,8 +166,8 @@ export function Header() {
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "absolute inset-x-3 bottom-1.5 h-px origin-left bg-gold transition-transform duration-300 ease-[var(--ease-out-soft)]",
-                          current ? "scale-x-100" : "scale-x-0",
+                          "absolute inset-x-3 bottom-2 h-px origin-center bg-gold transition-transform duration-300 ease-[var(--ease-out-soft)]",
+                          current ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100",
                         )}
                       />
                     </Link>
@@ -170,7 +177,7 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="hidden items-center gap-2 lg:flex">
+          <div className="hidden items-center justify-end gap-2 lg:flex">
             <Button
               href={telHref(primaryPhone.digits)}
               variant="ghost"
@@ -183,7 +190,11 @@ export function Header() {
             >
               Call
             </Button>
-            <Button href="/contact" variant="primary" aria-current={pathname === "/contact" ? "page" : undefined}>
+            <Button
+              href="/contact"
+              variant="primary"
+              aria-current={pathname === "/contact" ? "page" : undefined}
+            >
               Plan your event
             </Button>
           </div>
