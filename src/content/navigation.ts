@@ -7,7 +7,6 @@ export interface NavItem {
 
 // In page order.
 export const mainNav: NavItem[] = [
-  { label: "Discover", href: "/#discover", sectionId: "discover" },
   { label: "Celebrate", href: "/#celebrate", sectionId: "celebrate" },
   { label: "Stay & dine", href: "/#stay-dine", sectionId: "stay-dine" },
   { label: "Gallery", href: "/#gallery", sectionId: "gallery" },

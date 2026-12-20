@@ -7,7 +7,7 @@ import { mkdir } from "node:fs/promises";
 
 const [origin, out, ...only] = process.argv.slice(2);
 const VIEWPORTS = { desktop: [1440, 900], laptop: [1280, 800], tabletL: [1024, 768], tabletP: [768, 1024], mobile: [390, 844], small: [360, 800] };
-const SECTIONS = ["welcome", "story", "discover", "celebrate", "stay-dine", "people", "gallery", "visit"];
+const SECTIONS = ["welcome", "story", "celebrate", "stay-dine", "people", "gallery", "visit"];
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ args: ["--enable-gpu", "--ignore-gpu-blocklist"] });
 const report = {};

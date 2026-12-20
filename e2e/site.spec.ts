@@ -46,7 +46,7 @@ test.describe("structure and SEO", () => {
   test("home presents its eight chapters in order", async ({ page }) => {
     await page.goto("/");
     const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((e) => e.id));
-    expect(ids).toEqual(["welcome", "story", "discover", "celebrate", "stay-dine", "people", "gallery", "visit"]);
+    expect(ids).toEqual(["welcome", "story", "celebrate", "stay-dine", "people", "gallery", "visit"]);
   });
 
   test("contact page has its own title and canonical", async ({ page }) => {
@@ -268,34 +268,38 @@ test.describe("interactions", () => {
 test.describe("Discover (3D chapter)", () => {
   async function scrollDiscoverTo(page: Page, p: number) {
     await page.evaluate((p) => {
-      const s = document.getElementById("discover")!;
+      const s = document.getElementById("welcome")!;
       window.scrollTo(0, s.offsetTop + (s.offsetHeight - window.innerHeight) * p);
     }, p);
   }
-  const activeCaption = (page: Page) => page.locator("#discover .discover-step[data-active] p.font-serif");
+  const activeCaption = (page: Page) => page.locator("#welcome .discover-step[data-active]").locator("h1, h2");
 
-  test("the hero renders without any 3D code", async ({ page }) => {
-    const glb: string[] = [];
+  test("the opening paints before any 3D is requested: the model waits for the load event", async ({ page }) => {
+    const glb: number[] = [];
     page.on("request", (r) => {
-      if (/\.glb$|draco/.test(r.url())) glb.push(r.url());
+      if (/\.glb$|draco/.test(r.url())) glb.push(Date.now());
     });
+    let loadedAt = 0;
+    page.on("load", () => (loadedAt = Date.now()));
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
-    await page.waitForTimeout(1500);
-    expect(glb).toEqual([]);
+    await expect(page.locator("#welcome picture img")).toHaveJSProperty("complete", true);
+    await expect.poll(() => glb.length, { timeout: 15_000 }).toBeGreaterThan(0);
+    expect(loadedAt).toBeGreaterThan(0);
+    expect(Math.min(...glb)).toBeGreaterThanOrEqual(loadedAt);
   });
 
   test("captions follow the scroll, forwards and back", async ({ page }) => {
     await page.goto("/");
     // The walk-through (and its scroll travel) only exists once the 3D scene is on its way.
     await page.mouse.wheel(0, 200);
-    await expect(page.locator("#discover .discover-canvas")).toBeAttached({ timeout: 20_000 });
+    await expect(page.locator("#welcome .discover-canvas")).toBeAttached({ timeout: 20_000 });
     for (const [p, text] of [
-      [0.05, "Arrive at Metro Durbar."],
-      [0.38, "Paving in red and grey"],
+      [0.05, "Where every moment becomes a memory."],
+      [0.38, "Lawns on either side"],
       [0.62, "Metro Hall, under the balcony."],
       [0.97, "Then the red carpet goes down."],
-      [0.38, "Paving in red and grey"],
+      [0.38, "Lawns on either side"],
     ] as const) {
       await scrollDiscoverTo(page, p);
       await expect(activeCaption(page)).toContainText(text);
@@ -306,15 +310,16 @@ test.describe("Discover (3D chapter)", () => {
     await disableWebGL(page);
     await page.goto("/");
     await page.mouse.wheel(0, 200);
-    await page.evaluate(() => document.getElementById("discover")!.scrollIntoView());
+    await page.evaluate(() => document.getElementById("welcome")!.scrollIntoView());
     await page.waitForTimeout(800);
-    const discover = page.locator("#discover");
+    const discover = page.locator("#welcome");
     await expect(discover.locator("canvas")).toHaveCount(0);
-    await expect(discover).toContainText("Rendering of Metro Durbar");
+    await expect(discover).toContainText("Metro Durbar in 3D, modelled from the venue's photographs.");
     await expect(discover).not.toContainText(/scroll/i);
     const { height, viewport } = await discover.evaluate((el) => ({ height: (el as HTMLElement).offsetHeight, viewport: window.innerHeight }));
-    expect(height).toBeLessThanOrEqual(Math.max(viewport, 544) + 1);
-    await expect(discover.getByRole("link", { name: "See the celebrations" })).toBeVisible();
+    expect(height).toBeLessThanOrEqual(Math.max(viewport, 576) + 1);
+    await expect(discover.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(discover.getByRole("link", { name: "Plan your event" })).toBeVisible();
   });
 
   test("with reduced motion the 3D scene is never downloaded", async ({ browser }) => {
@@ -325,20 +330,20 @@ test.describe("Discover (3D chapter)", () => {
       if (/\.glb$/.test(r.url())) glb.push(r.url());
     });
     await page.goto("http://localhost:3100/");
-    await page.evaluate(() => document.getElementById("discover")!.scrollIntoView());
+    await page.evaluate(() => document.getElementById("welcome")!.scrollIntoView());
     await page.waitForTimeout(2000);
-    await expect(page.locator("#discover canvas")).toHaveCount(0);
+    await expect(page.locator("#welcome canvas")).toHaveCount(0);
     expect(glb).toEqual([]);
     await context.close();
   });
 
-  test("with WebGL, the model loads as the chapter approaches", async ({ page }, info) => {
+  test("with WebGL, the live scene loads and takes over from the poster", async ({ page }, info) => {
     test.skip(isMobile(info.project.name), "one software-WebGL run is enough");
     test.setTimeout(90_000);
     await page.goto("/");
     await scrollDiscoverTo(page, 0);
-    await expect(page.locator("#discover canvas")).toBeAttached({ timeout: 20_000 });
-    await expect(page.locator("#discover .discover-canvas[data-ready]")).toBeAttached({ timeout: 60_000 });
+    await expect(page.locator("#welcome canvas")).toBeAttached({ timeout: 20_000 });
+    await expect(page.locator("#welcome .discover-canvas[data-ready]")).toBeAttached({ timeout: 60_000 });
   });
 });
 

@@ -15,26 +15,25 @@ Design and build notes are in [`docs/TRANSFORMATION-REPORT.md`](docs/TRANSFORMAT
   - the motion primitives.
 - **Fonts:** Cormorant Garamond (display, 500/600, roman and italic) and Manrope (text), through `next/font`.
 - **Photography:** the client's own photographs, served by `next/image` as AVIF and WebP.
-- **3D:** one chapter, "Discover Metro". A photo-referenced Blender model of Metro Durbar with baked lighting, rendered with three.js through @react-three/fiber and drei. It loads only when the chapter is near; see below.
+- **3D:** the opening. A photo-referenced Blender model of Metro Durbar with baked lighting, rendered with three.js through @react-three/fiber and drei. It downloads after the page has loaded; see below.
 - **Animation:** no animation library. Reveals and the hero entrance are CSS. The 3D chapter reads one scroll-progress value per animation frame. Lenis smooths wheel scrolling on mouse devices only, never loads on phones, and is off with reduced motion.
 
 ## Home page
 
-| # | Chapter | Component |
-|---|---|---|
-| 01 | Welcome (hero photograph) | `src/components/home/Hero.tsx` |
-| 01 | A place to come together | `home/Story.tsx` |
-| 02 | Discover Metro (3D) | `home/Discover.tsx`, `src/components/discover/DurbarScene.tsx` |
-| 03 | Celebrate beautifully | `home/Celebrate.tsx`, `home/StageSequence.tsx` |
-| 04 | Stay, dine & unwind | `home/StayDine.tsx` |
-| 05 | The people | `home/People.tsx` |
-| 06 | A closer look (gallery and lightbox) | `home/Lookbook.tsx` |
-| 07 | Your next beautiful memory (visit and contact) | `home/Closing.tsx` |
+| Chapter | Component |
+|---|---|
+| Opening: Metro Durbar in 3D, with the headline | `src/components/home/Opening.tsx`, `src/components/discover/DurbarScene.tsx` |
+| A place to come together | `home/Story.tsx` |
+| Celebrate beautifully | `home/Celebrate.tsx`, `home/StageSequence.tsx` |
+| Stay, dine & unwind | `home/StayDine.tsx` |
+| The people | `home/People.tsx` |
+| A closer look (gallery and lightbox) | `home/Lookbook.tsx` |
+| Your next beautiful memory (visit and contact) | `home/Closing.tsx` |
 
-**The 3D chapter.** It is a tall section with a sticky stage. Scrolling walks the camera up the forecourt to the porch, then an arched window opens on the real photograph from the same spot. The camera path and captions are timed in `src/lib/discoverTimeline.ts`, which is unit-tested.
+**The 3D opening.** The site opens inside a live 3D Metro Durbar: a tall section with a sticky stage. Scrolling flies the camera from above the grounds down the forecourt to the porch, then an arched window opens on the real photograph taken from that spot. Camera path, captions and reveal are timed in `src/lib/discoverTimeline.ts` (unit-tested), which also sets how the view shifts so the building clears the copy (right of centre on wide screens, upper half on portrait ones).
 
-- **Before the scene is ready**, a still frame of the same scene is shown.
-- **The scene is never downloaded** with reduced motion, data saver or no WebGL; the still frame stays and is labelled as a still. An error boundary falls back to it if WebGL fails at runtime.
+- **First paint** is a still rendered by the live scene from its first camera frame (`src/assets/renders/`), so it is the LCP image and the canvas fades in over an identical frame. Re-render it whenever the model, lighting or framing changes: `npm run build && npm start`, then `node qa/tools/capture-posters.mjs`.
+- **The scene downloads after the page's load event**, at an idle moment. It is never downloaded with reduced motion, data saver, no WebGL or on a low-power phone; then the opening is one screen (still plus headline, no scroll travel). An error boundary falls back to the still if WebGL fails at runtime.
 - **Phones and tablets** get lighter lightmaps and a lower pixel ratio.
 - **Model sources:** `blender/build_durbar.py`, which lists what is verified from the photographs and what is estimated. Web assets live in `public/models/durbar/`, and the Draco decoder in `public/draco/`.
 
@@ -58,7 +57,9 @@ QA tools (run against `npm start`):
 ```bash
 node qa/tools/widths.mjs http://localhost:3100/ <outDir>               # 8 widths: screenshots, overflow, console errors
 node qa/tools/walk.mjs http://localhost:3100/ <outDir> 390 844 reduced  # whole page, screen by screen
-node qa/tools/discover-seq.mjs http://localhost:3100/ <outDir> 1440x900 # 3D chapter forward and reverse
+node qa/tools/opening-seq.mjs http://localhost:3100 <outDir> 1440x900    # 3D opening, forwards and back
+node qa/tools/interactions.mjs http://localhost:3100/ [w] [h]          # gallery, lightbox, call, map, sequence, anchors
+node qa/tools/baseline.mjs http://localhost:3100 <outDir>              # six viewports, every section + contact
 node qa/tools/contact-sheet.mjs <dir> <out.jpg> <cols> <thumbWidth>
 ```
 
@@ -75,7 +76,7 @@ blender -b --factory-startup -P blender/build_durbar.py -- build bake sprites ex
 | Phone numbers, WhatsApp, address, map pin, social links, amenities | `src/content/site.ts` (each fact notes its source; unknowns stay `null` and are hidden) |
 | Photos, alt text, captions, gallery categories | `src/content/photos.ts` (crops and corrections in `scripts/prepare-photos.mjs`) |
 | Chapter copy: offerings, occasions, stage sequence | `src/content/home.ts` |
-| 3D chapter captions | `src/components/home/Discover.tsx` (`BEATS`) |
+| 3D opening captions and headline | `src/components/home/Opening.tsx` (`BEATS`) |
 | Labels on the call-to-action buttons | `src/content/actions.ts` |
 | Navigation | `src/content/navigation.ts` |
 | Production domain | Set the `NEXT_PUBLIC_SITE_URL` environment variable (see `.env.example`). On Vercel the production URL is detected automatically. |

@@ -71,3 +71,19 @@ export function currentBeat(p: number): number {
   });
   return idx;
 }
+
+/** Below this aspect ratio the frame is treated as portrait (phones held upright). */
+export const PORTRAIT_ASPECT = 0.8;
+/** At or above this aspect ratio the copy sits in a left column (desktop and laptop). */
+export const WIDE_ASPECT = 1.2;
+
+/**
+ * How far the 3D view is shifted on screen, as fractions of the screen size, so the building
+ * clears the copy: right of centre on wide screens, into the upper half on portrait ones.
+ * The camera (view offset) and the photo reveal both use this, so the two doors line up.
+ */
+export function viewShift(aspect: number): { x: number; y: number } {
+  if (aspect < PORTRAIT_ASPECT) return { x: 0, y: -0.17 };
+  if (aspect >= WIDE_ASPECT) return { x: 0.22, y: 0 };
+  return { x: 0, y: 0 };
+}

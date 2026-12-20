@@ -53,3 +53,13 @@ describe("discover timeline", () => {
     expect(currentBeat(2)).toBe(3);
   });
 });
+
+import { viewShift } from "./discoverTimeline";
+
+describe("viewShift", () => {
+  it("moves the building up on portrait screens, right on wide ones, nowhere in between", () => {
+    expect(viewShift(390 / 844)).toEqual({ x: 0, y: -0.17 });
+    expect(viewShift(1440 / 900)).toEqual({ x: 0.22, y: 0 });
+    expect(viewShift(1024 / 1024)).toEqual({ x: 0, y: 0 });
+  });
+});

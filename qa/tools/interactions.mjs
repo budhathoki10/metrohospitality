@@ -84,10 +84,10 @@ await check("stage sequence sync", async () => {
   }
   return out.join(",");
 });
-await check("discover mode caption", async () => {
-  await page.locator("#discover").scrollIntoViewIfNeeded();
+await check("opening mode caption", async () => {
+  await page.evaluate(() => scrollTo(0, 0));
   await page.waitForTimeout(6000);
-  return page.locator("#discover p.absolute").last().innerText();
+  return page.locator("#welcome p.absolute").last().innerText();
 });
 
 await check("anchor landing #celebrate (stable after 3D upgrade)", async () => {

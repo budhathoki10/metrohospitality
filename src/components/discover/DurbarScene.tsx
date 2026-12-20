@@ -17,7 +17,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useGLTF, useTexture } from "@react-three/drei";
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
-import { cameraParam } from "@/lib/discoverTimeline";
+import { cameraParam, viewShift } from "@/lib/discoverTimeline";
 
 const BASE = "/models/durbar/";
 const LIGHTMAP_MAX = 6; // must match LIGHTMAP_MAX in blender/build_durbar.py
@@ -41,6 +41,7 @@ const SUN_DIR = (() => {
 })();
 
 const HORIZON = new THREE.Color("#d6e0e6");
+
 const ZENITH = new THREE.Color("#3a78c4");
 
 /** Value noise and fractal sum, shared by the cloud layer and the lawn variation. */
@@ -349,6 +350,10 @@ function CameraRig({ progress, still, onReady }: { progress: RefObject<number>; 
     if (Math.abs(camera.fov - fov) > 0.01 || camera.aspect !== aspect) {
       camera.fov = fov;
       camera.aspect = aspect;
+      // Move the building clear of the copy (see viewShift): a view offset moves the image the other way.
+      const shift = viewShift(aspect);
+      if (shift.x || shift.y) camera.setViewOffset(size.width, size.height, -shift.x * size.width, -shift.y * size.height, size.width, size.height);
+      else camera.clearViewOffset();
       camera.updateProjectionMatrix();
     }
     camera.position.copy(tmp.p);
