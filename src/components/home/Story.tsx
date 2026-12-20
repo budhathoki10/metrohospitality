@@ -16,17 +16,11 @@ export function Story() {
       <div className="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-6 lg:pr-8">
           <Eyebrow>Welcome</Eyebrow>
-          <Lines id="story-title" className="mt-6 text-display text-ink" lines={["A place to", "come together."]} />
-          <div className="mt-8 max-w-[34rem] space-y-5 text-lead text-ink-2" data-rise>
-            <p>
-              Metro Hospitality brings a banquet hall, a lounge, guest rooms, a coffee and juice counter and a children&apos;s park
-              together on one site in Doghare, Tulsipur-9.
-            </p>
-            <p>
-              Families come for weddings, receptions, pasni and bratabandha. Friends come for birthdays and anniversaries, and
-              organisations for meetings, seminars and events.
-            </p>
-          </div>
+          <Lines id="story-title" className="mt-5 max-w-[14ch] text-display text-ink" lines={["A place to come together."]} />
+          <p className="mt-7 max-w-[32rem] text-lead text-ink-2" data-rise>
+            Everything a celebration needs sits on one site: the hall and its lawn, rooms for family travelling in, a lounge, a
+            coffee counter and a park for the children.
+          </p>
         </div>
 
         <div className="lg:col-span-5 lg:col-start-8">
@@ -40,7 +34,7 @@ export function Story() {
 
       {/* What the grounds hold, one line each (as listed on the sign by the road). */}
       <div className="container-page mt-16 sm:mt-20">
-        <ol className="divide-y divide-line border-y border-line">
+        <ul className="divide-y divide-line border-y border-line">
           {offerings.map((item, i) => (
             <li
               key={item.name}
@@ -52,7 +46,7 @@ export function Story() {
               <span className="text-body text-ink-2 sm:col-span-7 sm:col-start-6">{item.text}</span>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );

@@ -1,10 +1,10 @@
-import type { ElementType, ReactNode } from "react";
+import { Fragment, type ElementType, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * A heading revealed line by line. Each entry in `lines` is one visual line,
- * so the break points are chosen by hand (and the text still reads as one
- * heading to screen readers: the spans are inline).
+ * A chapter heading with a short rise as it enters the viewport. The parts in
+ * `lines` are joined with spaces and wrap naturally at any width (no forced
+ * breaks, no masks that could clip descenders mid-animation).
  */
 export function Lines({
   as: Tag = "h2",
@@ -17,27 +17,22 @@ export function Lines({
   lines: ReactNode[];
   className?: string;
   id?: string;
-  /** Extra delay before the first line, in ms. */
+  /** Extra delay before the rise, in ms. */
   delay?: number;
 }) {
   return (
-    <Tag id={id} data-lines="" className={className} style={{ ["--delay" as string]: `${delay}ms` }}>
+    <Tag id={id} data-lines="" className={className} style={delay ? { ["--delay" as string]: `${delay}ms` } : undefined}>
       {lines.map((line, i) => (
-        <span key={i} className="line" style={{ ["--i" as string]: i }}>
-          <span>{line}</span>{" "}
-        </span>
+        <Fragment key={i}>
+          {i > 0 ? " " : null}
+          {line}
+        </Fragment>
       ))}
     </Tag>
   );
 }
 
-/** Small uppercase label with a gold rule, used to open each chapter. */
-export function Eyebrow({ children, className, number }: { children: ReactNode; className?: string; number?: string }) {
-  return (
-    <p className={cn("eyebrow flex items-center gap-3", className)}>
-      {number ? <span className="tabular-nums">{number}</span> : null}
-      <span aria-hidden="true" className="rule" />
-      <span>{children}</span>
-    </p>
-  );
+/** Small uppercase label that opens a chapter. Plain type: no rule, no numeral. */
+export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
+  return <p className={cn("eyebrow", className)}>{children}</p>;
 }

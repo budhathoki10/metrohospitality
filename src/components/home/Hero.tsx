@@ -15,7 +15,8 @@ import { ACTION_BAR_SENTINEL_ID } from "@/lib/constants";
  */
 const HERO = {
   photo: photos.durbarClouds,
-  objectPosition: "50% 62%",
+  // Lower than centre: less empty sky, the roofline sign and the porch stay in frame.
+  objectPosition: "50% 74%",
   sizes: "100vw",
 } as const;
 
@@ -28,15 +29,16 @@ const HERO = {
  */
 export function Hero() {
   const { photo, objectPosition, sizes } = HERO;
-  const { props } = getImageProps({ src: photo.src, alt: photo.alt, quality: 72, sizes, preload: true });
+  const { props } = getImageProps({ src: photo.src, alt: photo.alt, quality: 70, sizes, preload: true });
 
   return (
     <section
       id="welcome"
       aria-labelledby="hero-title"
-      className="on-dark relative isolate flex min-h-[calc(100svh-4.75rem)] flex-col justify-end overflow-hidden bg-charcoal text-ivory"
+      className="on-dark relative isolate flex flex-col overflow-hidden bg-charcoal text-ivory md:min-h-[calc(100svh-4.75rem)] md:justify-end"
     >
-      <div className="hero-photo absolute inset-0 -z-10">
+      {/* Phones: the building sits above the text, uncovered. From md: full bleed behind the text. */}
+      <div className="hero-photo relative h-[46svh] overflow-hidden min-h-[17rem] md:absolute md:inset-0 md:-z-10 md:h-auto">
         <div className="hero-settle absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element -- props come from getImageProps */}
           <img
@@ -47,48 +49,36 @@ export function Hero() {
             style={{ objectPosition }}
           />
         </div>
-        {/* Shade only where text sits: the foot of the frame on phones; the left and the foot from lg. */}
+        {/* Shade only where text sits: a short fade into the text on phones; the left and foot from md. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_top,rgb(23_31_28/0.82)_0%,rgb(23_31_28/0.6)_48%,rgb(23_31_28/0.08)_88%)] lg:bg-[linear-gradient(to_right,rgb(23_31_28/0.72)_0%,rgb(23_31_28/0.42)_38%,rgb(23_31_28/0)_68%),linear-gradient(to_top,rgb(23_31_28/0.7)_0%,rgb(23_31_28/0)_46%)]"
+          className="absolute inset-0 bg-[linear-gradient(to_top,rgb(23_31_28)_0%,rgb(23_31_28/0)_32%)] md:bg-[linear-gradient(to_right,rgb(23_31_28/0.74)_0%,rgb(23_31_28/0.4)_40%,rgb(23_31_28/0)_66%),linear-gradient(to_top,rgb(23_31_28/0.72)_0%,rgb(23_31_28/0)_48%)]"
         />
       </div>
 
-      <div className="container-page pb-14 pt-24 sm:pb-16 lg:pb-20">
-        <p className="hero-rise eyebrow flex items-center gap-3" style={{ ["--delay" as string]: "0ms" }}>
-          <span aria-hidden="true" className="rule" />
-          {site.name} · Tulsipur, Dang
-        </p>
+      <div className="container-page pb-12 pt-6 sm:pb-16 md:pt-24 lg:pb-20">
+        <p className="hero-rise eyebrow">{site.name} · Tulsipur, Dang</p>
         <h1
           id="hero-title"
-          className="hero-title mt-5 max-w-[14ch] text-[clamp(2.7rem,1.1rem+4.6vw,5.9rem)] font-medium leading-[0.98] tracking-[-0.015em] text-ivory sm:max-w-[16ch] lg:max-w-[18ch]"
+          className="hero-rise mt-4 max-w-[15ch] text-[clamp(2.625rem,1.45rem+4.1vw,5.75rem)] font-medium leading-[1] tracking-[-0.015em] text-ivory md:mt-5 md:max-w-[16ch]"
+          style={{ ["--delay" as string]: "60ms" }}
         >
-          <span className="line" style={{ ["--i" as string]: 0 }}>
-            <span>Where every</span>
-          </span>{" "}
-          <span className="line" style={{ ["--i" as string]: 1 }}>
-            <span>moment becomes</span>
-          </span>{" "}
-          <span className="line" style={{ ["--i" as string]: 2 }}>
-            <span>
-              <em className="font-medium italic text-gold-light">a memory.</em>
-            </span>
-          </span>
+          Where every moment becomes <em className="font-medium italic text-gold-light">a memory.</em>
         </h1>
-        <p className="hero-rise mt-6 max-w-[30rem] text-lead text-ivory/90" style={{ ["--delay" as string]: "260ms" }}>
-          A banquet hall, lounge, guest rooms and coffee counter on one site in Doghare, Tulsipur-9.
+        <p className="hero-rise mt-5 max-w-[32rem] text-lead text-ivory/90 md:mt-6" style={{ ["--delay" as string]: "140ms" }}>
+          Weddings, receptions, pasni, bratabandha and family celebrations at Metro Durbar in Doghare, Tulsipur-9.
         </p>
         <div
           id={ACTION_BAR_SENTINEL_ID}
-          className="hero-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
-          style={{ ["--delay" as string]: "340ms" }}
+          className="hero-rise mt-7 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-8"
+          style={{ ["--delay" as string]: "200ms" }}
         >
-          <Link href="#story" className={buttonClasses("light", "lg", "justify-center")}>
+          <Link href="/contact" className={buttonClasses("light", "lg", "justify-center")}>
+            Plan your event
+          </Link>
+          <Link href="#story" className={buttonClasses("outline-light", "lg", "justify-center")}>
             Explore Metro
             <Icon name="arrowRight" size={18} className="rotate-90" />
-          </Link>
-          <Link href="/contact" className={buttonClasses("outline-light", "lg", "justify-center")}>
-            Plan your event
           </Link>
         </div>
       </div>

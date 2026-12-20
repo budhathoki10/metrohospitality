@@ -61,37 +61,29 @@ export function StageSequence({ steps }: { steps: Step[] }) {
             <div className="frame on-dark relative aspect-[3/2] w-full">
               {steps.map((s, i) => (
                 <div key={s.id} className="seq-img absolute inset-0" data-shown={current === i ? "" : undefined} aria-hidden={current !== i}>
-                  <Photo photo={photos[s.id]} sizes="58vw" decorative={current !== i} />
+                  <Photo photo={photos[s.id]} sizes="58vw" decorative={current !== i} loading={i <= current + 1 ? "eager" : "lazy"} />
                 </div>
               ))}
-              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 flex gap-1.5 p-4">
-                {steps.map((s, i) => (
-                  <span key={s.id} className={cn("h-0.5 flex-1 transition-colors duration-500", current === i ? "bg-ivory" : "bg-ivory/30")} />
-                ))}
-              </div>
             </div>
           </div>
         </div>
 
-        <ol className="lg:col-span-4 lg:col-start-9 lg:py-[22vh]">
+        <ol className="lg:col-span-4 lg:col-start-9 lg:py-[18vh]">
           {steps.map((s, i) => (
             <li
               key={s.id}
               ref={(el) => {
                 stepRefs.current[i] = el;
               }}
-              className="py-8 lg:flex lg:min-h-[48vh] lg:flex-col lg:justify-center lg:py-0"
+              className="py-8 lg:flex lg:min-h-[42vh] lg:flex-col lg:justify-center lg:py-0"
             >
               <PhotoButton id={s.id} className="frame on-dark mb-6 aspect-[3/2] lg:hidden">
                 <Photo photo={photos[s.id]} sizes="92vw" decorative />
               </PhotoButton>
-              <p className={cn("text-small tabular-nums transition-colors duration-500", current === i ? "text-gold-light" : "text-mist")}>
-                {String(i + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
-              </p>
-              <h3 className={cn("mt-3 font-serif text-h3 transition-colors duration-500", current === i ? "text-ivory" : "lg:text-ivory/55")}>
+              <h3 className={cn("font-serif text-h3 transition-colors duration-500", current === i ? "text-ivory" : "lg:text-ivory/65")}>
                 {s.title}
               </h3>
-              <p className="mt-4 max-w-[26rem] text-body text-ivory/75">{s.text}</p>
+              <p className="mt-4 max-w-[26rem] text-body text-ivory/80">{s.text}</p>
             </li>
           ))}
         </ol>

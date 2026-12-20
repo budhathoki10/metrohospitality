@@ -9,7 +9,8 @@ import { PhotoButton } from "@/components/ui/PhotoButton";
 import { photos } from "@/content/photos";
 import { site } from "@/content/site";
 import { ACTION_BAR_SENTINEL_ID } from "@/lib/constants";
-import { directionsHref, telHref, venueWhatsappHref } from "@/lib/contact";
+import { directionsHref, venueWhatsappHref } from "@/lib/contact";
+import { PhoneList } from "@/components/ui/PhoneList";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -33,9 +34,10 @@ export default function ContactPage() {
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-7">
             <Eyebrow>Contact</Eyebrow>
-            <Lines as="h1" id="contact-title" className="mt-7 text-hero text-ink" lines={["Plan your", <em key="e" className="italic text-gold-ink">event.</em>]} />
+            <Lines as="h1" id="contact-title" className="mt-5 text-hero text-ink" lines={["Plan your", <em key="e" className="italic text-gold-ink">event.</em>]} />
             <p className="mt-8 max-w-[34rem] text-lead text-ink-2" data-rise>
-              {site.name} doesn&apos;t take bookings online. Call or message the team directly about dates, menus and rates.
+              Speak directly with the Metro team about your preferred date, guest count, arrangements, menus and rates. Every
+              event is arranged personally, by phone or WhatsApp.
             </p>
             <div id={ACTION_BAR_SENTINEL_ID}>
               <ContactActions
@@ -48,7 +50,7 @@ export default function ContactPage() {
             </div>
           </div>
           <div className="lg:col-span-4 lg:col-start-9">
-            <PhotoButton id="stageThrones" className="frame aspect-[4/5]">
+            <PhotoButton id="stageThrones" className="frame aspect-[4/3] lg:aspect-[4/5]">
               <div data-arch className="absolute inset-0">
                 <Photo photo={photos.stageThrones} sizes="(min-width: 1024px) 30vw, 92vw" focus="50% 55%" decorative preload />
               </div>
@@ -61,24 +63,7 @@ export default function ContactPage() {
         <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <h2 className="font-serif text-h2 text-ink">Call</h2>
-            <ul className="mt-6 divide-y divide-line border-y border-line">
-              {site.phones.map((p) => (
-                <li key={p.digits}>
-                  <a
-                    href={telHref(p.digits)}
-                    className="group -mx-2 flex min-h-16 items-center justify-between gap-4 rounded-[2px] px-2 py-2.5 transition-colors duration-200 hover:bg-ivory-2"
-                  >
-                    <span>
-                      <span className="block text-small text-ink-3">{p.label}</span>
-                      <span className="block text-[1.125rem] font-semibold tabular-nums text-ink">{p.display}</span>
-                    </span>
-                    <span className="inline-flex size-10 items-center justify-center rounded-[2px] bg-charcoal text-ivory transition-colors group-hover:bg-charcoal-3">
-                      <Icon name="phone" size={16} />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <PhoneList className="mt-6" />
 
             <h2 className="mt-14 font-serif text-h2 text-ink">WhatsApp</h2>
             <p className="mt-4 text-body text-ink-2">
@@ -131,16 +116,15 @@ export default function ContactPage() {
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Eyebrow>Before you call</Eyebrow>
-            <Lines id="ready-title" className="mt-6 text-h2 text-ivory" lines={["Helpful to", "have ready"]} />
+            <Lines id="ready-title" className="mt-5 max-w-[12ch] text-display text-ivory" lines={["Helpful to have ready"]} />
           </div>
-          <ol className="divide-y divide-ivory/10 border-y border-ivory/10 lg:col-span-7 lg:col-start-6">
+          <ul className="divide-y divide-ivory/10 border-y border-ivory/10 lg:col-span-7 lg:col-start-6">
             {checklist.map((item, i) => (
-              <li key={item} className="flex items-baseline gap-5 py-5 text-lead text-ivory" data-rise style={{ ["--delay" as string]: `${i * 60}ms` }}>
-                <span className="w-6 shrink-0 text-small tabular-nums text-gold-light">{String(i + 1).padStart(2, "0")}</span>
+              <li key={item} className="py-5 text-lead text-ivory" data-rise style={{ ["--delay" as string]: `${i * 60}ms` }}>
                 {item}
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
     </>

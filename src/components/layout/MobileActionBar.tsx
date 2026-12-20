@@ -4,7 +4,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCallSheet } from "@/components/providers/CallSheetProvider";
 import { Icon } from "@/components/ui/Icon";
-import { directionsHref, venueWhatsappHref } from "@/lib/contact";
+import { primaryPhone } from "@/content/site";
+import { directionsHref, telHref, venueWhatsappHref } from "@/lib/contact";
 import { cn } from "@/lib/cn";
 import { ACTION_BAR_SENTINEL_ID } from "@/lib/constants";
 
@@ -55,10 +56,18 @@ export function MobileActionBar() {
       )}
     >
       <nav aria-label="Quick contact" className="mx-auto flex max-w-xl divide-x divide-ivory/10">
-        <button type="button" onClick={openCallSheet} aria-haspopup="dialog" className={cn(item, "hover:bg-ivory/[0.06]")}>
+        <a
+          href={telHref(primaryPhone.digits)}
+          onClick={(e) => {
+            e.preventDefault();
+            openCallSheet();
+          }}
+          aria-haspopup="dialog"
+          className={cn(item, "hover:bg-ivory/[0.06]")}
+        >
           <Icon name="phone" size={20} />
           Call
-        </button>
+        </a>
         <a href={venueWhatsappHref()} target="_blank" rel="noopener noreferrer" className={cn(item, "hover:bg-ivory/[0.06]")}>
           <Icon name="chat" size={20} />
           WhatsApp

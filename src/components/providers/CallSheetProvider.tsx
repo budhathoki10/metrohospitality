@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useRef, type ReactNode } from "react";
-import { site } from "@/content/site";
-import { telHref, venueWhatsappHref } from "@/lib/contact";
+import { venueWhatsappHref } from "@/lib/contact";
+import { PhoneList } from "@/components/ui/PhoneList";
 import { Icon } from "@/components/ui/Icon";
 
 interface CallSheetContextValue {
@@ -44,36 +44,19 @@ export function CallSheetProvider({ children }: { children: ReactNode }) {
               <h2 id="call-sheet-title" className="text-h3">
                 Call Metro Hospitality
               </h2>
-              <p className="mt-1 text-[0.9375rem] text-ink-2">Choose a number to call the team.</p>
+              <p className="mt-1 text-[0.9375rem] text-ink-2">Reception is the quickest way to reach the team.</p>
             </div>
             <button
               type="button"
               onClick={close}
-              className="-mr-2 -mt-1 inline-flex size-10 shrink-0 items-center justify-center rounded-[2px] text-ink-2 transition-colors hover:bg-ivory-2 hover:text-ink"
+              className="-mr-2 -mt-1 inline-flex size-11 shrink-0 items-center justify-center rounded-[2px] text-ink-2 transition-colors hover:bg-ivory-2 hover:text-ink"
               aria-label="Close"
             >
               <Icon name="close" size={20} />
             </button>
           </div>
 
-          <ul className="mt-5 divide-y divide-line border-y border-line">
-            {site.phones.map((p) => (
-              <li key={p.digits}>
-                <a
-                  href={telHref(p.digits)}
-                  className="group -mx-2 flex min-h-14 items-center justify-between gap-4 rounded-[2px] px-2 py-2.5 transition-colors duration-150 hover:bg-ivory-2"
-                >
-                  <span>
-                    <span className="block text-[0.8125rem] text-ink-3">{p.label}</span>
-                    <span className="block text-[1.0625rem] font-medium tabular-nums text-ink">{p.display}</span>
-                  </span>
-                  <span className="inline-flex size-9 items-center justify-center rounded-[2px] bg-charcoal text-ivory transition-colors group-hover:bg-charcoal-3">
-                    <Icon name="phone" size={16} />
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <PhoneList className="mt-5" />
 
           <a
             href={venueWhatsappHref()}

@@ -141,7 +141,9 @@ test.describe("interactions", () => {
   test("call sheet lists every number and closes with Escape", async ({ page }, info) => {
     await page.goto("/");
     await page.locator("#celebrate").scrollIntoViewIfNeeded();
-    const trigger = page.locator("#celebrate").getByRole("button", { name: "Call the venue" });
+    const trigger = page.locator("#celebrate").getByRole("link", { name: "Call the venue" });
+    // A tel: link (works without JavaScript) that opens the chooser once hydrated.
+    await expect(trigger).toHaveAttribute("href", /^tel:/);
     await trigger.click();
     const sheet = page.getByRole("dialog", { name: "Call Metro Hospitality" });
     await expect(sheet).toBeVisible();
@@ -190,7 +192,8 @@ test.describe("interactions", () => {
   test("map loads only on request", async ({ page }) => {
     await page.goto("/contact");
     await expect(page.locator("iframe")).toHaveCount(0);
-    await page.getByRole("button", { name: "Show map" }).click();
+    // A Google Maps link without JavaScript; loads the embed in place once hydrated.
+    await page.getByRole("link", { name: "Show map" }).click();
     await expect(page.locator("iframe")).toHaveAttribute("src", /google\.com\/maps\?q=28\.1333106,82\.2871171/);
   });
 
@@ -208,7 +211,8 @@ test.describe("interactions", () => {
     test.skip(isMobile(info.project.name), "desktop navigation only");
     await disableWebGL(page);
     await page.goto("/contact");
-    await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Contact" })).toHaveAttribute("aria-current", "page");
+    // Contact is the header's primary action ("Plan your event"), not repeated in the chapter nav.
+    await expect(page.locator("header").getByRole("link", { name: "Plan your event" })).toHaveAttribute("aria-current", "page");
     await page.goto("/");
     await page.evaluate(() => document.getElementById("stay-dine")!.scrollIntoView());
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Stay & dine" })).toHaveAttribute(
@@ -282,28 +286,35 @@ test.describe("Discover (3D chapter)", () => {
   });
 
   test("captions follow the scroll, forwards and back", async ({ page }) => {
-    await disableWebGL(page);
     await page.goto("/");
+    // The walk-through (and its scroll travel) only exists once the 3D scene is on its way.
+    await page.mouse.wheel(0, 200);
+    await expect(page.locator("#discover .discover-canvas")).toBeAttached({ timeout: 20_000 });
     for (const [p, text] of [
       [0.05, "Arrive at Metro Durbar."],
-      [0.38, "Lawns on either side"],
+      [0.38, "Paving in red and grey"],
       [0.62, "Metro Hall, under the balcony."],
       [0.97, "Then the red carpet goes down."],
-      [0.38, "Lawns on either side"],
+      [0.38, "Paving in red and grey"],
     ] as const) {
       await scrollDiscoverTo(page, p);
       await expect(activeCaption(page)).toContainText(text);
     }
   });
 
-  test("without WebGL a labelled still frame stands in, and the photo still opens at the end", async ({ page }) => {
+  test("without WebGL a single labelled still screen stands in: no pinning, no scroll instruction", async ({ page }) => {
     await disableWebGL(page);
     await page.goto("/");
-    await scrollDiscoverTo(page, 0.1);
-    await expect(page.locator("#discover canvas")).toHaveCount(0);
-    await expect(page.locator("#discover")).toContainText("Interactive 3D isn't available on this device");
-    await scrollDiscoverTo(page, 1);
-    await expect(page.locator("#discover img[alt^='A red carpet']")).toBeInViewport();
+    await page.mouse.wheel(0, 200);
+    await page.evaluate(() => document.getElementById("discover")!.scrollIntoView());
+    await page.waitForTimeout(800);
+    const discover = page.locator("#discover");
+    await expect(discover.locator("canvas")).toHaveCount(0);
+    await expect(discover).toContainText("Rendering of Metro Durbar");
+    await expect(discover).not.toContainText(/scroll/i);
+    const { height, viewport } = await discover.evaluate((el) => ({ height: (el as HTMLElement).offsetHeight, viewport: window.innerHeight }));
+    expect(height).toBeLessThanOrEqual(Math.max(viewport, 544) + 1);
+    await expect(discover.getByRole("link", { name: "See the celebrations" })).toBeVisible();
   });
 
   test("with reduced motion the 3D scene is never downloaded", async ({ browser }) => {
@@ -343,9 +354,11 @@ test.describe("celebrate", () => {
         const r = el.getBoundingClientRect();
         window.scrollTo(0, window.scrollY + r.top + r.height / 2 - window.innerHeight / 2);
       });
+      // The frame follows on the next animation frame, so poll rather than read once.
+      await expect
+        .poll(() => page.locator("#celebrate .seq-img").evaluateAll((els) => els.findIndex((e) => e.hasAttribute("data-shown"))))
+        .toBe(i);
       await expect(page.locator("#celebrate .seq-img[data-shown]")).toHaveCount(1);
-      const shown = await page.locator("#celebrate .seq-img").evaluateAll((els) => els.findIndex((e) => e.hasAttribute("data-shown")));
-      expect(shown).toBe(i);
     }
   });
 });
@@ -416,7 +429,8 @@ test.describe("scrolling", () => {
     await expect(page).toHaveURL(/#celebrate$/);
     await expect
       .poll(async () => Math.round(await page.locator("#celebrate").evaluate((el) => el.getBoundingClientRect().top)), { timeout: 10000 })
-      .toBe(88);
+      // Exactly the header height (76px): no strip of the previous chapter above the heading.
+      .toBe(76);
   });
 
   test("header hides while scrolling down and returns when scrolling up", async ({ page }) => {
