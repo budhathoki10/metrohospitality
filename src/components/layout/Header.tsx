@@ -260,8 +260,8 @@ export function Header() {
           </div>
         </dialog>
       </header>
-      {/* Every page starts below the fixed header. */}
-      <div aria-hidden="true" className="h-[4.25rem] lg:h-[4.75rem]" />
+      {/* Every page starts below the fixed header, except home, whose 3D opening runs underneath it. */}
+      {isHome ? null : <div aria-hidden="true" className="h-[4.25rem] lg:h-[4.75rem]" />}
     </>
   );
 }

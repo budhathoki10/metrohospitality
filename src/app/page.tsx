@@ -1,23 +1,21 @@
 import { Celebrate } from "@/components/home/Celebrate";
 import { Closing } from "@/components/home/Closing";
-import { Discover } from "@/components/home/Discover";
-import { Hero } from "@/components/home/Hero";
 import { Lookbook } from "@/components/home/Lookbook";
+import { Opening } from "@/components/home/Opening";
 import { People } from "@/components/home/People";
 import { StayDine } from "@/components/home/StayDine";
 import { Story } from "@/components/home/Story";
 
 /**
- * Home: eight chapters, from arrival to a phone call.
- *   Welcome (hero) · A place to come together · Discover Metro (3D) ·
- *   Celebrate · Stay & dine · People · Gallery · Visit
+ * Home, from arrival to a phone call:
+ *   Opening (3D Metro Durbar) · A place to come together · Celebrate ·
+ *   Stay & dine · People · Gallery · Visit
  */
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <Opening />
       <Story />
-      <Discover />
       <Celebrate />
       <StayDine />
       <People />

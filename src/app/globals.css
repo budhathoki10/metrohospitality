@@ -269,32 +269,29 @@
   }
 }
 
-/* ─────────────────────────────── Hero ───────────────────────────────
- * Nothing waits to be visible: type only slides a few pixels, the photograph
- * opens from the right edge. All of it is CSS and off with reduced motion.
+/* ───────────────────────────── Opening ─────────────────────────────
+ * Nothing waits to be visible: the headline only rises a few pixels and the
+ * poster settles from a slight zoom. CSS only, and off with reduced motion.
+ * The poster ends at scale 1, so the live canvas fades in over an identical frame.
  */
-.hero-settle,
-.hero-parallax {
-  will-change: transform;
-}
 @media (prefers-reduced-motion: no-preference) {
-  .hero-settle {
-    animation: hero-settle 1.4s var(--ease-out-soft) both;
+  .opening-settle {
+    animation: opening-settle 1.4s var(--ease-out-soft) both;
   }
-  .hero-rise {
-    animation: hero-rise 0.6s var(--ease-out-soft) both;
+  .opening-rise {
+    animation: opening-rise 0.6s var(--ease-out-soft) both;
     animation-delay: var(--delay, 0ms);
   }
 }
-@keyframes hero-settle {
+@keyframes opening-settle {
   from {
-    transform: scale(1.07);
+    transform: scale(1.04);
   }
   to {
     transform: none;
   }
 }
-@keyframes hero-rise {
+@keyframes opening-rise {
   from {
     transform: translate3d(0, 12px, 0);
   }
@@ -302,6 +299,39 @@
     transform: none;
   }
 }
+
+/* Scroll cue: a hairline that a short light travels down. */
+.opening-cue {
+  position: relative;
+  width: 1px;
+  height: 2.75rem;
+  overflow: hidden;
+  background: rgb(245 240 231 / 0.25);
+}
+.opening-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-ivory);
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening-cue::after {
+    animation: opening-cue 2.2s var(--ease-cine) 1.2s infinite;
+  }
+}
+@keyframes opening-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  55% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
 /* ─────────────────────────── Discover (3D) ─────────────────────────── */
 .discover-canvas {
   opacity: 0;
@@ -353,24 +383,5 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-/* Hero parallax: scroll-driven where supported (no JS), static elsewhere. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-parallax {
-      animation: hero-drift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-  }
-}
-@keyframes hero-drift {
-  from {
-    transform: translate3d(0, 0, 0) scale(1.04);
-  }
-  to {
-    transform: translate3d(0, 6vh, 0) scale(1.1);
   }
 }
