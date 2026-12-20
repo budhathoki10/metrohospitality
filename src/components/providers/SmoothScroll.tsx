@@ -33,7 +33,7 @@ export function SmoothScroll() {
       if (cancelled) return;
 
       const lenis = new Lenis({
-        lerp: 0.075,
+        lerp: 0.1,
         smoothWheel: true,
         syncTouch: false,
         wheelMultiplier: 1,
