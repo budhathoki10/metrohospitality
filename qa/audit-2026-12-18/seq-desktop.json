@@ -1,0 +1,138 @@
+{
+ "log": [
+  {
+   "dir": "fwd",
+   "p": 0,
+   "mode": "3d",
+   "caption": "Arrive at Metro Durbar."
+  },
+  {
+   "dir": "fwd",
+   "p": 0.1,
+   "mode": "3d",
+   "caption": "Arrive at Metro Durbar."
+  },
+  {
+   "dir": "fwd",
+   "p": 0.2,
+   "mode": "3d",
+   "caption": "Arrive at Metro Durbar."
+  },
+  {
+   "dir": "fwd",
+   "p": 0.3,
+   "mode": "3d",
+   "caption": "Lawns on either side, paving in red and grey."
+  },
+  {
+   "dir": "fwd",
+   "p": 0.4,
+   "mode": "3d",
+   "caption": "Lawns on either side, paving in red and grey."
+  },
+  {
+   "dir": "fwd",
+   "p": 0.5,
+   "mode": "3d",
+   "caption": "Lawns on either side, paving in red and grey."
+  },
+  {
+   "dir": "fwd",
+   "p": 0.6,
+   "mode": "3d",
+   "caption": "Metro Hall, under the balcony."
+  },
+  {
+   "dir": "fwd",
+   "p": 0.7,
+   "mode": "3d",
+   "caption": "Metro Hall, under the balcony."
+  },
+  {
+   "dir": "fwd",
+   "p": 0.8,
+   "mode": "3d",
+   "caption": "Then the red carpet goes down."
+  },
+  {
+   "dir": "fwd",
+   "p": 0.9,
+   "mode": "3d",
+   "caption": "Then the red carpet goes down."
+  },
+  {
+   "dir": "fwd",
+   "p": 1,
+   "mode": "3d",
+   "caption": "Then the red carpet goes down."
+  },
+  {
+   "dir": "rev",
+   "p": 1,
+   "mode": "3d",
+   "caption": "Then the red carpet goes down."
+  },
+  {
+   "dir": "rev",
+   "p": 0.9,
+   "mode": "3d",
+   "caption": "Then the red carpet goes down."
+  },
+  {
+   "dir": "rev",
+   "p": 0.8,
+   "mode": "3d",
+   "caption": "Then the red carpet goes down."
+  },
+  {
+   "dir": "rev",
+   "p": 0.7,
+   "mode": "3d",
+   "caption": "Metro Hall, under the balcony."
+  },
+  {
+   "dir": "rev",
+   "p": 0.6,
+   "mode": "3d",
+   "caption": "Metro Hall, under the balcony."
+  },
+  {
+   "dir": "rev",
+   "p": 0.5,
+   "mode": "3d",
+   "caption": "Lawns on either side, paving in red and grey."
+  },
+  {
+   "dir": "rev",
+   "p": 0.4,
+   "mode": "3d",
+   "caption": "Lawns on either side, paving in red and grey."
+  },
+  {
+   "dir": "rev",
+   "p": 0.3,
+   "mode": "3d",
+   "caption": "Lawns on either side, paving in red and grey."
+  },
+  {
+   "dir": "rev",
+   "p": 0.2,
+   "mode": "3d",
+   "caption": "Arrive at Metro Durbar."
+  },
+  {
+   "dir": "rev",
+   "p": 0.1,
+   "mode": "3d",
+   "caption": "Arrive at Metro Durbar."
+  },
+  {
+   "dir": "rev",
+   "p": 0,
+   "mode": "3d",
+   "caption": "Arrive at Metro Durbar."
+  }
+ ],
+ "mismatches": [],
+ "errors": []
+}
