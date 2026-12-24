@@ -36,7 +36,7 @@ export function StayDine() {
       <div className="container-page">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-7">
-            <Eyebrow>Stay, dine &amp; unwind</Eyebrow>
+            <Eyebrow>Stay &amp; dine</Eyebrow>
             <Lines id="stay-title" className="mt-5 max-w-[16ch] text-display text-ink" lines={["Stay the night, stay for dinner."]} />
           </div>
           <p className="max-w-[28rem] text-lead text-ink-2 lg:col-span-4 lg:col-start-9" data-rise>
@@ -57,8 +57,7 @@ export function StayDine() {
               Rooms a few steps from the hall
             </h3>
             <p className="mt-5 text-body text-ink-2">
-              Bright residency rooms with fresh white linen, for relatives coming from far away and guests staying on after the
-              celebration.
+              Residency rooms on the same site, for relatives travelling in and guests staying on after the function.
             </p>
             <AskLink topic="the residency rooms">Ask about rooms</AskLink>
           </div>

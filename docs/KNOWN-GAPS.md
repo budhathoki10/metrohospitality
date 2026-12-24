@@ -12,7 +12,7 @@ This goes with [`TRANSFORMATION-REPORT.md`](TRANSFORMATION-REPORT.md). Nothing h
 6. **Sharper originals for three photos.** The red-carpet entrance, the team namaste and the baristas came as phone screenshots. They are cropped to the photo and are 923px wide. They are used at sizes that hold up, but the camera originals would be sharper, especially the red-carpet image, which fills the screen at the end of the 3D chapter.
 7. **A photograph of the children's park.** None exists, so the park appears as text only. A photo can drop into `StayDine.tsx` without any layout changes.
 8. **Logo source.** The logo is extracted from a 640px social-media JPEG. A vector or high-resolution file would make it sharper.
-9. **Copy approval.** This covers the hero line ("Where every moment becomes a memory."), the chapter titles, and the occasion and stage-sequence wording. Decoration wording was kept modest: it says what the photographs show, not what is promised for every event.
+9. **Copy approval.** This covers the hero line ("Your family's big day, at Metro Durbar."), the chapter titles, and the occasion and stage-sequence wording. Decoration wording was kept modest: it says what the photographs show, not what is promised for every event.
 10. **Domain.** Set `NEXT_PUBLIC_SITE_URL` before a production build.
 
 ## 3D: honest limits

@@ -295,7 +295,7 @@ test.describe("Discover (3D chapter)", () => {
     await page.mouse.wheel(0, 200);
     await expect(page.locator("#welcome .discover-canvas")).toBeAttached({ timeout: 20_000 });
     for (const [p, text] of [
-      [0.05, "Where every moment becomes a memory."],
+      [0.05, "Your family's big day, at Metro Durbar."],
       [0.38, "Lawns on either side"],
       [0.62, "Metro Hall, under the balcony."],
       [0.97, "Then the red carpet goes down."],

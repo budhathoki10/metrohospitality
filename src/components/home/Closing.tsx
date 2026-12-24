@@ -28,7 +28,7 @@ export function Closing() {
       <div className="container-page grid gap-10 pb-4 pt-14 sm:pt-20 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-7">
           <p className="eyebrow">Visit</p>
-          <Lines id="visit-title" className="mt-4 max-w-[13ch] text-[clamp(2.5rem,1.5rem+3.2vw,5rem)] leading-[1] text-ivory" lines={["Your next beautiful memory."]} />
+          <Lines id="visit-title" className="mt-4 max-w-[13ch] text-[clamp(2.5rem,1.5rem+3.2vw,5rem)] leading-[1] text-ivory" lines={["Call, or come and see it."]} />
           <p className="mt-6 max-w-[32rem] text-lead text-ivory/85" data-rise>
             Speak with the team about the occasion, a date or two and roughly how many guests. They will take it from there.
           </p>

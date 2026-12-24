@@ -1,7 +1,7 @@
 import { eventFacts, occasionGroups, stageSequence } from "@/content/home";
 import { photos } from "@/content/photos";
 import { ContactActions } from "@/components/ui/ContactActions";
-import { Eyebrow, Lines } from "@/components/ui/Lines";
+import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
 import { PhotoButton } from "@/components/ui/PhotoButton";
 import { StageSequence } from "./StageSequence";
@@ -16,7 +16,7 @@ export function Celebrate() {
   return (
     <section id="celebrate" aria-labelledby="celebrate-title" className="bg-paper">
       <div className="container-page grid gap-12 pb-20 pt-20 sm:pt-24 lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-28">
-        <div className="lg:order-2 lg:col-span-6 lg:col-start-7">
+        <div className="order-2 lg:col-span-6 lg:col-start-7">
           <div className="lg:sticky lg:top-28">
           <PhotoButton id="banquetEntrance" className="frame aspect-[3/2]">
             <div data-arch className="absolute inset-0">
@@ -31,12 +31,11 @@ export function Celebrate() {
           </div>
         </div>
 
-        <div className="lg:order-1 lg:col-span-5">
-          <Eyebrow>Celebrate</Eyebrow>
-          <Lines id="celebrate-title" className="mt-5 max-w-[12ch] text-display text-ink" lines={["Celebrate beautifully."]} />
+        <div className="order-1 lg:col-span-5">
+          <Lines id="celebrate-title" className="max-w-[13ch] text-display text-ink" lines={["From pasni to wedding."]} />
           <p className="mt-7 max-w-[33rem] text-lead text-ink-2" data-rise>
-            From a pasni for the newest member of the family to a wedding for the whole town, the hall, the stage and the entrance
-            are dressed for the day you have in mind.
+            The newest member of the family&apos;s rice-feeding or a wedding for the whole town: the hall, the stage and the entrance
+            are dressed for your occasion.
           </p>
 
           <div className="mt-10 grid gap-8 sm:grid-cols-2">

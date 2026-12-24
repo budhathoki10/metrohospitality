@@ -36,8 +36,8 @@ export default function ContactPage() {
             <Eyebrow>Contact</Eyebrow>
             <Lines as="h1" id="contact-title" className="mt-5 text-hero text-ink" lines={["Plan your", <em key="e" className="italic text-gold-ink">event.</em>]} />
             <p className="mt-8 max-w-[34rem] text-lead text-ink-2" data-rise>
-              Speak directly with the Metro team about your preferred date, guest count, arrangements, menus and rates. Every
-              event is arranged personally, by phone or WhatsApp.
+              Speak directly with the Metro team about your preferred date, guest count, arrangements, menus and rates. Bookings
+              are made by phone or WhatsApp.
             </p>
             <div id={ACTION_BAR_SENTINEL_ID}>
               <ContactActions

@@ -30,28 +30,28 @@ export const occasionGroups = [
   },
 ] as const;
 
-export const eventFacts = ["Morning, evening or whole-day functions", "Catering service", "Spacious parking", "Wi-Fi"] as const;
+export const eventFacts = ["Morning, evening or whole-day functions", "Catering service", "Parking", "Wi-Fi"] as const;
 
-/** The stage sequence in "Celebrate beautifully": one photograph per step. */
+/** The stage sequence in the Celebrate chapter: one photograph per step. */
 export const stageSequence: { id: PhotoId; title: string; text: string }[] = [
   {
     id: "stageSofa",
-    title: "A stage that is dressed for you",
+    title: "The stage, dressed for the occasion",
     text: "Drapes, swags and garlands are arranged around the couple's sofa, the birthday chair or the guest of honour.",
   },
   {
     id: "stageThrones",
-    title: "Light that softens the room",
-    text: "A curved, softly lit ceiling over the stage, with room on either side for family to sit close.",
+    title: "A curved, lit ceiling",
+    text: "Lights run along the curved ceiling over the stage, with room on either side for family to sit close.",
   },
   {
     id: "hallChairs",
-    title: "Seating, set to your guest list",
-    text: "Covered chairs are set out in rows facing the stage. Capacity is flexible, so tell the team how many guests you expect.",
+    title: "Chairs set to your guest list",
+    text: "Covered chairs in rows facing the stage. Tell the team how many guests you expect and they set the hall to suit.",
   },
   {
     id: "courtyardDusk",
-    title: "And outside, an entrance to remember",
-    text: "Floral arches and drapes can carry the celebration from the courtyard to the door.",
+    title: "Floral arches in the courtyard",
+    text: "Arches and drapes line the way from the courtyard to the door.",
   },
 ];
