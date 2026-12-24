@@ -1,17 +1,16 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image, { getImageProps } from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { Component, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import posterWide from "@/assets/renders/durbar-3d-wide.jpg";
 import posterTall from "@/assets/renders/durbar-3d-tall.jpg";
-import { photos } from "@/content/photos";
 import { site } from "@/content/site";
 import { buttonClasses } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { ACTION_BAR_SENTINEL_ID } from "@/lib/constants";
-import { clamp01, currentBeat, revealAmount, viewShift } from "@/lib/discoverTimeline";
+import { clamp01, currentBeat } from "@/lib/discoverTimeline";
 import { cn } from "@/lib/cn";
 
 const DurbarScene = dynamic(() => import("@/components/discover/DurbarScene"), { ssr: false });
@@ -58,17 +57,17 @@ const BEATS = [
   {
     eyebrow: "The forecourt",
     title: "Lawns on either side, paving in red and grey.",
-    text: "Two trees shade the walk to the door, long enough for a proper entrance.",
+    text: "Trees shade the walk to the door, and the children have a play area of their own on the left lawn.",
   },
   {
     eyebrow: "The porch",
     title: "Metro Hall, under the balcony.",
-    text: "Patterned columns frame the glass doors. Durbar Hall's sign sits above, and Metro Durbar's on the roofline.",
+    text: "A flower gateway and patterned columns frame the glass doors. Durbar Hall's sign sits above, and Metro Durbar's on the roofline.",
   },
   {
     eyebrow: "On the day",
     title: "Then the red carpet goes down.",
-    text: "The same view on a celebration day: flowers over the door, the carpet out, guests on the balcony.",
+    text: "On a celebration day the carpet runs from the forecourt, up the porch steps and through the flower gateway to the doors.",
   },
 ] as const;
 
@@ -76,9 +75,10 @@ const BEATS = [
  * The opening: the visitor arrives inside a 3D Metro Durbar.
  *
  * A pinned chapter (CSS sticky, no scroll hijacking). Scrolling flies the camera
- * from above the grounds down the forecourt to the porch, then an arched window
- * opens on the real photograph taken from that spot. Captions, camera and reveal
- * all follow one progress value (src/lib/discoverTimeline.ts).
+ * from above the grounds, past the lawns and the children's play area, down the
+ * forecourt to the porch, and the red carpet rolls out towards the visitor. It all
+ * stays in one continuous 3D scene: no cut or crossfade to a different image.
+ * Captions, camera and carpet follow one progress value (src/lib/discoverTimeline.ts).
  *
  * Loading: the first frame is a still rendered by the same scene from the same
  * camera, so it is the LCP image and the live canvas fades in over it without a
@@ -88,7 +88,6 @@ const BEATS = [
  */
 export function Opening() {
   const sectionRef = useRef<HTMLElement>(null);
-  const revealRef = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
   /** Next chapter's on-screen top just before the walk-through adds its height (see the layout effect). */
   const nextTopBefore = useRef<number | null>(null);
@@ -149,20 +148,6 @@ export function Opening() {
       const p = clamp01(-rect.top / travel);
       progress.current = p;
       setBeat(currentBeat(p));
-      const r = revealAmount(p);
-      const el = revealRef.current;
-      if (el) {
-        // An arched window, like Metro Durbar's own, that opens to full bleed.
-        const x = (1 - r) * 34;
-        const top = (1 - r) * 22;
-        const bottom = (1 - r) * 14;
-        const round = (1 - r) * 50;
-        el.style.clipPath = `inset(${top}% ${x}% ${bottom}% ${x}% round ${round}% ${round}% 0 0 / ${round * 0.7}% ${round * 0.7}% 0 0)`;
-        el.style.opacity = r > 0.001 ? "1" : "0";
-        // Start on the 3D door (shifted with the view), settle to centre as the window opens fully.
-        const shift = viewShift(window.innerWidth / window.innerHeight);
-        el.style.transform = `translate3d(${shift.x * (1 - r) * 100}vw, ${shift.y * (1 - r) * 100}vh, 0)`;
-      }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -224,21 +209,6 @@ export function Opening() {
           </div>
         ) : null}
 
-        {/* The real photograph from the same spot, opening in an arched window. */}
-        {walkthrough ? (
-          <div ref={revealRef} className="absolute inset-0 opacity-0" aria-hidden={beat < 3}>
-            <Image
-              src={photos.durbarRedCarpet.src}
-              alt={photos.durbarRedCarpet.alt}
-              fill
-              sizes="100vw"
-              quality={75}
-              className="object-cover"
-              style={{ objectPosition: "50% 45%" }}
-            />
-          </div>
-        ) : null}
-
         {/* Legibility: a localized shade behind the copy (the foot on phones, the left and foot from lg). */}
         <div
           aria-hidden="true"
@@ -260,7 +230,7 @@ export function Opening() {
                 className="opening-rise mt-4 max-w-[15ch] text-[clamp(2.625rem,1.45rem+4.1vw,5.75rem)] font-medium leading-[1] tracking-[-0.015em] text-ivory md:mt-5 md:max-w-[16ch]"
                 style={{ ["--delay" as string]: "60ms" }}
               >
-                Where every moment becomes <em className="font-medium italic text-gold-light">a memory.</em>
+                Your family&apos;s big day, at <em className="font-medium italic text-gold-light">Metro Durbar.</em>
               </h1>
               <p className="opening-rise mt-5 max-w-[32rem] text-lead text-ivory/90 md:mt-6" style={{ ["--delay" as string]: "140ms" }}>
                 Weddings, receptions, pasni, bratabandha and family celebrations at Metro Durbar in Doghare, Tulsipur-9.
@@ -324,7 +294,7 @@ export function Opening() {
         ) : null}
 
         <p className="absolute bottom-[4.5rem] left-[clamp(1.25rem,4.5vw,4rem)] text-[0.75rem] leading-snug text-ivory/70 sm:bottom-4 sm:left-auto sm:right-[clamp(1.25rem,4.5vw,4rem)] sm:max-w-[17rem] sm:text-right">
-          {walkthrough && beat === 3 ? "Photograph: Metro Durbar on a celebration day." : "Metro Durbar in 3D, modelled from the venue's photographs."}
+          Metro Durbar in 3D, modelled from the venue&apos;s photographs.
         </p>
       </div>
     </section>

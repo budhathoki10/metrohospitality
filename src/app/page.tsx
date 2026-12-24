@@ -8,7 +8,7 @@ import { Story } from "@/components/home/Story";
 
 /**
  * Home, from arrival to a phone call:
- *   Opening (3D Metro Durbar) · A place to come together · Celebrate ·
+ *   Opening (3D Metro Durbar) · Everything on one site · Celebrate ·
  *   Stay & dine · People · Gallery · Visit
  */
 export default function HomePage() {

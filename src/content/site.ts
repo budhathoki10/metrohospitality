@@ -82,7 +82,7 @@ export const site = {
   /** SJ: "Morning, Evening, Whole Day". */
   shifts: ["Morning", "Evening", "Whole day"],
   /** SJ: "Catering Service", "Parking Space", "Wi-Fi"; BB: "parking facility with huge space". */
-  amenities: ["Catering service", "Spacious parking", "Wi-Fi"],
+  amenities: ["Catering service", "Parking", "Wi-Fi"],
 
   /**
    * Not publicly available. Do NOT invent. Fill in once the client confirms.

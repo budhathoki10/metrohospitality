@@ -1,6 +1,6 @@
 import { offerings } from "@/content/home";
 import { photos } from "@/content/photos";
-import { Eyebrow, Lines } from "@/components/ui/Lines";
+import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
 import { PhotoButton } from "@/components/ui/PhotoButton";
 
@@ -15,11 +15,10 @@ export function Story() {
     <section id="story" aria-labelledby="story-title" className="relative overflow-hidden bg-ivory py-20 sm:py-24 lg:py-28">
       <div className="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-6 lg:pr-8">
-          <Eyebrow>Welcome</Eyebrow>
-          <Lines id="story-title" className="mt-5 max-w-[14ch] text-display text-ink" lines={["A place to come together."]} />
+          <Lines id="story-title" className="max-w-[14ch] text-display text-ink" lines={["Everything on one site."]} />
           <p className="mt-7 max-w-[32rem] text-lead text-ink-2" data-rise>
-            Everything a celebration needs sits on one site: the hall and its lawn, rooms for family travelling in, a lounge, a
-            coffee counter and a park for the children.
+            The hall and its lawn, rooms for family travelling in, a lounge, a coffee counter and a park for the children, all in
+            Doghare, Tulsipur-9.
           </p>
         </div>
 

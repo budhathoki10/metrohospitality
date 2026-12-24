@@ -64,13 +64,12 @@ export function Lookbook() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
             <Eyebrow>Gallery</Eyebrow>
-            <Lines id="gallery-title" className="mt-6 text-display text-ivory" lines={["A closer look."]} />
+            <Lines id="gallery-title" className="mt-6 text-display text-ivory" lines={["Metro, in photographs."]} />
           </div>
           <div className="lg:col-span-6 lg:flex lg:justify-end">
             <div role="group" aria-label="Filter photographs" className="-mx-1 flex flex-wrap gap-1.5">
               {galleryCategories.map((c) => {
                 const on = filter === c.id;
-                const count = c.id === "all" ? gallery.length : gallery.filter((p) => p.category === c.id).length;
                 return (
                   <button
                     key={c.id}
@@ -78,12 +77,11 @@ export function Lookbook() {
                     aria-pressed={on}
                     onClick={() => setFilter(c.id)}
                     className={cn(
-                      "inline-flex h-11 items-center gap-2 rounded-[2px] border px-4 text-small font-semibold transition-colors duration-200",
+                      "inline-flex h-11 items-center rounded-[2px] border px-4 text-small font-semibold transition-colors duration-200",
                       on ? "border-ivory bg-ivory text-charcoal" : "border-ivory/30 text-ivory/80 hover:border-ivory hover:text-ivory",
                     )}
                   >
                     {c.label}
-                    <span className={cn("tabular-nums", on ? "text-gold-ink" : "text-mist")}>{count}</span>
                   </button>
                 );
               })}
