@@ -17,7 +17,7 @@ for (const t of TARGETS) {
   await page.goto(`${origin}/`, { waitUntil: "load" });
   await page.waitForSelector("#welcome .discover-canvas[data-ready]", { timeout: 90_000 });
   await page.addStyleTag({
-    content: `header, #welcome .sticky > :not(.discover-canvas) { visibility: hidden !important; }
+    content: `header, nextjs-portal, #welcome .sticky > :not(.discover-canvas) { visibility: hidden !important; }
               .discover-canvas { opacity: 1 !important; transition: none !important; }`,
   });
   await page.evaluate(() => scrollTo(0, 0));

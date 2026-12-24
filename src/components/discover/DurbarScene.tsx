@@ -18,6 +18,7 @@ import { useGLTF, useTexture } from "@react-three/drei";
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
 import { cameraParam, viewShift } from "@/lib/discoverTimeline";
+import { BlobShadow, FlowerGate, LAWN_TOP, Playground, RedCarpet } from "./Grounds";
 
 const BASE = "/models/durbar/";
 const LIGHTMAP_MAX = 6; // must match LIGHTMAP_MAX in blender/build_durbar.py
@@ -92,6 +93,9 @@ export default function DurbarScene({ progress, active, lite, onReady }: DurbarS
         <Sky />
         <Durbar lite={lite} />
         <Trees />
+        <Playground />
+        <RedCarpet progress={progress} />
+        <FlowerGate />
         <ambientLight intensity={0.35} />
         <hemisphereLight args={["#cfe0f2", "#8a8170", 0.9]} />
         <directionalLight position={SUN_DIR.clone().multiplyScalar(60).toArray()} intensity={3.2} color="#fff3e2" />
@@ -206,6 +210,38 @@ function Durbar({ lite }: { lite: boolean }) {
   );
 }
 
+/**
+ * More trees around the grounds, reusing the Blender-rendered billboards: a line along each
+ * lawn's outer edge, shade beside the children's play area, and a few beyond the courtyard so the venue
+ * sits in greenery. Blender metres; `scale` and `flip` keep the repeats from reading as copies.
+ * Kept clear of the camera path, which comes in from the front left.
+ */
+const EXTRA_TREES: { sprite: string; x: number; y: number; scale: number; flip?: boolean }[] = [
+  // Left lawn, outer edge and front.
+  { sprite: "Tree1", x: -29.6, y: -10.2, scale: 0.95 },
+  { sprite: "Tree0", x: -30.2, y: -17.6, scale: 1.05, flip: true },
+  { sprite: "Tree1", x: -28.8, y: -24.6, scale: 0.9, flip: true },
+  { sprite: "Shrub1", x: -21.6, y: -24.9, scale: 1 },
+  { sprite: "Shrub0", x: -21.2, y: -13.4, scale: 1.1 },
+  { sprite: "Tree0", x: -23.5, y: -19.8, scale: 0.85, flip: true },
+  // Right lawn.
+  { sprite: "Tree0", x: 30.1, y: -12.6, scale: 1, flip: true },
+  { sprite: "Tree1", x: 30.4, y: -19.6, scale: 1.05 },
+  { sprite: "Tree0", x: 29.6, y: -25.3, scale: 0.9 },
+  { sprite: "Shrub2", x: 13.2, y: -24.9, scale: 1 },
+  { sprite: "Shrub3", x: 9.4, y: -20.4, scale: 0.85, flip: true },
+  // Beyond the courtyard.
+  { sprite: "Tree0", x: -36.5, y: -4.5, scale: 1.1 },
+  { sprite: "Tree1", x: -38, y: 7, scale: 1.2, flip: true },
+  { sprite: "Tree1", x: 36, y: -6.5, scale: 1.1, flip: true },
+  { sprite: "Tree0", x: 36.5, y: 6, scale: 1.2 },
+  { sprite: "Tree0", x: 14.5, y: -30.5, scale: 1 },
+  { sprite: "Tree1", x: 24.5, y: -31.5, scale: 1.1, flip: true },
+  { sprite: "Tree0", x: 34.5, y: -29.5, scale: 0.95 },
+  { sprite: "Tree1", x: -41, y: -30, scale: 1 },
+  { sprite: "Tree0", x: -45, y: -19, scale: 1.1, flip: true },
+];
+
 /** Trees and shrubs: pre-rendered in Blender with the same sun, drawn as upright billboards. */
 function Trees() {
   const [meta, setMeta] = useState<Record<string, SpriteMeta> | null>(null);
@@ -230,14 +266,32 @@ function Trees() {
       {Object.entries(meta).map(([name, m]) => (
         <TreeSprite key={name} name={name.toLowerCase()} meta={m} />
       ))}
+      {EXTRA_TREES.map((t) => {
+        const m = meta[t.sprite];
+        if (!m) return null;
+        // On the open ground the baked lightmap has no shadow for these: add a soft one.
+        const onLawn = Math.abs(t.x) > 5.7 && t.y < -7.1 && t.y > -26 && Math.abs(t.x) < 32;
+        return (
+          <group key={`${t.sprite}${t.x},${t.y}`}>
+            <TreeSprite name={t.sprite.toLowerCase()} meta={{ ...m, x: t.x, y: t.y }} scale={t.scale} flip={t.flip} />
+            <BlobShadow
+              at={[t.x, -t.y]}
+              radius={m.width * t.scale * 0.3}
+              height={m.height * t.scale * 0.55}
+              opacity={/tree/i.test(t.sprite) ? 0.34 : 0.28}
+              y={onLawn ? LAWN_TOP : 0}
+            />
+          </group>
+        );
+      })}
     </>
   );
 }
 
-function TreeSprite({ name, meta }: { name: string; meta: SpriteMeta }) {
+function TreeSprite({ name, meta, scale = 1, flip = false }: { name: string; meta: SpriteMeta; scale?: number; flip?: boolean }) {
   const tex = useTexture(`${BASE}${name}.webp`);
   const ref = useRef<THREE.Mesh>(null);
-  const pos = useMemo(() => b2t(meta.x, meta.y, meta.centerZ), [meta]);
+  const pos = useMemo(() => b2t(meta.x, meta.y, meta.centerZ * scale), [meta, scale]);
   useLayoutEffect(() => {
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 4;
@@ -247,7 +301,7 @@ function TreeSprite({ name, meta }: { name: string; meta: SpriteMeta }) {
     if (ref.current) ref.current.rotation.y = Math.atan2(camera.position.x - pos.x, camera.position.z - pos.z);
   });
   return (
-    <mesh ref={ref} position={pos}>
+    <mesh ref={ref} position={pos} scale={[flip ? -scale : scale, scale, scale]}>
       <planeGeometry args={[meta.width, meta.height]} />
       {/* Already tone-mapped by Blender's AgX view transform: draw as is. */}
       <meshBasicMaterial map={tex} alphaTest={0.45} toneMapped={false} side={THREE.DoubleSide} />

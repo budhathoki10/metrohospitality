@@ -6,9 +6,9 @@
  * beats and the photo reveal always agree, and it is easy to unit-test.
  *
  *   0.00 – 0.78  camera flies from an aerial view, round to the front,
- *                and down to eye level on the red carpet
- *   0.70 – 0.94  an arched window opens on the real photograph taken
- *                from that same spot
+ *                and down to eye level on the forecourt
+ *   0.62 – 0.95  the red carpet rolls out from the porch towards the
+ *                visitor, in the same 3D scene (no cut to another image)
  */
 
 export const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -29,17 +29,18 @@ export function easeInOutSine(t: number): number {
 }
 
 export const CAMERA_END = 0.78;
-export const REVEAL_START = 0.7;
-export const REVEAL_END = 0.94;
+export const CARPET_START = 0.62;
+export const CARPET_END = 0.95;
+
 
 /** Position along the camera path, 0 → 1. Holds at 1 once the camera has landed. */
 export function cameraParam(p: number): number {
   return easeInOutSine(clamp01(p) / CAMERA_END);
 }
 
-/** How far the arched photo reveal has opened, 0 (closed) → 1 (full bleed). */
-export function revealAmount(p: number): number {
-  return smoothstep(REVEAL_START, REVEAL_END, p);
+/** How far the red carpet has rolled out from the door, 0 (rolled up) → 1 (down to the forecourt). */
+export function carpetAmount(p: number): number {
+  return smoothstep(CARPET_START, CARPET_END, p);
 }
 
 /**
@@ -80,7 +81,7 @@ export const WIDE_ASPECT = 1.2;
 /**
  * How far the 3D view is shifted on screen, as fractions of the screen size, so the building
  * clears the copy: right of centre on wide screens, into the upper half on portrait ones.
- * The camera (view offset) and the photo reveal both use this, so the two doors line up.
+ * The camera applies it as a view offset.
  */
 export function viewShift(aspect: number): { x: number; y: number } {
   if (aspect < PORTRAIT_ASPECT) return { x: 0, y: -0.17 };

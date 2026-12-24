@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { beatAt, currentBeat, cameraParam, CAMERA_END, DISCOVER_BEATS, revealAmount, REVEAL_END, REVEAL_START, smoothstep } from "./discoverTimeline";
+import { beatAt, currentBeat, cameraParam, CAMERA_END, DISCOVER_BEATS, carpetAmount, CARPET_END, CARPET_START, smoothstep } from "./discoverTimeline";
 
 describe("discover timeline", () => {
   it("moves the camera from start to end and then holds", () => {
@@ -18,12 +18,12 @@ describe("discover timeline", () => {
     }
   });
 
-  it("opens the photo reveal only near the end", () => {
-    expect(revealAmount(0)).toBe(0);
-    expect(revealAmount(REVEAL_START)).toBe(0);
-    expect(revealAmount(REVEAL_END)).toBe(1);
-    expect(revealAmount(1)).toBe(1);
-    const mid = revealAmount((REVEAL_START + REVEAL_END) / 2);
+  it("rolls the carpet out only near the end, and it stays down", () => {
+    expect(carpetAmount(0)).toBe(0);
+    expect(carpetAmount(CARPET_START)).toBe(0);
+    expect(carpetAmount(CARPET_END)).toBe(1);
+    expect(carpetAmount(1)).toBe(1);
+    const mid = carpetAmount((CARPET_START + CARPET_END) / 2);
     expect(mid).toBeGreaterThan(0.4);
     expect(mid).toBeLessThan(0.6);
   });
